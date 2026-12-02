@@ -443,6 +443,31 @@ svg .cell{fill:color-mix(in srgb,var(--acu) 55%,var(--tendon))}
 svg .neo{fill:none;stroke:var(--pain);stroke-width:1.6} svg .neo-n{fill:none;stroke:var(--nerve);stroke-width:1.1}
 svg .pulse{animation:figPulse 1.8s ease-in-out infinite}
 @keyframes figPulse{50%{opacity:.08}}
+svg .pp-o{fill:none;stroke:var(--fig-skin-s);stroke-linecap:round;stroke-linejoin:round} svg .pp-l{fill:none;stroke:var(--fig-skin);stroke-linecap:round;stroke-linejoin:round}
+svg .pp2{opacity:.6} svg .hd{fill:var(--fig-skin);stroke:var(--fig-skin-s);stroke-width:1.4}
+svg .spn-ok,svg .spn-bad{fill:none;stroke-dasharray:3 2.4} svg .spn-ok{stroke:var(--accent)} svg .spn-bad{stroke:var(--pain)}
+svg .gnd{stroke:var(--line);stroke-width:2} svg .furn{fill:none;stroke:var(--muted);stroke-width:2.2;stroke-linecap:round}
+svg .mk-ok{fill:var(--accent)} svg .mk-no{fill:var(--pain)} svg .mk-l{fill:none;stroke:var(--panel);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+svg .box{fill:var(--chip);stroke:var(--line);stroke-width:1.2} svg .knob{fill:var(--panel);stroke:var(--muted);stroke-width:1.6}
+svg .ax{fill:none;stroke:var(--muted);stroke-width:1.2} svg .capl{fill:none;stroke:var(--accent);stroke-width:2.6;stroke-linecap:round} svg .curve-r{fill:none;stroke:var(--pain);stroke-width:2.6;stroke-linecap:round}
+svg .ld-ok{fill:color-mix(in srgb,var(--accent) 30%,var(--panel));stroke:var(--accent);stroke-width:1} svg .ld-bad{fill:color-mix(in srgb,var(--pain) 35%,var(--panel));stroke:var(--pain);stroke-width:1}
+svg .hot-d{fill:var(--pain)} svg .pz{fill:none;stroke:var(--pain);stroke-linecap:round;opacity:.28}
+svg .abw{fill:none;stroke:color-mix(in srgb,var(--muscle) 40%,var(--panel));stroke-width:8;stroke-linecap:round}
+svg .sun{fill:#F2C14E} svg .sunr{stroke:#F2C14E;stroke-width:2.2;stroke-linecap:round}
+svg .fing{fill:none;stroke:var(--fig-skin-s);stroke-width:4;stroke-linecap:round} svg .fing-t{fill:var(--fig-skin);stroke:var(--fig-skin-s);stroke-width:1.4}
+svg .stg1,svg .stg2,svg .stg3{stroke:var(--accent);stroke-width:1.2} svg .stg1{fill:color-mix(in srgb,var(--accent) 10%,var(--panel))} svg .stg2{fill:color-mix(in srgb,var(--accent) 20%,var(--panel))} svg .stg3{fill:color-mix(in srgb,var(--accent) 32%,var(--panel))}
+/* 腰背专区 widgets */
+.lbq{flex-direction:column;flex-wrap:nowrap;gap:6px}
+.lbq .opt{width:100%;padding:7px 12px}
+.lbp-res{display:flex;flex-direction:column;gap:8px}
+.lbp-res h4{margin:4px 0 0;font-size:13px;font-weight:500;color:var(--muted)}
+.lbr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:12px;color:var(--ink);text-decoration:none;background:var(--panel)}
+.lbr:hover{border-color:var(--accent)}
+.lbr strong{font-size:15px;font-weight:500} .lbr small{grid-column:1;font-size:13px;color:var(--muted);line-height:1.45}
+.lbr-m{grid-column:2;grid-row:1/span 2;font-size:12px;padding:2px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent);max-width:9em;text-align:center}
+.lbq-x{align-self:flex-start;border:0;background:transparent;color:var(--accent);font-size:13px;cursor:pointer;padding:2px 0}
+.m-椎间盘{--mc:var(--disc-s)}.m-敏化{--mc:var(--acu)}
+.cta.feat{border:2px solid var(--accent)}
 @media (prefers-reduced-motion: reduce){svg .pulse{animation:none}}
 
 .xpl{border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:color-mix(in srgb,var(--chip) 40%,var(--panel))}
@@ -535,6 +560,11 @@ svg .pulse{animation:figPulse 1.8s ease-in-out infinite}
     <h1>讲清楚：哪里痛、为什么痛、怎么修</h1>
     <p class="lede">选一个典型病症直接给患者讲解，或者描述新的症状，让 AI 拆解出部位和病因，生成同样的七步讲解。</p>
   </header>
+  <a class="cta alt feat" href="#back">
+    <svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21" fill="currentColor" opacity=".12"/><path d="M22 7v30" stroke="currentColor" stroke-width="2.4" stroke-dasharray="3.4 2.2"/><circle cx="27" cy="27" r="4" fill="var(--pain)" opacity=".8"/></svg>
+    <span><strong>腰背专区</strong><small>先排危险信号 → 找出让你痛的动作 → 七类常见腰痛 → 日常动作和基础训练</small></span>
+    <span class="go" aria-hidden="true">→</span>
+  </a>
   <div class="cta-row">
   <a class="cta" href="#new">
     <svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21" fill="currentColor" opacity=".16"/><path d="M15 26.5h8M15 21h14M15 15.5h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="29" cy="28.5" r="4.2" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="m32.2 31.7 3 3" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
@@ -1041,7 +1071,7 @@ COND.shoulder = {
   },
 };
 /* ═════════════ reference catalogue: hand-written typical conditions (wrist/shoulder inline, the rest in cases/*.json) ═════════════ */
-const GROUPS = [['neck','颈肩'], ['arm','上肢'], ['back','腰臀'], ['leg','下肢']];
+const GROUPS = [['neck','颈肩'], ['arm','上肢'], ['back','腰背与臀部'], ['leg','下肢']];
 const REFS = [
   {id:'acute_neck', g:'neck', short:'落枕', hook:'睡姿不当，颈侧肌肉保护性痉挛', mech:'肌肉', side:'right', at:[90,62], kw:['落枕','急性颈','颈部肌肉','颈肌','肩胛提肌','颈部扭伤']},
   {id:'cervical_radiculopathy', g:'neck', short:'颈椎神经根病', hook:'C5–C6 处神经根受压，麻到拇指', mech:'神经', side:'left', at:[111,66], kw:['颈椎神经根','神经根型颈椎病','颈神经根','颈椎间盘']},
@@ -1050,8 +1080,14 @@ const REFS = [
   {id:'lateral_elbow', g:'arm', short:'网球肘', hook:'前臂伸肌起点肌腱退变、敏感', mech:'肌腱', side:'right', at:[54,150], kw:['外上髁','网球肘']},
   {id:'wrist', g:'arm', short:'手腕腱鞘炎', hook:'拇指两条肌腱在腱鞘里卡住', mech:'腱鞘', side:'right', builtin:true, at:[43,212], kw:['桡骨茎突','狭窄性腱鞘炎','de Quervain','妈妈手']},
   {id:'carpal_tunnel', g:'arm', short:'腕管综合征', hook:'正中神经在腕管里受压，夜里麻醒', mech:'神经', side:'left', at:[155,214], kw:['腕管']},
-  {id:'lumbar_radiculopathy', g:'back', short:'坐骨神经痛', hook:'L5 神经根受压，痛沿腿放射到足背', mech:'神经', side:'right', at:[92,190], kw:['腰椎间盘','坐骨神经痛','腰椎神经根','腰神经根','L5 神经根','S1 神经根']},
-  {id:'deep_gluteal', g:'back', short:'梨状肌综合征', hook:'坐骨神经在臀部深处受卡压', mech:'神经', side:'right', at:[80,216], kw:['梨状肌','深臀']},
+  {id:'acute_lbp', g:'back', short:'闪腰', hook:'弯腰搬东西后腰突然“锁住”，直不起来', mech:'肌肉', side:'right', at:[82,172], kw:['急性腰痛','急性腰扭伤','闪腰','腰扭伤','腰肌劳损','非特异性腰痛']},
+  {id:'disc_lbp', g:'back', short:'弯腰痛', hook:'弯腰、久坐加重，椎间盘后方受力过多', mech:'椎间盘', side:'right', at:[101,172], kw:['椎间盘源性','盘源性','屈曲不耐受']},
+  {id:'facet_lbp', g:'back', short:'后仰痛', hook:'后仰、久站加重，腰椎小关节受挤压', mech:'关节', side:'right', at:[120,172], kw:['小关节','关节突关节','伸展不耐受']},
+  {id:'lumbar_radiculopathy', g:'back', short:'坐骨神经痛', hook:'L5 神经根受压，痛沿腿放射到足背', mech:'神经', side:'right', at:[82,192], kw:['腰椎间盘','坐骨神经痛','腰椎神经根','腰神经根','L5 神经根','S1 神经根']},
+  {id:'lumbar_stenosis', g:'back', short:'腰椎管狭窄', hook:'走一段路腿就酸麻，坐下或弯腰就好', mech:'神经', side:'right', at:[101,192], kw:['椎管狭窄','间歇性跛行','神经源性跛行']},
+  {id:'si_joint', g:'back', short:'骶髂关节痛', hook:'腰带下方一侧痛，一根手指就能指出', mech:'关节', side:'left', at:[120,212], kw:['骶髂','骨盆带疼痛']},
+  {id:'chronic_lbp', g:'back', short:'慢性腰痛', hook:'痛了 3 个月以上，“报警系统”变得太灵敏', mech:'敏化', side:'right', at:[120,192], kw:['慢性腰痛','慢性非特异性腰痛','中枢敏化','痛觉敏化','慢性下腰痛']},
+  {id:'deep_gluteal', g:'back', short:'梨状肌综合征', hook:'坐骨神经在臀部深处受卡压', mech:'神经', side:'right', at:[80,214], kw:['梨状肌','深臀']},
   {id:'patellofemoral_pain', g:'leg', short:'膝前痛', hook:'髌骨受力过大，周围组织变敏感', mech:'关节', side:'left', at:[117,312], kw:['髌股','跑步膝','髌骨软化','膝前痛']},
   {id:'ankle_sprain', g:'leg', short:'踝扭伤', hook:'内翻扭伤，距腓前韧带拉伤', mech:'韧带', side:'right', at:[71,404], kw:['踝扭伤','距腓前','外踝韧带','崴脚','踝关节扭伤']},
   {id:'plantar_heel', g:'leg', short:'足底筋膜炎', hook:'足底腱膜在足跟附着处退变', mech:'筋膜', side:'left', at:[126,428], kw:['足底筋膜','足底腱膜','足跟痛']},
@@ -1265,6 +1301,191 @@ COND.body.tour = [
       <div class="end-acts"><a class="back" href="#">看典型病症</a><a class="back" href="#new">分析我的症状</a></div>`,
     pro:()=>[['sure','IASP（2020）定义：疼痛是一种与实际或潜在组织损伤相关、或类似的不愉快感觉和情绪体验。'],['common','疼痛科学教育配合运动，可以减轻慢性疼痛和对活动的恐惧。'],['cite','IASP 疼痛定义修订（2020）；骨骼肌数量等为解剖学通用数据']],
     scene:()=>({...BASE, view:'front', skin:[.3,.65], bones:.5, ctx:.6, sets:{...allMus(.6), cord:1}, natural:true, nerves:.9})},
+];
+
+/* ═════════════ 腰背专区：从“找出让你痛的动作”开始 ═════════════
+   A tour like the body tour: red flags → provocation self-check → the seven common types → daily movement → base exercises → stages.
+   The provocation idea (find the trigger, remove it, then build capacity) follows S. McGill's clinical approach; wording and data are our own. */
+const LBP_TYPES = [
+  {id:'acute_lbp', cue:'突然发作'}, {id:'disc_lbp', cue:'怕弯、怕坐'}, {id:'facet_lbp', cue:'怕仰、怕站'}, {id:'lumbar_radiculopathy', cue:'腿痛过膝、发麻'},
+  {id:'lumbar_stenosis', cue:'走路腿麻、坐下就好'}, {id:'si_joint', cue:'腰带下一侧、手指指得出'}, {id:'chronic_lbp', cue:'超过 3 个月、越来越敏感'},
+];
+const LBP_Q = [
+  {k:'flex', t:'弯腰、穿袜子、久坐后更痛', w:{disc_lbp:2, acute_lbp:1, lumbar_radiculopathy:1}},
+  {k:'morning', t:'早上起床最僵，活动开就好些', w:{disc_lbp:1}},
+  {k:'ext', t:'后仰、久站、走下坡更痛，往前弯反而舒服', w:{facet_lbp:2, lumbar_stenosis:1}},
+  {k:'claud', t:'走一段路腿就酸、麻、沉，坐下或弯腰歇会儿就好', w:{lumbar_stenosis:3}},
+  {k:'leg', t:'痛或麻沿腿往下走，过了膝盖', w:{lumbar_radiculopathy:3, lumbar_stenosis:1}},
+  {k:'cough', t:'咳嗽、打喷嚏时痛加重', w:{lumbar_radiculopathy:1, disc_lbp:1}},
+  {k:'finger', t:'痛点在腰带下方一侧，一根手指就能指出', w:{si_joint:3}},
+  {k:'oneleg', t:'单腿站、上下楼、翻身时痛', w:{si_joint:2}},
+  {k:'sudden', t:'搬东西、扭身后突然发作，还不到 6 周', w:{acute_lbp:3}},
+  {k:'long', t:'已经痛了 3 个月以上', w:{chronic_lbp:2}},
+  {k:'sens', t:'累了、压力大、睡不好时明显更痛，轻按也痛', w:{chronic_lbp:2}},
+  {k:'age', t:'50 岁以上', w:{lumbar_stenosis:1, facet_lbp:1}},
+];
+let lbpAns = new Set(), careSel = 'hinge', exSel = 'catcamel';
+const lbpRank = ()=>{ const sc = {}; LBP_Q.filter(q=>lbpAns.has(q.k)).forEach(q=>Object.entries(q.w).forEach(([id, w])=>sc[id] = (sc[id]||0) + w));
+  return Object.entries(sc).filter(([,v])=>v >= 2).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([id, v])=>({id, v})); };
+const lbpCard = (id, extra='')=>{ const r = REF_BY[id]; return `<a class="lbr" href="#${id}"><strong>${esc(caseTitle(r))}</strong><small>${esc(r.hook)}</small>${extra}</a>`; };
+const BK_PAINT = {
+  es:{ids:['iliocostalis_lumborum_muscle','longissimus_thoracis_muscle'], color:0xC0584C, legend:'竖脊肌'},
+  mf:{ids:['multifidus_lumborum_muscle'], color:0xD9683F, legend:'多裂肌'},
+  disc:{ids:['intervertebral_disc_l4_l5'], color:0xE0533A, legend:'L4–L5 椎间盘'},
+  lf:{ids:['ligamenta_flava'], color:0xE0533A, legend:'黄韧带'},
+  sij:{ids:['posterior_sacro_iliac_ligament','interosseous_sacro_iliac_ligament'], color:0xE0533A, legend:'骶髂关节韧带'},
+  cord:{ids:['white_matter_of_spinal_cord'], color:0xE8BE45, legend:'脊髓'},
+  abs:{ids:['rectus_abdominis_muscle','external_abdominal_oblique_muscle','internal_abdominal_oblique_muscle'], color:0x5E86B8, legend:'腹直肌、腹斜肌'},
+  ql:{ids:['quadratus_lumborum_muscle'], color:0x9C5A66, legend:'腰方肌'},
+  side:{ids:['quadratus_lumborum_muscle','external_abdominal_oblique_muscle','internal_abdominal_oblique_muscle'], color:0x9C5A66, legend:'腰方肌、腹斜肌'},
+  glut:{ids:['gluteus_maximus_muscle'], color:0xC46A4C, legend:'臀大肌'},
+  ham:{ids:['semitendinosus_muscle','semimembranosus_muscle','long_head_of_biceps_femoris'], color:0xB97A63, legend:'腘绳肌'},
+  back:{ids:['multifidus_lumborum_muscle','iliocostalis_lumborum_muscle','longissimus_thoracis_muscle'], color:0xD9683F, legend:'多裂肌、竖脊肌'},
+};
+const bkp = (...ks)=>ks.map((k, i)=>({...BK_PAINT[k], glow:i===0}));
+const BK = {skin:[.04,.32], bones:.9};
+const LBP_SCENE = {
+  acute_lbp:{...BK, view:'back', paint:bkp('es'), labels:[['esLbl','闪腰：肌肉保护性收紧','release']]},
+  disc_lbp:{...BK, view:'side', paint:bkp('disc'), labels:[['discBack','弯腰痛：椎间盘后方','pain']]},
+  facet_lbp:{...BK, view:'side', labels:[['facet','后仰痛：小关节','pain']]},
+  lumbar_radiculopathy:{...BK, view:'leg', skin:[.06,.4], bones:.6, paint:bkp('disc'), nerves:.9, nervePulse:['nerve_root_l5','nerve_sciatic','nerve_common_fibular'], labels:[['legLbl','神经根受压，痛到腿','nerve']]},
+  lumbar_stenosis:{...BK, view:'leg', skin:[.06,.4], bones:.6, paint:bkp('lf'), nerves:.9, nervePulse:true, labels:[['canal','椎管变窄','nerve']]},
+  si_joint:{...BK, view:'sij', paint:bkp('sij'), labels:[['sij','骶髂关节','pain']]},
+  chronic_lbp:{...BK, view:'cord', skin:[.08,.32], bones:.5, paint:bkp('cord'), nerves:.7, nervePulse:true, labels:[['cordLbl','神经系统变敏感','nerve']]},
+};
+const CARE = [
+  {k:'hinge', n:'用髋弯腰', fig:figHinge, tips:['捡东西：一脚在前，屈膝蹲下或单膝跪下','刷牙洗脸：膝盖微屈，一只手撑台面','搬重物：东西贴近身体，先收紧腹部再起身'],
+    text:[['为什么','弯腰时让髋关节去弯，腰保持中立，椎间盘和韧带就不会被拉到末端。臀部和大腿后侧的大肌肉来出力。'],['怎么练','站在墙前一步，屁股往后去碰墙，膝微屈，背部保持平直，再站起。'],['不是不能弯','脊柱本来就能弯。问题在于“负重时反复弯到末端”，日常偶尔弯腰不必紧张。']],
+    scene:{...BK, view:'hip', paint:bkp('glut','ham','back'), labels:[['hipLbl','臀部和大腿后侧出力','cuff']]}},
+  {k:'bed', n:'起床翻身', fig:figLogRoll, tips:['先仰卧屈膝','肩和骨盆一起转，像一根圆木一样翻成侧躺','用手把上身撑起来，同时双腿放到床下'],
+    text:[['为什么','急性期仰卧直接坐起来，相当于做一个仰卧起坐，腰会剧痛。侧身起床让手臂来出力，腰保持不动。'],['适用','急性腰痛、椎间盘问题、术后早期都适用。']],
+    scene:{...BK, view:'back', paint:bkp('back'), labels:[['mfLbl','腰保持不动','focus']]}},
+  {k:'sit', n:'坐一会儿，站一会儿', fig:figSitStand, tips:['每 20–30 分钟站起来，走几步或后仰伸展几下','腰后放一个小靠垫，屁股坐到椅子最里面','屏幕抬到眼睛高度，避免低头弓背'],
+    text:[['为什么','久坐时腰椎处在屈曲位，椎间盘后方持续受力，肌肉也一直在“偷懒”。没有一个姿势能长时间保持而不累，关键是经常换。'],['怕仰的人','后仰痛（小关节）的人，起身后不必后仰，走一走即可。']],
+    scene:{...BK, view:'side', paint:bkp('disc'), labels:[['discBack','久坐时这里持续受力','pain']]}},
+  {k:'morning', n:'刚起床别弯腰', fig:figMorning, tips:['起床后约 1 小时内，避免弯腰拉伸、系鞋带等动作','先走动、洗漱、吃早饭；需要弯腰时用髋弯','晨练放在起床 1 小时以后'],
+    text:[['为什么','夜间平躺时椎间盘吸水、变高、更硬；起床后几小时慢慢恢复。刚起床时弯腰，椎间盘和韧带受到的应力更大。'],['研究','一项随机对照试验中，让慢性腰痛患者控制晨起时的弯腰，疼痛和用药都有所减少（Snook 1998）。']],
+    scene:{...BK, view:'side', paint:bkp('disc'), labels:[['disc','刚起床时最“饱满”','pain']]}},
+  {k:'walk', n:'快走', fig:figWalk, tips:['每次 5–10 分钟，一天 2–3 次，比一次走很久更容易坚持','步子自然稍快，手臂摆起来','逐周加时间，以“走完不比走前更痛”为界'],
+    text:[['为什么','走路时脊柱负荷低，腰背肌肉左右交替工作；摆臂让躯干肌肉的协调更好。'],['证据','步行计划对慢性腰痛的疼痛和功能有小到中等的改善，效果与其他运动相当，成本低、易坚持。'],['腰椎管狭窄的人','走到腿开始麻就停下前弯歇一会儿，再继续，即“间歇步行”。']],
+    scene:{...BK, view:'hip', paint:bkp('glut','back'), labels:[['hipLbl','左右交替工作','cuff']]}},
+];
+const EXS = [
+  {k:'catcamel', n:'猫驼式', sub:'热身，不是拉伸', fig:figCatCamel, dose:'慢慢做 7–8 个来回', tips:['四点跪位，手在肩下、膝在髋下','慢慢拱背，再慢慢塌腰，都不到底','动作要慢，不追求幅度'],
+    text:[['作用','让腰在不受压的情况下活动，减少僵硬和“内摩擦”，为后面的训练热身。'],['不要做成拉伸','反复把腰弯到末端，正是要避免的负荷。']],
+    scene:{...BK, view:'side', paint:bkp('back'), labels:[['mfLbl','活动，不拉伸','focus']]}},
+  {k:'curlup', n:'改良卷腹', sub:'练前侧，不压腰', fig:figCurlUp, dose:'每次撑 8–10 秒，按 5 → 3 → 1 次逐组递减', tips:['仰卧，一腿伸直、一腿屈膝','双手垫在腰下，保留腰的自然弧度','先收紧腹部，头和肩只抬起一点点，下巴不收'],
+    text:[['为什么不做仰卧起坐','仰卧起坐让腰椎反复屈曲，同时给椎间盘很大的压力。改良卷腹只抬头肩，腰不动，腹肌照样被激活。'],['和练“猛劲”不同','目标是耐力：每次只撑 8–10 秒，多做几组，逐组减少次数，动作不变形。']],
+    scene:{...BK, view:'front', paint:bkp('abs'), labels:[['absLbl','腹直肌、腹斜肌','cuff']]}},
+  {k:'sidebridge', n:'侧桥', sub:'练侧面', fig:figSideBridge, dose:'每侧撑 8–10 秒，按 5 → 3 → 1 次逐组递减', tips:['侧卧，肘在肩正下方','收紧腹部，抬起臀部，从头到膝（或脚）成一条直线','初学用屈膝版，能撑稳再换直腿'],
+    text:[['作用','同时练到腰方肌和腹斜肌，它们是从侧面稳住腰椎的重要肌肉。'],['为什么选它','研究发现侧桥对腰方肌的激活高，而腰椎受到的压力相对较低。']],
+    scene:{...BK, view:'back', paint:bkp('side'), labels:[['qlLbl','腰方肌：侧面稳住腰','cuff']]}},
+  {k:'birddog', n:'鸟狗式', sub:'练后侧', fig:figBirdDog, dose:'每侧撑 8–10 秒，按 5 → 3 → 1 次逐组递减', tips:['四点跪位，腰保持平直','对侧的手和脚同时伸平，不要抬过水平','腰别塌、骨盆别转，手可以握拳收紧'],
+    text:[['作用','练多裂肌、竖脊肌和臀大肌，同时练习“四肢在动、腰保持不动”的控制能力。'],['常见错误','腿抬太高导致塌腰；骨盆跟着转；憋气。']],
+    scene:{...BK, view:'back', paint:bkp('back','glut'), labels:[['mfLbl','多裂肌、竖脊肌','focus'],['hipLbl','臀大肌','cuff']]}},
+];
+const CARE_BY = Object.fromEntries(CARE.map(x=>[x.k, x])), EX_BY = Object.fromEntries(EXS.map(x=>[x.k, x]));
+const chipsOf = (list, sel, attr)=>`<div class="grp-chips">${list.map(x=>`<button type="button" ${attr}="${x.k}" aria-pressed="${x.k===sel}">${x.n}</button>`).join('')}</div>`;
+const bindPick = (attr, set)=>card=>card.querySelectorAll(`[${attr}]`).forEach(b=>b.addEventListener('click',()=>{ set(b.getAttribute(attr)); render(false); }));
+
+COND.back = {
+  id:'back', short:'腰背专区', name:'腰背专区：先找出让你痛的动作', alias:'危险信号 · 诱因自测 · 七类腰痛 · 日常动作 · 基础训练', side:'right', tour:null,
+  stageTag:'右侧与脊柱 · 解剖学姿势', regions:['thorax','lumbar_pelvis','hip_thigh','knee_leg','ankle_foot','spine_cord'],
+  roles:{ focus:['multifidus_lumborum_muscle'], lesion:[] }, sets:{}, setStyle:{},
+  legend:{ focus:'多裂肌 · 稳住每一节腰椎', lesion:'', lesionT:'' },
+  points:{
+    disc:'intervertebral_disc_l4_l5',
+    discBack:{s:'intervertebral_disc_l4_l5', shift:{ant:-.016, lat:.004}},
+    facet:{s:'intervertebral_disc_l4_l5', shift:{ant:-.04, lat:.018}},
+    canal:{s:'intervertebral_disc_l4_l5', shift:{ant:-.028}},
+    sij:'interosseous_sacro_iliac_ligament',
+    mfLbl:{s:'multifidus_lumborum_muscle', shift:{ant:-.012}},
+    esLbl:{s:'iliocostalis_lumborum_muscle', shift:{up:-.03}},
+    qlLbl:'quadratus_lumborum_muscle',
+    hipLbl:'gluteus_maximus_muscle',
+    absLbl:{s:'rectus_abdominis_muscle', shift:{up:-.06}},
+    cordLbl:{s:'white_matter_of_spinal_cord', shift:{up:.12}},
+    legLbl:{bone:'fibula', cun:8, div:16, shift:{ant:.024}},
+  },
+  views:{
+    overview:{target:{mix:['vertebra_l3','sacrum'], t:.4}, dir:{ant:-.7, lat:.75, up:.2}, dist:.75},
+    back:{target:{mix:['vertebra_l3','vertebra_l5'], t:.5}, dir:{ant:-1, lat:.35, up:.2}, dist:.6},
+    side:{target:'vertebra_l4', dir:{lat:1, ant:-.05, up:.12}, dist:.42},
+    leg:{target:{mix:['vertebra_l4',{bone:'femur', cun:4, div:19}], t:.5}, dir:{ant:-.85, lat:.6, up:.1}, dist:1.45},
+    hip:{target:{mix:['vertebra_l5','femur'], t:.45}, dir:{ant:-.65, lat:.8, up:.15}, dist:1.1},
+    front:{target:{s:'vertebra_l3', shift:{ant:.1}}, dir:{ant:1, lat:.4, up:.08}, dist:.95},
+    cord:{target:'vertebra_t10', dir:{ant:-.8, lat:.55, up:.12}, dist:1.25},
+    sij:{target:'interosseous_sacro_iliac_ligament', dir:{ant:-1, lat:.5, up:.25}, dist:.4},
+  },
+  ACU:{}, GOALS:[], TX:[], defaults:{phase:0, tx:{}, acu:{}}, goalScenes:{}, targetScenes:{},
+  steps:{}, goalsTitle:'', goalsSub:'', escalate:'',
+};
+COND.back.tour = [
+  {nav:'总览', title:'腰痛不是一种病，是一类问题', sub:'同样是腰痛，可能来自椎间盘、小关节、神经根、骶髂关节，也可能是神经系统变敏感了。先找出是什么动作让它痛，讲解和练习才有针对性。',
+    widget:()=>`<div class="sys">${goBtn(1, '<b>危险信号</b><span>先排除要马上就医的情况</span>')}${goBtn(2, '<b>找出诱因</b><span>勾一勾，看更像哪一类</span>')}
+      ${goBtn(3, '<b>七类常见腰痛</b><span>每类都有完整讲解</span>')}${goBtn(4, '<b>日常动作</b><span>弯腰、起床、久坐怎么改</span>')}
+      ${goBtn(5, '<b>基础训练</b><span>热身 + 三个基础动作</span>')}${goBtn(6, '<b>恢复节奏</b><span>去诱因 → 打基础 → 加强</span>')}</div>`,
+    xpl:()=>({svg:figSeg('anat'), cap:'腰椎的基本单位：两节椎骨、中间的椎间盘、后方一对小关节，神经根从椎间孔穿出。', text:[
+      ['为什么要分类','腰痛的来源不同，让它加重的动作也不同：怕弯的和怕仰的，练法几乎相反。'],
+      ['大多数是良性的','约 9 成腰痛找不到严重病因（非特异性腰痛）；骨折、肿瘤、感染、马尾综合征等严重情况不到 1%–2%，但必须先排除。'],
+      ['影像的局限','40 岁以上无症状的人，MRI 上多数能看到椎间盘退变或膨出。影像异常不等于疼痛来源。']]}),
+    pro:()=>[['sure','腰痛是全球导致失能的首要原因；绝大多数为非特异性腰痛。'],['common','先排除严重病理和神经根受压，再按诱发动作和病程分类，是常用的临床思路。'],['cite','Lancet 腰痛系列（2018）；NICE NG59（2016，2020 更新）；WHO 慢性原发性腰痛指南（2023）']],
+    scene:()=>({...BK, view:'overview', skin:[.06,.4], paint:bkp('mf','disc','sij'), labels:[['disc','椎间盘','pain'],['facet','小关节','focus'],['sij','骶髂关节','pain'],['mfLbl','多裂肌','focus']]})},
+  {nav:'危险信号', title:'先排除需要马上就医的情况', sub:'这些情况很少见，但一旦出现，就不能按普通腰痛处理。',
+    widget:()=>`<ul class="tips warn">${[
+      '大小便失禁、排尿困难，或会阴部（坐在自行车座上的部位）麻木 —— 马尾综合征，需急诊',
+      '腿越来越没力、脚抬不起来，或双腿同时麻木无力',
+      '发烧、体重不明原因下降、有肿瘤病史，或夜间、静息时剧痛不缓解',
+      '摔倒、车祸等外伤后，或长期用激素、骨质疏松的人突然腰痛（排除骨折）',
+      '45 岁前起病、晨僵超过半小时、活动后反而减轻、后半夜痛醒（排查强直性脊柱炎）',
+    ].map(t=>`<li>${ICON_WARN}<span>${t}</span></li>`).join('')}</ul><p class="note-s">有任何一条，先去医院；都没有，再往下看。</p>`,
+    pro:()=>[['sure','马尾综合征是外科急症，延误会导致永久性大小便和性功能障碍。'],['sure','有肿瘤史是脊柱转移瘤最重要的危险信号；发热、免疫抑制、静脉用药提示感染。'],['common','单个危险信号的诊断价值有限，需要结合整体情况判断；危险信号不等于诊断。'],['cite','NICE NG59；国际腰痛危险信号共识（Finucane 等，JOSPT 2020）']],
+    scene:()=>({...BK, view:'leg', skin:[.25,.7], bones:.55, nerves:.9, paint:bkp('cord'), labels:[['canal','马尾神经','nerve']]})},
+  {nav:'找诱因', title:'找出让你痛的动作', sub:'腰痛总是被某些动作、姿势或负荷触发。勾出符合的情况，看看更像哪一类。',
+    widget:()=>{ const rk = lbpRank();
+      return `<div class="opts lbq">${LBP_Q.map(q=>`<label class="opt"><input type="checkbox" data-lbq="${q.k}"${lbpAns.has(q.k) ? ' checked' : ''}><span>${q.t}</span></label>`).join('')}</div>
+      <div class="lbp-res">${!lbpAns.size ? `<p class="note-s">勾选后，这里会列出更接近的类型。</p>`
+        : rk.length ? `<h4>更接近这几类（可以同时存在）</h4>${rk.map((x, i)=>lbpCard(x.id, `<span class="lbr-m">${i===0 ? '最接近' : '也可能'}</span>`)).join('')}`
+        : `<p class="note-s">还看不出明显的模式。多数腰痛属于非特异性，可以先从“日常动作”和“基础训练”开始，并请治疗师当面评估。</p>`}
+      ${lbpAns.size ? `<button type="button" class="lbq-x" data-lbq-clear>清空重选</button>` : ''}</div>`; },
+    bind:card=>{ card.querySelectorAll('[data-lbq]').forEach(b=>b.addEventListener('change',()=>{ const k = b.dataset.lbq; if(b.checked) lbpAns.add(k); else lbpAns.delete(k); render(false); }));
+      card.querySelector('[data-lbq-clear]')?.addEventListener('click',()=>{ lbpAns.clear(); render(false); }); },
+    xpl:()=>({svg:figTests(), cap:'检查时会让患者做这几个动作，看哪个诱发熟悉的疼痛、哪个能缓解。', text:[
+      ['弯腰、久坐','诱发或加重：提示屈曲不耐受，常见于椎间盘来源。反复弯腰后腿痛加重、范围扩大，要警惕神经根受压。'],
+      ['后仰','诱发或加重：提示伸展不耐受，常见于小关节、峡部，或椎管狭窄（后仰时椎管变窄）。'],
+      ['走路、久站','腿越走越麻，坐下或前弯就好：典型的椎管狭窄。'],
+      ['单腿站','一侧骨盆附近痛：提示骶髂关节，或髋部问题。'],
+      ['也要找“缓解”的动作','让症状减轻的动作方向，往往就是早期练习的方向（方向性偏好）。']]}),
+    pro:()=>[['exp','按诱发动作分类，是 McGill 等提出的临床思路：先找出并去除诱因，再逐步建立耐受。'],['debate','各种腰痛分类方法的信度、以及用分类指导治疗是否优于通用方案，证据仍不一致；这里只是讲解线索，不是诊断。'],['sure','最终判断需要治疗师当面检查。'],['cite','McGill《There is no such thing as “non-specific back pain”》立场文件（2016）；Laslett 骶髂激发试验（2005）；NASS 腰椎管狭窄指南（2013）']],
+    scene:()=>{ const top = lbpRank()[0]; return top ? LBP_SCENE[top.id] : {...BK, view:'overview', skin:[.06,.4], paint:bkp('mf')}; }},
+  {nav:'七类腰痛', title:'七类常见腰痛', sub:'按让它加重的动作和病程来分。点开任一类，看完整的七步讲解。',
+    widget:()=>`<div class="lbp-res">${LBP_TYPES.map(t=>lbpCard(t.id, `<span class="lbr-m">${t.cue}</span>`)).join('')}</div>`,
+    pro:()=>[['common','同一个人可以同时有几类特点，例如椎间盘问题伴神经根受压，或慢性腰痛伴敏化。'],['sure','分型用于讲解和制定方案，不替代医学诊断。']],
+    scene:()=>({...BK, view:'overview', skin:[.06,.4], paint:bkp('disc','sij','es'), labels:[['disc','椎间盘','pain'],['facet','小关节','focus'],['sij','骶髂关节','pain'],['esLbl','腰背肌肉','release']]})},
+  {nav:'日常动作', title:()=>`日常动作：${CARE_BY[careSel].n}`, sub:'去掉诱因，比任何治疗都重要。先改这几个每天要做很多次的动作。',
+    widget:()=>{ const x = CARE_BY[careSel]; return chipsOf(CARE, careSel, 'data-care') + `<ul class="tips ok">${x.tips.map(t=>`<li>${ICON_OK}<span>${t}</span></li>`).join('')}</ul>`; },
+    bind:bindPick('data-care', v=>careSel = v),
+    xpl:()=>{ const x = CARE_BY[careSel]; return {svg:x.fig(), cap:'', text:x.text}; },
+    pro:()=>[['exp','动作改造（髋铰链、侧身起床、久坐间歇）属于专家共识和临床经验，缺少直接比较的随机试验。'],['common','控制晨起腰椎屈曲在一项随机对照试验中减轻了慢性腰痛（Snook 1998）。'],['common','步行对慢性腰痛的疼痛和功能有小到中等的改善。']],
+    scene:()=>CARE_BY[careSel].scene},
+  {nav:'基础训练', title:()=>`基础训练：${EX_BY[exSel].n}`, sub:()=>`${EX_BY[exSel].sub}。${EX_BY[exSel].dose}。练的是耐力和控制：每次只撑几秒，多做几组，动作不变形。`,
+    widget:()=>{ const x = EX_BY[exSel]; return chipsOf(EXS, exSel, 'data-ex') + `<ul class="tips ok">${x.tips.map(t=>`<li>${ICON_OK}<span>${t}</span></li>`).join('')}</ul>`; },
+    bind:bindPick('data-ex', v=>exSel = v),
+    xpl:()=>{ const x = EX_BY[exSel]; return {svg:x.fig(), cap:'', text:x.text}; },
+    pro:()=>[['common','改良卷腹、侧桥、鸟狗式在肌电与脊柱负荷研究中，以较低的腰椎压力获得较充分的躯干肌激活（McGill 的实验室研究）。'],['common','运动治疗是各指南对慢性腰痛的核心推荐；不同运动类型之间差别不大，坚持比选择更重要。'],['exp','“撑几秒、多组、逐组递减”的安排用于练耐力、避免疲劳后动作变形。'],['cite','McGill 等躯干稳定训练的肌电与负荷研究；WHO 慢性原发性腰痛指南（2023）']],
+    scene:()=>EX_BY[exSel].scene},
+  {nav:'恢复节奏', title:'修腰分三步：去诱因 → 打基础 → 加强', sub:'疼痛不是一条直线往下走，会有起伏。看一周的趋势，而不是一天的感受。',
+    widget:()=>`<ul class="tips ok"><li>${ICON_OK}<span><b>第一步</b>：找出让你痛的动作，先避开或改掉；疼痛明显下降前，不急着“练”。</span></li>
+      <li>${ICON_OK}<span><b>第二步</b>：每天快走几次 + 基础三项训练，以“练完不比练前更痛、第二天不加重”为界。</span></li>
+      <li>${ICON_OK}<span><b>第三步</b>：把髋铰链用到搬东西、运动里，逐步加重量和时间，回到想做的事。</span></li>
+      <li>${ICON_WARN}<span>出现腿越来越没力、大小便异常，或 6 周没有好转，请复诊。</span></li></ul>
+      <div class="end-acts"><a class="back" href="#">看所有典型病症</a><a class="back" href="#new">分析我的症状</a></div>`,
+    xpl:()=>({svg:figStages(), cap:'', text:[
+      ['为什么先去诱因','如果每天还在反复做让它痛的动作，组织一直处在“刚好一点又被刺激”的状态，再多治疗也难以见效。'],
+      ['为什么练耐力','腰背的大多数日常任务需要的是长时间的稳定，而不是一次的最大力量。'],
+      ['复发是常态','约三分之一的人一年内会再痛一次。知道怎么处理（减少诱因、保持活动），复发就不可怕。']]}),
+    pro:()=>[['common','“去除诱因 → 建立基础 → 提升表现”的分阶段思路，来自 McGill 的临床实践。'],['sure','保持活动、运动治疗和自我管理教育，是各指南一致的核心推荐。'],['cite','NICE NG59；WHO 慢性原发性腰痛指南（2023）；Lancet 腰痛系列（2018）']],
+    scene:()=>({...BK, view:'back', paint:bkp('back','glut'), labels:[['mfLbl','练耐力','focus'],['hipLbl','用髋发力','cuff']]})},
 ];
 
 const matchRef = name=>{ const n = String(name||''); return REFS.find(r=>r.kw.some(k=>n.includes(k))) || (/腱鞘炎/.test(n) && /腕|拇/.test(n) ? REF_BY.wrist : null); };
@@ -2217,6 +2438,360 @@ function figPlantar(st){
     + fL(66,146,20,40,now?['附着处增厚','> 4 mm']:['跟骨内侧结节','（附着处）'],now||st==='what'?'r':'','start'));
 }
 
+/* ── 腰背专区：平面图 ── */
+// stick person (side view). P: hd nk hp kn an ft el wr (+ kn2 an2 ft2 el2 wr2 far side), c = trunk bend control point, spine:'ok'|'bad'
+const fMan = (P, o={})=>{
+  const pl = pts=>'M' + pts.filter(Boolean).map(p=>p.join(' ')).join(' L');
+  const limb = (pts, w, far)=>pts.every(Boolean) ? `<g${far ? ' class="pp2"' : ''}><path class="pp-o" d="${pl(pts)}" stroke-width="${w+2.6}"/><path class="pp-l" d="${pl(pts)}" stroke-width="${w}"/></g>` : '';
+  const sh = P.sh || P.nk, trunk = P.c ? `M${P.nk.join(' ')} Q${P.c.join(' ')} ${P.hp.join(' ')}` : `M${P.nk.join(' ')} L${P.hp.join(' ')}`;
+  const s = o.s || 1, w = k=>k*s;
+  return limb([sh, P.el2, P.wr2], w(6.5), true) + limb([P.hp, P.kn2, P.an2, P.ft2], w(8.5), true)
+    + `<path class="pp-o" d="${trunk}" stroke-width="${w(15)+2.6}"/><path class="pp-l" d="${trunk}" stroke-width="${w(15)}"/>`
+    + (P.spine ? `<path class="spn-${P.spine}" d="${trunk}" stroke-width="${w(3.2)}"/>` : '')
+    + limb([P.hp, P.kn, P.an, P.ft], w(8.5)) + limb([sh, P.el, P.wr], w(6.5))
+    + `<circle class="hd" cx="${P.hd[0]}" cy="${P.hd[1]}" r="${w(9.5)}"/>`;
+};
+const fMark = (x,y,ok)=>`<circle class="${ok ? 'mk-ok' : 'mk-no'}" cx="${x}" cy="${y}" r="8"/>` + (ok ? `<path class="mk-l" d="M${x-3.6} ${y}l2.6 2.8 4.8-5.4"/>` : `<path class="mk-l" d="M${x-3} ${y-3}l6 6M${x+3} ${y-3}l-6 6"/>`);
+const fGnd = (x1,x2,y)=>`<path class="gnd" d="M${x1} ${y}L${x2} ${y}"/>`;
+
+// back of the body (the patient's right is on the viewer's right)
+const BACK_SIL = (()=>{ const arm = 'M136 50 C144 54 148 62 148 74 L151 124 C151 133 142 134 141 126 L136 82 Z', leg = 'M102 160 L138 160 C140 182 137 206 133 232 L114 232 C112 206 106 184 102 160 Z';
+  return `<circle cx="100" cy="20" r="12"/><rect x="94" y="30" width="12" height="10"/><path d="M72 40 C84 35 116 35 128 40 L136 50 L134 96 C133 108 134 118 138 130 L140 152 C140 160 134 164 126 164 L74 164 C66 164 60 160 60 152 L62 130 C66 118 67 108 66 96 L64 50 Z"/>`
+    + `<path d="${arm}"/><path d="${fMirror(arm,100)}"/><path d="${leg}"/><path d="${fMirror(leg,100)}"/><ellipse cx="124" cy="236" rx="11" ry="5"/><ellipse cx="76" cy="236" rx="11" ry="5"/>`; })();
+const fBackMap = (label, body)=>fSvg(360,248,label, fT(8,14,'从背后看','h') + fT(150,60,'右','h','middle') + fT(50,60,'左','h','middle') + fSil(BACK_SIL)
+  + `<path class="gh" d="M100 44 L100 150"/><circle class="gh" cx="92" cy="140" r="2.2"/><circle class="gh" cx="108" cy="140" r="2.2"/>` + body);
+
+/* 运动节段侧面观：前方在左。st: 'anat' | 'neutral' | 'flex' | 'ext'；opt.fissure 纤维环裂隙 */
+function figSeg(st, opt={}){
+  const rot = st==='flex' ? -7 : st==='ext' ? 6 : 0, PX = 104, PY = 122;
+  const vert = dy=>`<rect class="bone" x="60" y="${52+dy}" width="80" height="52" rx="7"/>`
+    + `<path class="bone" d="M140 ${62+dy} L166 ${62+dy} L166 ${30+dy} L180 ${30+dy} L180 ${56+dy} L186 ${56+dy} L188 ${64+dy} L240 ${78+dy} L242 ${94+dy} L198 ${96+dy} L198 ${140+dy} L182 ${140+dy} L182 ${92+dy} L166 ${92+dy} L166 ${80+dy} L140 ${80+dy} Z"/>`;
+  const [a1x,a1y] = fRot(60,104,PX,PY,rot), [a2x,a2y] = fRot(140,104,PX,PY,rot);
+  const disc = `M${a1x} ${a1y} L${a2x} ${a2y} C${a2x+3} ${(a2y+140)/2-8} 145 ${(a2y+140)/2+8} 140 140 L60 140 C55 ${(a1y+140)/2+6} ${a1x-3} ${(a1y+140)/2-6} ${a1x} ${a1y} Z`;
+  const nx = PX + (st==='flex' ? 13 : st==='ext' ? -9 : 0);
+  const rootHot = st==='ext', facetHot = st==='ext', annHot = st==='flex';
+  let LBL = '';
+  if(st==='anat') LBL = fL(84,66,14,40,'椎体','','end') + fL(66,122,14,104,'椎间盘','','end') + fL(104,122,14,150,'髓核','','end') + fT(76,84,'L4','b') + fT(76,172,'L5','b')
+    + fL(153,98,236,74,['神经根从','椎间孔穿出']) + fL(181,130,236,120,['小关节','（关节突关节）']) + fL(224,86,236,30,'棘突') + fL(150,186,236,170,['后方：椎管','（马尾神经）']);
+  else if(st==='neutral') LBL = fL(104,122,236,110,['压力均匀','分布在整个椎间盘']) + fL(181,130,236,160,['小关节只分担','一小部分重量']);
+  else if(st==='flex') LBL = fT(68,30,'前方受压','r') + fL(144,124,236,104,['后方纤维环被拉紧','髓核往后挤'],'r')
+    + (opt.fissure ? fL(130,120,236,150,['反复弯折后','出现细小裂隙'],'r') : fL(181,124,236,150,['小关节张开']));
+  else if(st==='ext') LBL = fL(182,132,236,140,['小关节互相挤压'],'r') + fL(153,102,236,96,['椎间孔变窄'],'r') + fL(104,122,236,40,['髓核往前移，','后方纤维环卸力']);
+  let s = `<g transform="translate(56 0)">`
+    + vert(88) + `<path class="disc" d="${disc}"/>`
+    + `<ellipse class="nuc" cx="${nx}" cy="${PY}" rx="${st==='flex' ? 16 : 18}" ry="${st==='flex' ? 9 : 8}"/>`
+    + (annHot ? `<path class="arc-r" d="M${a2x+1} ${a2y+6} C146 ${(a2y+140)/2} 146 ${(a2y+140)/2+6} 141 137"/>` : '')
+    + (opt.fissure ? `<path class="tear" d="M${nx+12} ${PY} L${nx+20} ${PY-3} L${nx+26} ${PY+2} L${nx+32} ${PY-1}"/>` : '')
+    + `<g transform="rotate(${rot} ${PX} ${PY})">${vert(0)}</g>`
+    + `<ellipse class="nerve" cx="153" cy="${rootHot ? 102 : 98}" rx="${rootHot ? 5.5 : 7}" ry="${rootHot ? 8 : 10}"/>`
+    + `<ellipse class="${facetHot ? 'cap-hot' : 'cap'}" cx="181" cy="${st==='flex' ? 124 : 130}" rx="8" ry="${st==='flex' ? 19 : 15}" stroke-width="${facetHot ? 2.6 : 1.6}"/>`
+    + (facetHot ? fHot(182,132,15) + fHot(153,102,11) : '')
+    + (st==='flex' ? fA(nx-14, PY+16, nx+8, PY+16, 'arr') + fA(60,30,60,58,'arr') : '')
+    + (st==='ext' ? fA(232,40,224,66,'arr') : '')
+    + LBL + `</g>`;
+  s += fT(8,14,{anat:'侧面看 · 前方在左', neutral:'侧面看 · 腰保持中立', flex:'侧面看 · 往前弯腰', ext:'侧面看 · 往后仰'}[st],'h');
+  return fSvg(400,236, {anat:'腰椎运动节段侧面观', neutral:'腰保持中立时的运动节段', flex:'弯腰时椎间盘后方受拉', ext:'后仰时小关节受挤压'}[st], s);
+}
+
+/* 腰椎横断面（L3）：肌肉分层。st: 'what' | 'guard' */
+function figLumbarXS(st){
+  const hot = st==='guard', mus = hot ? 'mus-hot' : 'mus';
+  const es = 'M140 132 C126 124 108 122 96 128 C86 140 90 160 106 166 C122 172 138 168 142 158 Z';
+  const mf = 'M147 128 C138 128 132 136 132 146 C132 158 140 166 147 166 Z';
+  return fSvg(360,212,'腰部横断面：背部肌肉的分层', fT(8,14,'从上往下看 · L3 水平','h') + fT(150,30,'前（腹侧）','h','middle') + fT(150,206,'后（背侧）','h','middle')
+    + `<ellipse class="xs" cx="150" cy="112" rx="112" ry="84"/>`
+    + `<path class="abw" d="M70 128 C46 96 56 58 96 40"/><path class="abw" d="${fMirror('M70 128 C46 96 56 58 96 40',150)}"/>`
+    + `<ellipse class="mus" cx="114" cy="74" rx="15" ry="19"/><ellipse class="mus" cx="186" cy="74" rx="15" ry="19"/>`
+    + `<ellipse class="mus" cx="84" cy="114" rx="14" ry="12"/><ellipse class="mus" cx="216" cy="114" rx="14" ry="12"/>`
+    + `<ellipse class="bone" cx="150" cy="70" rx="28" ry="22"/>`
+    + fLine('bone', 'M128 92 L92 100', 6) + fLine('bone', 'M172 92 L208 100', 6)
+    + fLine('bone', 'M128 88 C124 112 138 124 150 124 C162 124 176 112 172 88', 7)
+    + `<circle class="sac" cx="150" cy="104" r="11"/><path class="bone" d="M146 122 L154 122 L153 166 L147 166 Z"/>`
+    + `<path class="${mus}" d="${es}"/><path class="${mus}" d="${fMirror(es,150)}"/><path class="${mus}" d="${mf}"/><path class="${mus}" d="${fMirror(mf,150)}"/>`
+    + `<path class="cap" stroke-width="2" d="M72 126 C84 172 122 182 150 182 C178 182 216 172 228 126"/>`
+    + (hot ? fA(104,188,112,172,'arr') + fA(196,188,188,172,'arr') : '')
+    + fL(176,62,270,40,'椎体') + fL(198,80,270,64,'腰大肌') + fL(226,116,270,92,'腰方肌')
+    + fL(206,146,270,124, hot ? ['竖脊肌：','保护性收紧'] : '竖脊肌', hot ? 'r' : '') + fL(156,150,270,160, hot ? ['多裂肌：','一起绷紧'] : ['多裂肌：','紧贴棘突'], hot ? 'r' : '')
+    + fL(222,154,270,190,'胸腰筋膜') + fL(62,96,14,48,['腹壁三层肌'],'','start'));
+}
+
+/* 负荷与承受能力 */
+function figTolerance(st){
+  const now = st==='now', X0 = 46, Y0 = 176;
+  const cap = 'M46 66 C80 60 104 98 128 104 C152 110 172 74 206 68 C246 62 280 72 334 66';
+  const bar = (x, top, cls)=>`<rect class="${cls}" x="${x-9}" y="${top}" width="18" height="${Y0-top}" rx="3"/>`;
+  return fSvg(360,212, now ? '一次负荷超过了当时的承受能力' : '负荷低于承受能力时不会受伤', fT(8,14,'负荷 vs 承受能力（示意）','h')
+    + `<path class="ax" d="M${X0} 30 L${X0} ${Y0} L340 ${Y0}"/>` + fT(X0-6,40,'受力','s','end') + fT(340,Y0+16,'一天中的时间','s','end')
+    + bar(72,150,'ld-ok') + fT(72,Y0+14,'走路','s','middle') + bar(258,160,'ld-ok') + fT(258,Y0+14,'坐着','s','middle')
+    + (now ? bar(128,86,'ld-bad') + fT(128,Y0+14,'弯腰搬重','s','middle') + `<circle class="painz pulse" cx="128" cy="92" r="13"/>` + fL(137,90,190,128,['这次超过了','承受能力'],'r')
+           : bar(206,86,'ld-ok') + fT(206,Y0+14,'弯腰搬重','s','middle') + fL(206,84,232,112,['同样的重量，','状态好时没问题']))
+    + `<path class="capl" d="${cap}"/>` + fL(312,67,300,22,['承受能力：随疲劳、','久坐、刚起床而下降'],'a','end')
+    + (now ? fT(116,116,['刚起床','久坐后'],'s','end') : ''));
+}
+
+/* 椎管狭窄横断面 */
+function figStenAxial(st){
+  const now = st==='now', CX = 150;
+  const disc = now ? 'M86 80 C86 48 116 38 150 38 C184 38 214 48 214 80 C214 104 198 116 180 118 C168 124 160 128 150 128 C140 128 132 124 120 118 C102 116 86 104 86 80 Z'
+                   : 'M86 80 C86 48 116 38 150 38 C184 38 214 48 214 80 C214 104 198 116 180 116 C168 116 162 110 150 110 C138 110 132 116 120 116 C102 116 86 104 86 80 Z';
+  const fr = now ? 22 : 15, fx = now ? 18 : 0;
+  const cauda = (now ? [[146,140],[152,139],[158,141],[149,145],[155,145],[143,144]] : [[142,132],[150,128],[158,132],[144,142],[152,140],[160,144],[150,150],[140,150]]).map(([x,y])=>`<circle class="cauda" cx="${x}" cy="${y}" r="2.6"/>`).join('');
+  return fSvg(360,236, now ? 'L4–L5 水平：椎管被三面挤窄' : 'L4–L5 水平：正常椎管', fT(8,14,'从上往下看 · L4–L5 水平','h') + fT(CX,32,'前','h','middle')
+    + `<path class="disc" d="${disc}"/><ellipse class="nuc" cx="150" cy="78" rx="24" ry="13"/>`
+    + (now ? `<path class="sac" d="M136 136 C140 130 160 130 164 136 C168 144 160 150 150 150 C140 150 132 144 136 136 Z"/>` : `<circle class="sac" cx="150" cy="138" r="20"/>`) + cauda
+    + `<circle class="nerve" cx="${now ? 128 : 124}" cy="128" r="${now ? 4.5 : 6}"/><circle class="nerve" cx="${now ? 172 : 176}" cy="128" r="${now ? 4.5 : 6}"/>`
+    + `<path class="lf" stroke-width="${now ? 10 : 3.5}" d="M${now ? 124 : 118} ${now ? 154 : 160} C130 ${now ? 160 : 172} 140 ${now ? 160 : 176} 150 ${now ? 160 : 176} C160 ${now ? 160 : 176} 170 ${now ? 160 : 172} ${now ? 176 : 182} ${now ? 154 : 160}"/>`
+    + `<ellipse class="bone" cx="${108+fx*.4}" cy="156" rx="${fr}" ry="${now ? 16 : 11}"/><ellipse class="bone" cx="${192-fx*.4}" cy="156" rx="${fr}" ry="${now ? 16 : 11}"/>`
+    + `<path class="bone" d="M116 168 C126 182 140 186 150 186 C160 186 174 182 184 168 L194 174 C180 194 164 200 150 200 C136 200 120 194 106 174 Z"/>`
+    + `<path class="bone" d="M144 198 L156 198 L154 228 L146 228 Z"/>` + fT(162,226,'后','h')
+    + (now ? fHot(150,140,22) + fL(150,124,236,52,'椎间盘向后膨出','r') + fL(196,150,236,96,['小关节增生、','变大'],'r') + fL(168,160,236,186,'黄韧带增厚、内折','r') + fL(162,142,236,140,['硬膜囊被挤扁，','马尾神经挤在一起'],'r')
+           : fL(206,64,236,52,'椎间盘') + fL(170,138,236,126,['硬膜囊','（马尾神经）','空间充裕']) + fL(204,156,236,178,'小关节') + fL(176,172,236,206,'黄韧带：薄')));
+}
+
+/* 骨盆后面观（患者右侧在右） */
+function figPelvis(st){
+  const now = st==='now', CX = 130;
+  const il = 'M160 52 C176 30 216 20 238 30 C250 42 248 70 236 92 C226 110 212 124 196 136 L186 166 C182 176 172 176 168 166 L160 122 Z';
+  const sj = 'M160 54 C163 80 161 104 152 126';
+  const gm = 'M162 74 C190 96 220 130 240 176 L228 184 C210 142 184 110 156 92 Z';
+  return fSvg(360,226, now ? '右侧骶髂关节受剪切、变敏感' : st==='normal' ? '骶髂关节靠韧带和臀肌锁紧' : '骨盆后面观：骶髂关节的位置', fT(8,14,'从背后看','h') + fT(8,30,'左','h') + fT(246,14,'右','h')
+    + `<rect class="bone" x="112" y="14" width="36" height="22" rx="5"/><rect class="disc" x="111" y="36" width="38" height="8" rx="3"/>`
+    + `<path class="bone" d="${il}"/><path class="bone" d="${fMirror(il,CX)}"/>`
+    + `<path class="bone" d="M100 46 L160 46 C162 80 156 120 140 150 L130 172 L120 150 C104 120 98 80 100 46 Z"/>`
+    + [62,84,106,128].map(y=>`<circle class="hole" cx="118" cy="${y}" r="3.4"/><circle class="hole" cx="142" cy="${y}" r="3.4"/>`).join('')
+    + `<circle class="bone" cx="166" cy="60" r="5"/><circle class="bone" cx="94" cy="60" r="5"/>`
+    + fLine('lig', 'M146 136 L176 170', 5) + fLine('lig', fMirror('M146 136 L176 170',CX), 5)
+    + [62,74,86,98,110].map(y=>`<path class="lig-l" stroke-width="3" d="M${152+(y-60)*.05} ${y} L${170-(y-60)*.12} ${y+6}"/>`).join('')
+    + `<path class="${now ? 'cap-hot' : 'cap'}" stroke-width="${now ? 3.4 : 2}" d="${sj}"/><path class="cap" stroke-width="2" d="${fMirror(sj,CX)}"/>`
+    + (st==='normal' ? `<path class="mus" opacity=".7" d="${gm}"/><path class="mus" opacity=".7" d="${fMirror(gm,CX)}"/>` + fA(214,96,170,88,'arr-a') + fA(46,96,90,88,'arr-a') : '')
+    + (now ? fHot(160,90,18) : '')
+    + fL(148,26,262,26,'L5') + fL(130,100,262,52,'骶骨') + fL(166,60,262,74,['髂后上棘','（腰带下小窝）'])
+    + (now ? fL(158,104,262,112,['骶髂关节：','韧带、关节囊敏感'],'r') : fL(158,104,262,112,['骶髂关节','（只动几度）']))
+    + (st==='normal' ? fL(226,150,262,156,['臀大肌收紧，','把关节挤紧'],'a') : fL(170,126,262,154,'骶髂后韧带'))
+    + fL(166,160,262,196,'骶结节韧带'));
+}
+
+/* 慢性疼痛：报警系统 */
+function figAlarm(){
+  return fSvg(360,200,'疼痛信号的传递与放大', fT(8,14,'疼痛是怎样产生的（示意）','h')
+    + `<rect class="box" x="14" y="126" width="84" height="46" rx="10"/>` + fT(56,146,'腰部组织','','middle') + fT(56,162,'发出信号','s','middle')
+    + `<rect class="box" x="134" y="126" width="92" height="46" rx="10"/>` + fT(180,146,'脊髓','','middle') + fT(180,162,'放大或减弱','s','middle')
+    + `<rect class="box" x="246" y="30" width="104" height="54" rx="12"/>` + fT(298,52,'大脑','','middle') + fT(298,70,'综合判断：危险吗？','s','middle')
+    + fA(100,149,130,149,'arr') + fA(228,136,268,88,'arr')
+    + `<circle class="knob" cx="212" cy="112" r="9"/><path class="mk-l" style="stroke:var(--pain)" d="M212 112 L218 105"/>` + fT(198,100,'音量','s','end')
+    + `<path class="arr-a" stroke-dasharray="5 4" d="M300 86 C300 140 260 166 230 160"/><path class="arr-a ah" d="M228 160 L237 155 L236 166 Z"/>` + fT(302,136,['下行调节：','可调大，','也可调小'],'a')
+    + [['睡眠',196,30],['压力',196,46],['情绪',196,62],['担心、怕动',178,78]].map(([t,x,y])=>fT(x,y+4,t,'s','end') + fA(x+4,y,244,y<70?y+10:66,'arr-a')).join(''));
+}
+/* 慢性疼痛：刺激—疼痛曲线 */
+function figSensCurve(st){
+  const now = st==='now', X0 = 50, Y0 = 176;
+  const nrm = 'M50 176 L170 176 C206 176 228 124 256 74 L300 46', sen = 'M50 176 L84 176 C116 168 142 104 176 62 L214 42';
+  return fSvg(360,210, now ? '疼痛敏化：曲线左移' : '正常的刺激—疼痛关系', fT(8,14,'刺激越强，痛越重（示意）','h')
+    + `<path class="ax" d="M${X0} 30 L${X0} ${Y0} L336 ${Y0}"/>` + fT(X0-6,42,'疼痛','s','end') + fT(336,Y0+16,'刺激强度','s','end')
+    + `<path class="${now ? 'gh' : 'capl'}" d="${nrm}"/><path class="${now ? 'curve-r' : 'gh'}" d="${sen}"/>`
+    + `<path class="gh" d="M124 ${Y0} L124 40"/>` + fT(124,Y0+16,'轻轻一碰','s','middle') + `<path class="gh" d="M232 ${Y0} L232 40"/>` + fT(232,Y0+16,'用力按压','s','middle')
+    + (now ? `<circle class="hot-d" cx="124" cy="136" r="4"/><circle class="hot-d" cx="232" cy="40" r="4"/>` + fL(124,136,70,100,['不该痛也痛','（触诱发痛）'],'r','end') + fL(226,42,262,96,['同样刺激，','痛得更重','（痛觉过敏）'],'r')
+           : fL(232,118,262,140,['正常：刺激大到','一定程度才痛'],'a') + fT(124,168,'不痛','s','middle')));
+}
+
+/* ── 腰背专区导览用的图 ── */
+function figTests(){
+  const P = (dx, p)=>`<g transform="translate(${dx} 0)">${fMan(p, {s:.72})}</g>`;
+  const G = 118, lab = (x,t)=>fT(x,G+18,t,'','middle');
+  return fSvg(360,148,'五个常用的诱发动作', fGnd(4,356,G)
+    + P(0, {hd:[60,68], nk:[54,58], c:[42,38], hp:[28,68], kn:[31,92], an:[30,116], ft:[38,117], el:[55,80], wr:[56,96]}) + lab(36,'弯腰')
+    + `<path class="furn" d="M86 96 L114 96 M88 96 L86 118 M112 96 L112 118 M88 96 L86 60"/>`
+    + P(72, {hd:[34,40], nk:[28,52], c:[18,70], hp:[30,92], kn:[52,92], an:[54,116], ft:[61,117], el:[40,74], wr:[52,78]}) + lab(108,'久坐')
+    + P(144, {hd:[22,20], nk:[28,32], c:[44,48], hp:[36,68], kn:[37,92], an:[36,116], ft:[44,117], el:[24,56], wr:[32,66]}) + lab(180,'后仰')
+    + P(216, {hd:[38,20], nk:[36,32], hp:[34,68], kn:[42,92], an:[48,114], ft:[56,116], kn2:[28,92], an2:[20,112], ft2:[27,117], el:[30,50], wr:[24,64], el2:[42,50], wr2:[50,60]}) + lab(252,'走路、久站')
+    + P(288, {hd:[36,20], nk:[36,32], hp:[36,68], kn:[37,92], an:[36,116], ft:[44,117], kn2:[50,84], an2:[44,102], ft2:[50,104], el:[46,44], wr:[58,48], el2:[26,46], wr2:[16,50]}) + lab(324,'单腿站'));
+}
+function figHinge(){
+  return fSvg(360,214,'弯腰的两种方式', fGnd(10,350,198)
+    + fMan({hd:[130,140], nk:[118,126], c:[96,72], hp:[66,112], kn:[72,154], an:[70,194], ft:[84,196], el:[118,154], wr:[120,180], spine:'bad'})
+    + fMan({hd:[290,92], nk:[276,98], hp:[214,124], kn:[248,158], an:[234,194], ft:[248,196], el:[278,126], wr:[282,154], spine:'ok'})
+    + fMark(20,20,false) + fT(32,24,'腰弓起来','r') + fMark(190,20,true) + fT(202,24,'屁股往后坐，用髋弯','a')
+    + fL(92,82,120,48,['椎间盘后方','被反复拉紧'],'r') + fL(214,124,190,152,['髋关节','在弯'],'a','end') + fL(246,110,272,54,['腰背','保持平直'],'a'));
+}
+function figLogRoll(){
+  const bed = x=>`<path class="furn" d="M${x} 112 L${x+104} 112 M${x+4} 112 L${x+4} 136 M${x+100} 112 L${x+100} 136"/>`;
+  return fSvg(360,170,'起床的三步', bed(6) + bed(126) + bed(246)
+    + fMan({hd:[20,100], nk:[32,104], hp:[70,104], kn:[86,82], an:[100,104], ft:[104,96], el:[48,108], wr:[60,106]}, {s:.85})
+    + fMan({hd:[140,92], nk:[152,98], hp:[186,104], kn:[206,98], an:[196,106], ft:[204,108], el:[168,90], wr:[176,102]}, {s:.85})
+    + fMan({hd:[280,52], nk:[284,64], hp:[300,102], kn:[326,104], an:[330,134], ft:[340,136], el:[268,86], wr:[262,108]}, {s:.85})
+    + fT(58,156,'1 仰卧屈膝','','middle') + fT(178,156,'2 整体翻成侧躺','','middle') + fT(298,156,'3 手撑起身','','middle')
+    + fA(110,64,130,64,'arr-a') + fA(230,64,250,64,'arr-a') + fT(176,40,'肩和骨盆一起转，别拧腰','a','middle'));
+}
+function figSitStand(){
+  return fSvg(360,206,'坐一会儿，站一会儿', fGnd(10,350,190)
+    + `<path class="furn" d="M48 146 L96 146 M52 146 L50 188 M92 146 L94 188 M50 146 L46 94 M112 112 L176 112 M170 112 L170 188"/>`
+    + fMan({hd:[78,72], nk:[74,88], hp:[70,140], kn:[110,140], an:[112,186], ft:[124,188], el:[90,116], wr:[122,110], spine:'ok'})
+    + `<circle class="knob" cx="210" cy="78" r="16"/><path class="mk-l" style="stroke:var(--accent)" d="M210 68 L210 78 L218 82"/>` + fT(210,112,'20–30 分钟','a','middle')
+    + fA(192,134,232,134,'arr-a')
+    + fMan({hd:[290,40], nk:[290,54], hp:[290,108], kn:[294,148], an:[292,186], ft:[304,188], kn2:[284,148], an2:[276,184], ft2:[286,188], el:[300,80], wr:[304,104], spine:'ok'})
+    + fT(290,26,'站起来走走','a','middle') + fL(52,122,12,62,['腰后放','小靠垫'],'','start'));
+}
+function figMorning(){
+  return fSvg(360,196,'起床后先别弯腰', fGnd(10,350,180)
+    + `<circle class="sun" cx="40" cy="36" r="13"/>` + [0,45,90,135,180,225,270,315].map(a=>{ const r = a*Math.PI/180; return `<path class="sunr" d="M${r1(40+18*Math.cos(r))} ${r1(36+18*Math.sin(r))} L${r1(40+24*Math.cos(r))} ${r1(36+24*Math.sin(r))}"/>`; }).join('')
+    + fT(70,40,['起床后约 1 小时内，','椎间盘最“饱满”'],'')
+    + fMan({hd:[126,138], nk:[116,124], c:[96,82], hp:[70,114], kn:[72,150], an:[70,176], ft:[84,178], el:[118,152], wr:[120,172], spine:'bad'}, {s:.95})
+    + fMark(60,92,false) + fT(140,100,['弯腰拉伸、','系鞋带'],'r')
+    + fMan({hd:[262,70], nk:[260,84], hp:[256,128], kn:[266,154], an:[274,176], ft:[284,178], kn2:[248,154], an2:[238,174], ft2:[246,179], el:[252,104], wr:[246,124], el2:[268,104], wr2:[276,118], spine:'ok'}, {s:.95})
+    + fMark(228,58,true) + fT(298,96,['先走动、','洗漱、','吃早饭'],'a'));
+}
+function figWalk(){
+  return fSvg(360,196,'快走：短而多次', fGnd(10,350,180)
+    + fMan({hd:[178,40], nk:[176,56], hp:[170,112], kn:[188,142], an:[198,176], ft:[210,178], kn2:[160,144], an2:[144,170], ft2:[152,178], el:[164,84], wr:[156,104], el2:[188,82], wr2:[202,92], spine:'ok'})
+    + `<path class="gh" d="M112 70 L136 70 M104 90 L130 90 M114 110 L134 110"/>`
+    + fL(202,92,250,60,['手臂摆起来']) + fL(180,80,250,96,['身体挺直，','步子自然、稍快']) + fT(250,150,['每次 5–10 分钟，','一天 2–3 次'],'a') + fT(20,150,['走路时脊柱负荷低，','腰背肌肉交替工作'],'m'));
+}
+function figCatCamel(){
+  const base = {nk:[192,108], hp:[100,106], kn:[100,150], an:[58,150], ft:[52,146], el:[194,128], wr:[194,150]};
+  return fSvg(360,182,'猫驼式', fGnd(10,350,154)
+    + `<path class="gh" stroke-width="1.6" d="M192 108 Q146 128 100 106"/><circle class="gh" cx="208" cy="96" r="9.5"/>`
+    + fMan({...base, c:[146,72], hd:[204,124], spine:'ok'})
+    + fL(146,90,150,30,['慢慢拱背'],'a','middle') + fL(146,118,250,128,['再慢慢塌腰','（虚线，不到底）'],'','start')
+    + fT(220,40,['7–8 个来回，','只为让腰“润滑”，','不是拉伸'],'m'));
+}
+function figCurlUp(){
+  return fSvg(360,176,'改良卷腹', fGnd(10,350,160)
+    + fMan({hd:[244,138], nk:[226,146], hp:[146,152], kn:[104,152], an:[62,153], ft:[56,142], kn2:[108,118], an2:[80,152], ft2:[72,154], el:[196,158], wr:[160,154]})
+    + fL(108,118,70,60,['一条腿屈膝','（固定骨盆）'],'','end') + fL(162,154,150,100,['双手垫在腰下，','保留腰的自然弧度'],'a','end')
+    + fL(244,128,256,50,['头和肩只抬起一点点','下巴不收，颈不弯'],'a','end') + fT(270,120,'撑 8–10 秒','a'));
+}
+function figSideBridge(){
+  return fSvg(360,180,'侧桥', fGnd(10,350,156)
+    + fMan({hd:[50,98], nk:[62,108], sh:[62,110], hp:[160,128], kn:[220,142], an:[286,152], ft:[296,148], el:[62,152], wr:[96,152], el2:[96,110], wr2:[140,120]})
+    + fL(62,150,40,60,['肘在肩','正下方'],'','end') + fL(160,128,180,70,['臀部别往下掉，','头到脚一条直线'],'a') + fT(220,108,'撑 8–10 秒，两侧都做','a')
+    + fT(12,176,'初学：膝盖弯曲着地做；进阶：双脚叠放','m'));
+}
+function figBirdDog(){
+  return fSvg(360,180,'鸟狗式', fGnd(10,350,152)
+    + fMan({hd:[208,98], nk:[192,106], hp:[104,106], kn:[104,150], an:[62,150], ft:[56,146], el2:[194,128], wr2:[194,150], el:[226,104], wr:[262,102], kn2:[66,104], an2:[30,104], ft2:[26,96], spine:'ok'})
+    + fL(244,102,262,60,['手臂向前伸平'],'a') + fL(48,104,40,60,['对侧腿向后伸平'],'a','start') + fT(150,170,'腰别塌，骨盆别转','a','middle')
+    + fT(340,170,'撑 8–10 秒，换边','a','end'));
+}
+function figStages(){
+  const st = (x,y,n,t,s,cls)=>`<rect class="${cls}" x="${x}" y="${y}" width="104" height="${168-y}" rx="8"/>` + fT(x+10,y+20,`${n} ${t}`,'') + fT(x+10,y+38,s,'s');
+  return fSvg(360,184,'修腰的三个阶段', fGnd(6,354,168)
+    + st(8,112,'1','去掉诱因',['找出并避开','让你痛的动作'],'stg1') + st(124,72,'2','打基础',['走路 +','基础三项训练'],'stg2') + st(240,32,'3','加强',['用髋发力、','逐步加量、','回到运动'],'stg3')
+    + fA(112,110,128,92,'arr-a') + fA(228,70,244,52,'arr-a'));
+}
+
+const XPL_BACK = {
+  acute_lbp:{
+    where:{fig:()=>fBackMap('急性腰痛的疼痛范围', `<ellipse class="painz pulse" cx="113" cy="118" rx="11" ry="17"/><ellipse class="painz" opacity=".18" cx="87" cy="118" rx="10" ry="15"/>`
+      + fL(116,112,190,92,['腰下部痛，','一侧或两侧'],'r') + fL(87,124,190,130,['腰发僵，','直不起来']) + fL(124,190,190,180,['腿不痛、不麻'])), cap:`${sw('pain','疼痛区')}`, text:[
+      ['非特异性腰痛','找不到明确病理来源（骨折、肿瘤、感染、神经根受压等）的腰痛，约占所有腰痛的 9 成。名字听起来含糊，但它本身是良性的。'],
+      ['急性 / 亚急性 / 慢性','按病程分：< 6 周为急性，6–12 周为亚急性，> 12 周为慢性。'],
+      ['为什么不拍片','排除危险信号后，影像不会改变治疗，还常看到与症状无关的“退变”，反而让人更担心。'],
+      ['自然病程','多数人 2–6 周内疼痛和功能明显改善；约三分之一的人一年内会复发，但复发多数也会好。']]},
+    what:{fig:()=>figLumbarXS('guard'), cap:'竖脊肌和多裂肌在腰椎两侧；受伤后会保护性收紧，把腰“锁住”。', text:[
+      ['保护性肌紧张','身体察觉到威胁后，让腰背肌肉持续收紧，限制活动、避免进一步受伤。它是保护，不是“肌肉打结”。'],
+      ['可能的疼痛来源','肌肉、胸腰筋膜、小关节、椎间盘、韧带都有神经末梢，都可能产生疼痛；体检和影像通常无法确定是哪一个。'],
+      ['竖脊肌与多裂肌','竖脊肌是浅层的长条肌，负责把身体立起来；多裂肌是深层的短肌，跨越一两节椎骨，负责稳住每一节。'],
+      ['胸腰筋膜','包住腰背肌肉的坚韧筋膜，连接背阔肌、臀大肌和腹肌，是躯干传力的重要结构。']]},
+    why:{fig:figTolerance, cap:{normal:'负荷低于当时的承受能力，组织不会受伤。', now:'承受能力在刚起床、久坐、疲劳时下降，同一次搬重物就可能超过它。'}, text:[
+      ['负荷—承受能力','受伤往往不是因为某个动作“错了”，而是那一刻的负荷超过了组织当时的承受能力。'],
+      ['承受能力会变','睡眠不足、疲劳、久坐之后，肌肉反应变慢，组织的耐受下降。'],
+      ['晨起的椎间盘','睡觉时椎间盘吸水变高，起床后几小时内慢慢恢复。这段时间弯腰，椎间盘和韧带的应力更大。'],
+      ['修复的思路','先降低负荷让疼痛退下去，再通过训练把承受能力练高。']]},
+  },
+  disc_lbp:{
+    where:{fig:()=>fBackMap('椎间盘源性腰痛的疼痛范围', `<ellipse class="painz pulse" cx="100" cy="122" rx="20" ry="12"/><ellipse class="painz" opacity=".16" cx="122" cy="154" rx="12" ry="9"/>`
+      + fL(112,120,190,98,['腰的中间、','下部痛'],'r') + fL(128,156,190,150,['可牵涉到臀部，','一般不过膝'])), cap:`${sw('pain','疼痛区')}`, text:[
+      ['典型表现','腰中间痛，弯腰、坐着、开车时加重；站起来要“缓一缓”才能直腰；起床后最僵。'],
+      ['牵涉痛','椎间盘受刺激时，痛可以牵涉到臀部和大腿，但不是神经根受压，没有麻木和无力，一般不过膝。'],
+      ['和坐骨神经痛的区别','坐骨神经痛是突出物压到神经根，腿痛常比腰痛重、过膝，伴麻木。'],
+      ['怎么判断','常用重复动作试验：反复弯腰加重、反复后伸减轻，提示屈曲不耐受。']]},
+    what:{fig:()=>figSeg('anat'), cap:'椎间盘在两节椎体之间：外圈纤维环、中心髓核；后方紧邻椎间孔和神经根。', text:[
+      ['纤维环','十几层胶原纤维交叉排列的“轮胎”，外三分之一有神经末梢，是椎间盘疼痛的来源。'],
+      ['髓核','中心像果冻一样的组织，含水多，负责把压力均匀分散到纤维环上。'],
+      ['后方最薄弱','纤维环后方比前方薄，弯腰时又被拉紧，所以裂隙和突出多发生在后方或后外侧。'],
+      ['运动节段','两节椎骨 + 椎间盘 + 两侧小关节，组成一个运动节段，是脊柱活动的基本单位。']]},
+    why:{fig:st=>figSeg(st==='now' ? 'flex' : 'neutral', {fissure:true}), cap:{normal:'中立位：压力均匀分布，髓核居中。', now:'弯腰：前方受压、后方张开，髓核往后挤，后方纤维环被拉紧。'}, text:[
+      ['反复屈曲','离体实验中，椎间盘在“弯曲 + 受压”反复循环下最容易出现纤维环分层和裂隙；单次的大负荷反而不那么容易。'],
+      ['久坐','坐着时腰椎多处于屈曲位，椎间盘内压比站立时高；瘫坐时更明显。'],
+      ['早上更要小心','起床后椎间盘含水最多、最“饱满”，弯曲时更硬、应力更大。'],
+      ['为什么后伸会舒服','往后伸时髓核往前移，后方纤维环卸力，所以不少人俯卧撑起后腰痛减轻。']]},
+  },
+  facet_lbp:{
+    where:{fig:()=>fBackMap('小关节源性腰痛的疼痛范围', `<ellipse class="painz pulse" cx="111" cy="124" rx="9" ry="13"/><ellipse class="painz" opacity=".16" cx="124" cy="156" rx="12" ry="9"/><path class="pz" stroke-width="10" d="M126 168 L127 186"/>`
+      + fL(114,120,190,96,['腰下部一侧痛'],'r') + fL(130,160,190,140,['可牵涉臀部、','大腿后侧']) + fL(127,196,190,190,['一般不过膝，不麻'])), cap:`${sw('pain','疼痛区')}`, text:[
+      ['典型表现','后仰、久站、走下坡、在高处够东西时加重；坐下或往前弯舒服些；局部按压椎旁可能痛。'],
+      ['牵涉范围','腰椎小关节受刺激时，痛可牵涉到臀部、大腿后外侧，偶尔到腹股沟，但很少过膝。'],
+      ['诊断的局限','没有任何单一体检或影像能确诊；“伸展—旋转试验”阳性只是线索。确诊靠影像引导下的内侧支阻滞。'],
+      ['青少年要警惕','运动中的青少年出现后仰痛，要排除腰椎峡部（椎弓根和椎板之间的骨桥）应力骨折。']]},
+    what:{fig:()=>figSeg('anat'), cap:'小关节是相邻椎骨后方的一对滑膜关节，负责引导腰椎的运动方向。', text:[
+      ['结构','上一节的下关节突和下一节的上关节突相互搭接，外面包着关节囊，关节面有软骨，和膝关节一样是滑膜关节。'],
+      ['功能','腰椎小关节的关节面接近矢状面，允许弯腰、后仰，限制扭转。'],
+      ['神经支配','每个小关节受上下两条脊神经后支内侧支支配，这也是射频去神经术的靶点。'],
+      ['和多裂肌的关系','多裂肌的部分纤维附着在小关节囊上，收缩时可防止关节囊被夹住。']]},
+    why:{fig:st=>figSeg(st==='now' ? 'ext' : 'neutral'), cap:{normal:'中立位：小关节只承担一小部分重量。', now:'后仰：小关节相互挤压，椎间孔变窄。'}, text:[
+      ['后仰时负荷增加','直立时小关节承担约 3%–25% 的轴向负荷；后伸时比例明显升高。'],
+      ['椎间盘变薄之后','椎间盘高度降低后，上下椎骨靠近，小关节承担的重量更多，久之出现关节炎和增生。'],
+      ['姿势的影响','站着挺肚子、骨盆前倾，会让腰椎一直处在后伸位，小关节持续受压。'],
+      ['为什么前弯舒服','往前弯时小关节面分开、椎间孔变宽，压力随之下降。']]},
+  },
+  lumbar_stenosis:{
+    where:{fig:()=>fBackMap('腰椎管狭窄的症状范围', `<ellipse class="painz" opacity=".22" cx="100" cy="124" rx="18" ry="11"/><path class="zone pulse" stroke-width="13" d="M80 170 L82 226"/><path class="zone pulse" stroke-width="13" d="M120 170 L118 226"/>`
+      + fL(112,122,190,96,['腰酸、腰痛'],'r') + fL(120,200,190,170,['双腿酸、麻、沉，','走一段路就加重']) + fL(82,214,190,210,['坐下或弯腰','歇一会儿就好'])), cap:`${sw('nerve','腿部症状区（常为双侧）')}${sw('pain','腰痛')}`, text:[
+      ['神经源性间歇性跛行','站立或行走一段时间后出现腿部酸痛、麻木、沉重或无力，需要坐下或弯腰休息才能缓解，这是最典型的表现。'],
+      ['购物车征','扶着购物车（身体前倾）能走得更远，骑车不受影响，都是椎管在前屈时变宽的表现。'],
+      ['和血管性跛行的区别','血管性跛行停下站着就缓解，不需要坐或弯腰；骑车同样诱发；足背动脉搏动弱，皮肤发凉。'],
+      ['人群','多见于 50 岁以上；症状常为双侧，也可单侧为主。']]},
+    what:{fig:figStenAxial, figState:'now', cap:'从前方、两侧和后方，三种结构一起把椎管挤窄。', text:[
+      ['前方：椎间盘','退变的椎间盘高度降低、向后膨出，占据椎管前部。'],
+      ['两侧：小关节','小关节退变、增生变大，从两侧挤压侧隐窝和神经根。'],
+      ['后方：黄韧带','连接相邻椎板的黄韧带增厚，椎间盘变矮后它还会向椎管内折叠。'],
+      ['影像要对得上','很多无症状老人 MRI 上也能看到狭窄，诊断要以症状为主、影像为辅。']]},
+    why:{fig:st=>figStenAxial(st), cap:{normal:'正常：椎管宽松，马尾神经在硬膜囊里有活动空间。', now:'狭窄：硬膜囊被挤扁，站直、后仰时更窄。'}, text:[
+      ['姿势的影响','后伸时黄韧带向椎管内鼓、椎间孔变小；前屈时黄韧带被拉平，椎管截面积增大。'],
+      ['为什么越走越重','行走时神经根需要更多血液供应；受压的神经根静脉回流受阻、供血跟不上，症状随之出现。'],
+      ['自然病程','多数人症状多年保持稳定或缓慢变化，少数逐渐加重；急剧恶化少见。'],
+      ['手术的位置','症状重、保守治疗无效时，减压手术可改善腿部症状；保守治疗和手术的长期功能结局差别不大。']]},
+  },
+  si_joint:{
+    where:{fig:()=>fBackMap('骶髂关节痛的疼痛范围', `<circle class="painz pulse" cx="110" cy="144" r="8"/><ellipse class="painz" opacity=".18" cx="124" cy="154" rx="13" ry="10"/><path class="pz" stroke-width="10" d="M128 168 L130 188"/>`
+      + `<path class="fing" d="M150 150 L118 145"/><circle class="fing-t" cx="150" cy="150" r="5"/>`
+      + fL(110,138,190,104,['一根手指能指出：','腰带下“小窝”内下方'],'r') + fL(130,184,190,170,['可牵涉臀部、','大腿后外侧，不过膝'])), cap:`${sw('pain','疼痛区')}`, text:[
+      ['手指试验','让患者用一根手指指出最痛的点。指在髂后上棘内下方 1 cm 内，并且反复几次都指同一处，提示骶髂关节来源。'],
+      ['疼痛部位','主要在 L5 以下、单侧；可牵涉到臀部、大腿后外侧，偶尔到腹股沟。'],
+      ['加重动作','单腿站、上下楼、翻身、从坐位起身、跨大步。'],
+      ['高发人群','孕期和产后、摔坐在地上之后、长跑等单腿发力多的运动员、腰椎融合术后。']]},
+    what:{fig:figPelvis, figState:'what', cap:'骶髂关节位于骶骨两侧，与髂骨相连；后方由非常厚实的韧带覆盖。', text:[
+      ['结构','骶骨像一块楔子卡在两块髂骨之间，关节面凹凸不平、相互嵌合，周围是人体最强韧的一组韧带。'],
+      ['活动度','只有几度的转动和一两毫米的平移，主要任务是把上身重量传到下肢，而不是运动。'],
+      ['激发试验','分离、大腿推压、挤压、骶骨推压四项中 2 项以上阳性，支持骶髂关节来源；如果都阴性，基本可以排除。'],
+      ['“错位”的说法','“骶髂关节错位、需要复位”缺乏影像学证据；手法有效更可能是减轻了疼痛和肌紧张。']]},
+    why:{fig:figPelvis, cap:{normal:'正常：骶骨的形状和韧带、臀肌一起，把关节锁紧。', now:'受力不均或受冲击后，关节周围的韧带和关节囊变敏感。'}, text:[
+      ['形状锁紧','骶骨上宽下窄、关节面嵌合，体重越往下压，楔子卡得越紧。'],
+      ['力量锁紧','臀大肌、腘绳肌（经骶结节韧带）、背阔肌（经胸腰筋膜）和腹肌收缩时，从外面把关节挤紧。'],
+      ['孕期和产后','激素让韧带变松，同时体重和姿势改变，骶髂关节的稳定更依赖肌肉。'],
+      ['训练的道理','练臀肌和躯干，就是在加强“力量锁紧”，让关节在单腿负重时更稳。']]},
+  },
+  chronic_lbp:{
+    where:{fig:()=>fBackMap('慢性腰痛的疼痛范围', `<ellipse class="painz" opacity=".2" cx="100" cy="116" rx="36" ry="28"/><ellipse class="painz pulse" cx="100" cy="122" rx="18" ry="12"/>`
+      + [[78,98],[124,100],[72,132],[130,136],[90,150],[112,152]].map(([x,y])=>`<circle class="painz" cx="${x}" cy="${y}" r="4"/>`).join('')
+      + fL(130,104,190,84,['痛的范围变大，','位置不固定'],'r') + fL(112,152,190,144,['轻轻按也痛'])), cap:`${sw('pain','疼痛区')}`, text:[
+      ['定义','腰痛持续超过 3 个月。绝大多数属于非特异性，没有单一的组织损伤可以解释全部症状。'],
+      ['敏化的线索','疼痛范围扩大、位置游走；轻触也痛；对冷热、压力更敏感；疼痛与活动量不成比例；伴睡眠差、疲劳。'],
+      ['黄旗','怕动、认为“一动就会伤得更重”、反复往坏处想、情绪低落、对工作不满意，是预后较差的心理社会因素。'],
+      ['分层评估','STarT Back 等工具可以把患者分为低、中、高风险，高风险者需要更多的心理社会支持。']]},
+    what:{fig:figAlarm, cap:'疼痛由大脑综合判断产生；脊髓可以放大或减弱信号，大脑也能反过来调节。', text:[
+      ['疼痛的产生','组织发出的是“伤害信号”，不是疼痛本身。信号经脊髓到达大脑，大脑结合当时的情况，判断要不要产生疼痛。'],
+      ['中枢敏化','长期疼痛后，脊髓和大脑里传递疼痛的神经元变得更容易兴奋，好比报警器的灵敏度被调高。'],
+      ['下行调节','大脑可以通过下行通路抑制或放大脊髓的信号。放松、运动、注意力转移能调小；焦虑、失眠、担心会调大。'],
+      ['可以逆转','敏化不是永久损伤；通过教育、运动、睡眠和心理调整，神经系统可以慢慢“降敏”。']]},
+    why:{fig:figSensCurve, cap:{normal:'正常：刺激大到一定程度才会痛。', now:'敏化：曲线左移，轻刺激也痛（触诱发痛），同样的刺激痛得更重（痛觉过敏）。'}, text:[
+      ['痛觉过敏','原本轻微疼痛的刺激，现在痛得更厉害。'],
+      ['触诱发痛','原本不痛的刺激（轻触、衣服摩擦）也会引起疼痛。'],
+      ['恶性循环','痛 → 害怕 → 不敢动 → 身体变弱、更敏感 → 更痛。分级活动的目的，就是打破这个循环。'],
+      ['痛不等于伤','对慢性痛来说，痛的程度更多反映神经系统的敏感程度，而不是组织损伤的程度。所以“带着一点痛活动”通常是安全的。']]},
+  },
+};
+
 const XPL = {
   lumbar_radiculopathy:{
     where:{fig:figLumbarWhere, cap:`${sw('path','放射痛路线')}${sw('nerve','L5 皮节（麻木区）')}`, text:[
@@ -2370,6 +2945,7 @@ const XPL = {
   },
 };
 
+Object.assign(XPL, XPL_BACK);
 let xplOpen = true; try{ xplOpen = localStorage.getItem('pain-xpl')!=='0'; }catch(e){}
 const ICON_ZOOM = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5M11 8.5v5M8.5 11h5"/></svg>';
 const xplOf = (c,k)=>{ const x = XPL[c.id]?.[k]; if(!x) return null; const st = k==='why' ? compare : (x.figState || 'what');
@@ -2468,6 +3044,7 @@ function render(animate=true){
   card.querySelectorAll('.xpl').forEach(d=>d.addEventListener('toggle',()=>{ xplOpen = d.open; try{ localStorage.setItem('pain-xpl', d.open ? '1' : '0'); }catch(e){} }));
   card.querySelectorAll('[data-palp]').forEach(b=>b.addEventListener('click',()=>{ const k = b.dataset.palp;
     if(k==='front' || k==='back'){ palpSel = null; palpBack = k==='back'; } else palpSel = k; render(false); }));
+  s.bind?.(card);
   proBody.innerHTML = renderPro(s.pro());
   stepsEl.querySelectorAll('.st').forEach((b,i)=>{ if(i===cur) b.setAttribute('aria-current','step'); else b.removeAttribute('aria-current'); b.classList.toggle('done', i<cur); });
   prevBtn.disabled = cur===0;

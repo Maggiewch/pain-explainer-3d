@@ -1,0 +1,10 @@
+{ "ref": "Subacromial bursa.r", "radius": 0.15,
+  "include": ["Humerus.r", "Scapula.r", "Clavicle.r", "Levator scapulae.r", "Latissimus dorsi muscle.r", "Teres major muscle.r"],
+  "groups": {
+    "focus":   ["Supraspinatus muscle.r"],
+    "sheath":  ["Subacromial bursa.r", "Subdeltoid bursa.r"],
+    "cuff":    ["Infraspinatus muscle.r", "Subscapularis muscle.r", "Teres minor muscle.r"],
+    "scap":    ["Serratus anterior muscle.r", "Transverse part of trapezius muscle.r", "Ascending part of trapezius muscle.r", "Rhomboid major muscle.r", "Rhomboid minor muscle.r"],
+    "release": ["Descending part of trapezius muscle.r", "Pectoralis minor muscle.r"],
+    "delt":    ["Acromial part of deltoid muscle.r", "Clavicular part of deltoid muscle.r", "Scapular spinal part of deltoid muscle.r"]
+  } }

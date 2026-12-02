@@ -1,0 +1,13 @@
+.DS_Store
+node_modules/
+.claude/
+
+# early prototypes and scratch outputs, not part of the app
+/compare.html
+/compare-embedded.html
+/models/
+/test-*.json
+
+# intermediate atlas build files (the app loads atlas/*.json)
+atlas/*.glb
+atlas/*.glb.gz

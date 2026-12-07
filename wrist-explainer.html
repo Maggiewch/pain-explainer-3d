@@ -78,6 +78,21 @@ button:focus-visible,summary:focus-visible,input:focus-visible+span,label:focus-
 .viewctl button[aria-pressed="true"]{background:var(--accent-soft);color:var(--accent)}
 .viewctl svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .viewctl hr{border:0;border-top:1px solid var(--line);margin:2px 6px}
+.pick{position:absolute;top:44px;left:max(14px,env(safe-area-inset-left,0px));width:min(340px,calc(100% - 90px));max-height:calc(100% - 60px);overflow:auto;z-index:5;display:flex;flex-direction:column;gap:8px;padding:12px 14px;border-radius:14px;background:color-mix(in srgb,var(--panel) 95%,transparent);backdrop-filter:blur(8px);border:1.5px solid #F2B84B;box-shadow:var(--shadow);font-size:13.5px;line-height:1.55}
+.pick[hidden]{display:none}
+.pk-h{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.pk-h b{display:block;font-size:17px;font-weight:600} .pk-h small{display:block;font-size:12px;color:var(--muted)}
+.pk-x{flex:none;width:28px;height:28px;border:0;border-radius:50%;background:var(--chip);color:var(--muted);font-size:18px;line-height:1;cursor:pointer}
+.pk-tags{display:flex;flex-wrap:wrap;gap:6px} .pk-tags span{font-size:12px;padding:1px 8px;border-radius:999px;background:var(--chip);color:var(--muted)}
+.pk-role{margin:0;padding:6px 9px;border-radius:8px;background:var(--accent-soft);color:var(--accent);font-weight:500}
+.pk-p{margin:0}
+.pk-dl{margin:0;display:flex;flex-direction:column;gap:6px} .pk-dl div{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:8px}
+.pk-dl dt{color:var(--muted)} .pk-dl dd{margin:0}
+.pk-ai{padding-top:8px;border-top:1px solid var(--line)}
+.pk-more{align-self:flex-start;border:0;border-radius:999px;padding:7px 16px;background:var(--accent);color:var(--accent-ink);font-size:14px;font-weight:500;cursor:pointer}
+.pk-more:disabled{opacity:.6;cursor:wait}
+.pk-back{align-self:flex-start;border:1px solid var(--line);background:transparent;border-radius:999px;padding:4px 12px;font-size:12.5px;color:var(--muted);cursor:pointer}
+.pk-note{margin:0;font-size:12px;color:var(--muted)} .pk-note:empty{display:none}
 .hint{position:absolute;top:14px;right:max(14px,env(safe-area-inset-right,0px));font-size:12px;color:var(--muted);background:color-mix(in srgb,var(--panel) 80%,transparent);padding:4px 10px;border-radius:999px;pointer-events:none;transition:opacity .8s}
 .hint.gone{opacity:0}
 .hint .narrow{display:none}
@@ -468,6 +483,48 @@ svg .stg1,svg .stg2,svg .stg3{stroke:var(--accent);stroke-width:1.2} svg .stg1{f
 .lbq-x{align-self:flex-start;border:0;background:transparent;color:var(--accent);font-size:13px;cursor:pointer;padding:2px 0}
 .m-椎间盘{--mc:var(--disc-s)}.m-敏化{--mc:var(--acu)}
 .cta.feat{border:2px solid var(--accent)}
+/* 怎么治：针灸、推拿讲解 */
+.txd{display:flex;flex-direction:column;gap:10px;padding:12px;border:1.5px solid var(--accent);border-radius:12px;background:var(--panel);margin:2px 0 6px}
+.txd-tabs{flex-wrap:wrap}
+.txd h3{margin:2px 0 0;font-size:16px;font-weight:600}
+.txd-pts{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;font-size:14px;line-height:1.6}
+.txd-pts b{font-weight:600;color:var(--accent)}
+.txd-list{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:9px;font-size:14px;line-height:1.55}
+.txd-list li::marker{color:var(--accent);font-weight:600}
+.txd-list b{font-weight:600;margin-right:6px} .txd-list small{font:12px var(--f-mono);color:var(--muted)}
+.txd-list span{display:block} .txd-list em{display:block;font-style:normal;color:var(--muted);font-size:13px}
+.txd-warn{display:flex;gap:8px;margin:0;padding:8px 10px;border-radius:10px;background:var(--warn-soft);color:var(--warn);font-size:13.5px;line-height:1.55}
+.txd-warn svg{flex:none;width:16px;height:16px;margin-top:3px}
+.acu-list li{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 6px}
+.txd-list .acu-r{flex-basis:100%;display:grid;grid-template-columns:4.6em minmax(0,1fr);gap:8px;font-size:13.5px;line-height:1.55}
+.txd-list .acu-r i{font-style:normal;color:var(--muted)}
+.acu-know{display:flex;flex-direction:column;gap:8px;padding:10px 12px;border-radius:10px;background:var(--acu-soft)}
+.acu-know h4{margin:0;font-size:14px;font-weight:600;color:var(--acu)} .acu-know .txd-pts b{color:var(--acu)}
+svg .men-o{fill:none;stroke:var(--disc-s);stroke-linecap:round} svg .men-l{fill:none;stroke:var(--disc);stroke-linecap:round}
+svg .vasc{fill:none;stroke:var(--pain);opacity:.4;stroke-dasharray:5 3}
+svg .sc-mid{fill:#E5B23E;opacity:.55}
+.hb-go button{border:0;background:transparent;padding:0;color:var(--accent);font-size:13px;cursor:pointer;white-space:nowrap;text-align:left}
+.hb-chips{margin-top:2px}
+.hb-card{display:flex;flex-direction:column;gap:8px;padding:12px 14px;border-radius:12px;background:var(--chip);font-size:14.5px;line-height:1.65}
+.hb-card p{margin:0} .hb-card .pk-dl{font-size:14px}
+.hb-go{display:flex;flex-direction:column;gap:2px;background:transparent;padding:0} .hb-go a{color:var(--accent);text-decoration:none;font-size:13px;white-space:nowrap}
+.relax{display:flex;flex-direction:column;gap:10px}
+.relax-chips{display:flex;flex-wrap:wrap;gap:6px}
+.relax-chips button{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:5px 12px;font-size:13.5px;cursor:pointer;color:var(--ink)}
+.relax-chips button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);color:var(--accent);font-weight:500}
+.relax-card{display:flex;flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:6px;padding:10px 12px;border-radius:10px;background:var(--chip)}
+.tx-more{font-size:12px;color:var(--accent);white-space:nowrap}
+svg .ndl{fill:none;stroke:var(--ink);stroke-width:1.4;stroke-linecap:round} svg .ndl-h{fill:none;stroke:var(--muted);stroke-width:5;stroke-linecap:round}
+svg .dq{fill:var(--accent);opacity:.28} svg .hand{fill:var(--fig-skin);stroke:var(--fig-skin-s);stroke-width:1.4}
+svg .brn{fill:var(--chip);stroke:var(--muted);stroke-width:1.2} svg .arr.thin{stroke-width:1.3;stroke-dasharray:4 3}
+svg .fas{fill:none;stroke:var(--tendon-s);stroke-width:1.6}
+svg .mx{fill:color-mix(in srgb,var(--tendon) 60%,#A8783E);stroke:var(--tendon-s);stroke-width:1} svg .mx-e{fill:var(--pain)}
+svg .smk{fill:none;stroke:var(--muted);stroke-width:1.2;opacity:.6} svg .warm{fill:var(--pain);opacity:.22}
+svg .board{fill:var(--chip);stroke:var(--muted);stroke-width:1}
+svg .sc0{fill:var(--chip)} svg .sc-ok{fill:var(--accent);opacity:.55} svg .sc-bad{fill:var(--pain);opacity:.45}
+svg .mz{fill:var(--accent);opacity:.3} svg .mzl{fill:none;stroke:var(--accent);opacity:.32;stroke-linecap:round}
+svg .nb{fill:var(--accent)} svg .nbt{fill:var(--accent-ink);font:600 9.5px var(--f-mono)}
+svg .ap{fill:var(--acu);stroke:var(--panel);stroke-width:1.2}
 @media (prefers-reduced-motion: reduce){svg .pulse{animation:none}}
 
 .xpl{border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:color-mix(in srgb,var(--chip) 40%,var(--panel))}
@@ -494,7 +551,8 @@ svg .stg1,svg .stg2,svg .stg3{stroke:var(--accent);stroke-width:1.2} svg .stg1{f
     <div class="stage-tag" id="stageTag"></div>
     <div class="loading" id="loading" aria-live="polite">正在加载解剖模型…</div>
     <div class="legend" id="legend"></div>
-    <div class="hint" id="hint"><span class="wide">拖动旋转 · 滚轮缩放 · 右键或 Shift+拖动平移 · 双击聚焦</span><span class="narrow">单指旋转 · 双指缩放和平移</span></div>
+    <div class="pick" id="pick" hidden aria-live="polite"></div>
+    <div class="hint" id="hint"><span class="wide">拖动旋转 · 滚轮缩放 · 右键或 Shift+拖动平移 · 点一下结构看详细</span><span class="narrow">单指旋转 · 双指缩放 · 点一下看详细</span></div>
     <div class="viewctl" role="group" aria-label="视角控制">
       <button type="button" id="zoomIn" title="放大" aria-label="放大"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
       <button type="button" id="zoomOut" title="缩小" aria-label="缩小"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
@@ -562,7 +620,12 @@ svg .stg1,svg .stg2,svg .stg3{stroke:var(--accent);stroke-width:1.2} svg .stg1{f
   </header>
   <a class="cta alt feat" href="#back">
     <svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21" fill="currentColor" opacity=".12"/><path d="M22 7v30" stroke="currentColor" stroke-width="2.4" stroke-dasharray="3.4 2.2"/><circle cx="27" cy="27" r="4" fill="var(--pain)" opacity=".8"/></svg>
-    <span><strong>腰背专区</strong><small>先排危险信号 → 找出让你痛的动作 → 七类常见腰痛 → 日常动作和基础训练</small></span>
+    <span><strong>腰背专区</strong><small>健康的腰怎么工作 → 最容易出问题的地方 → 找出让你痛的动作 → 七类常见腰痛 → 日常动作和基础训练</small></span>
+    <span class="go" aria-hidden="true">→</span>
+  </a>
+  <a class="cta alt feat" href="#knee">
+    <svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21" fill="currentColor" opacity=".12"/><path d="M19 6 L21 20 M21 24 L19 38" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><ellipse cx="25" cy="22" rx="3.4" ry="4.6" fill="currentColor" opacity=".55"/><circle cx="17" cy="23" r="3.6" fill="var(--pain)" opacity=".8"/></svg>
+    <span><strong>膝盖专区</strong><small>健康的膝怎么工作 → 最容易出问题的地方 → 找出让你痛的动作 → 五类常见膝痛 → 日常动作和基础训练</small></span>
     <span class="go" aria-hidden="true">→</span>
   </a>
   <div class="cta-row">
@@ -1088,6 +1151,10 @@ const REFS = [
   {id:'si_joint', g:'back', short:'骶髂关节痛', hook:'腰带下方一侧痛，一根手指就能指出', mech:'关节', side:'left', at:[120,212], kw:['骶髂','骨盆带疼痛']},
   {id:'chronic_lbp', g:'back', short:'慢性腰痛', hook:'痛了 3 个月以上，“报警系统”变得太灵敏', mech:'敏化', side:'right', at:[120,192], kw:['慢性腰痛','慢性非特异性腰痛','中枢敏化','痛觉敏化','慢性下腰痛']},
   {id:'deep_gluteal', g:'back', short:'梨状肌综合征', hook:'坐骨神经在臀部深处受卡压', mech:'神经', side:'right', at:[80,214], kw:['梨状肌','深臀']},
+  {id:'knee_oa', g:'leg', short:'膝关节炎', hook:'整个关节慢性劳损，膝内侧痛、晨僵', mech:'关节', side:'right', at:[84,300], kw:['骨关节炎','膝关节炎','退行性膝','骨刺','膝退化']},
+  {id:'meniscus_tear', g:'leg', short:'半月板损伤', hook:'内侧关节缝痛，扭转、下蹲时卡一下', mech:'软骨', side:'right', at:[70,318], kw:['半月板']},
+  {id:'patellar_tendinopathy', g:'leg', short:'跳跃膝', hook:'髌骨正下方痛，跳跃负荷超过肌腱耐受', mech:'肌腱', side:'right', at:[88,330], kw:['髌腱','跳跃膝','髌尖']},
+  {id:'itbs', g:'leg', short:'髂胫束综合征', hook:'跑到一定距离，膝外侧准时痛', mech:'筋膜', side:'right', at:[62,298], kw:['髂胫束','ITB']},
   {id:'patellofemoral_pain', g:'leg', short:'膝前痛', hook:'髌骨受力过大，周围组织变敏感', mech:'关节', side:'left', at:[117,312], kw:['髌股','跑步膝','髌骨软化','膝前痛']},
   {id:'ankle_sprain', g:'leg', short:'踝扭伤', hook:'内翻扭伤，距腓前韧带拉伤', mech:'韧带', side:'right', at:[71,404], kw:['踝扭伤','距腓前','外踝韧带','崴脚','踝关节扭伤']},
   {id:'plantar_heel', g:'leg', short:'足底筋膜炎', hook:'足底腱膜在足跟附着处退变', mech:'筋膜', side:'left', at:[126,428], kw:['足底筋膜','足底腱膜','足跟痛']},
@@ -1389,7 +1456,7 @@ const chipsOf = (list, sel, attr)=>`<div class="grp-chips">${list.map(x=>`<butto
 const bindPick = (attr, set)=>card=>card.querySelectorAll(`[${attr}]`).forEach(b=>b.addEventListener('click',()=>{ set(b.getAttribute(attr)); render(false); }));
 
 COND.back = {
-  id:'back', short:'腰背专区', name:'腰背专区：先找出让你痛的动作', alias:'危险信号 · 诱因自测 · 七类腰痛 · 日常动作 · 基础训练', side:'right', tour:null,
+  id:'back', short:'腰背专区', name:'腰背专区：先认识健康的腰，再找出让你痛的动作', alias:'健康的腰 · 薄弱环节 · 危险信号 · 诱因自测 · 七类腰痛 · 日常动作 · 基础训练', side:'right', tour:null,
   stageTag:'右侧与脊柱 · 解剖学姿势', regions:['thorax','lumbar_pelvis','hip_thigh','knee_leg','ankle_foot','spine_cord'],
   roles:{ focus:['multifidus_lumborum_muscle'], lesion:[] }, sets:{}, setStyle:{},
   legend:{ focus:'多裂肌 · 稳住每一节腰椎', lesion:'', lesionT:'' },
@@ -1420,11 +1487,84 @@ COND.back = {
   ACU:{}, GOALS:[], TX:[], defaults:{phase:0, tx:{}, acu:{}}, goalScenes:{}, targetScenes:{},
   steps:{}, goalsTitle:'', goalsSub:'', escalate:'',
 };
+/* 腰背专区第一步：健康的腰怎么工作；第二步：最关键、最容易出问题的地方 */
+const DISCS_L = ['intervertebral_disc_l1_l2','intervertebral_disc_l2_l3','intervertebral_disc_l3_l4','intervertebral_disc_l4_l5','intervertebral_disc_l5_s1'];
+const HB_PARTS = [
+  {k:'column', n:'椎骨和椎间盘', role:'承重的柱子',
+    say:'5 节腰椎一节节叠起来，中间夹着椎间盘。椎间盘外圈是一层层的纤维环，中间是果冻样的髓核，像充了水的垫子，把压力均匀分散开。',
+    job:'承重、缓冲，让腰能前后弯、左右侧弯。', key:'腰椎天然有一个向前的弧度（腰椎前凸）。保持这个弧度时，压力分布最均匀。',
+    scene:{...BK, view:'side', skin:[.03,.28], paint:[{ids:DISCS_L, color:0xE0A33A, legend:'腰椎间盘', glow:true}], labels:[['disc','椎间盘：充水的垫子','focus']]}},
+  {k:'facet', n:'小关节', role:'控制方向的导轨',
+    say:'每节腰椎后方有一对小关节，像火车导轨，决定腰能往哪个方向动。腰椎很适合前后弯，但几乎不能扭：每一节只能转 1–2°。',
+    job:'引导活动方向，限制过度扭转和后仰；后仰时还分担一部分重量。', key:'转身应该主要靠胸椎和髋来完成，而不是腰。',
+    scene:{...BK, view:'back', skin:[.03,.28], paint:[{ids:['vertebra_l3','vertebra_l4','vertebra_l5'], color:0xE0A33A, legend:'下腰三节椎骨', glow:true}], labels:[['facet','小关节：导轨','focus']]}},
+  {k:'core', n:'深层肌肉', role:'一圈拉索',
+    say:'多裂肌贴着每一节椎骨，负责“微调”每一节的位置；腹横肌、腹斜肌、腰方肌和胸腰筋膜围成一圈，像帐篷的拉索，把柱子撑稳。',
+    job:'在你动之前先绷紧，让脊柱受力时保持稳定。', key:'腰痛之后，多裂肌常常变弱、反应变慢，不痛了也不会自己恢复，需要专门练。',
+    scene:{...BK, view:'overview', skin:[.03,.28], paint:[{...BK_PAINT.mf, glow:true}, {ids:['transversus_abdominis_muscle','internal_abdominal_oblique_muscle','external_abdominal_oblique_muscle','quadratus_lumborum_muscle'], color:0x5E86B8, legend:'腹横肌、腹斜肌、腰方肌'}], labels:[['mfLbl','多裂肌：微调每一节','focus'],['qlLbl','腰方肌：侧面拉索','cuff']]}},
+  {k:'hip', n:'髋和臀', role:'真正的发动机',
+    say:'弯腰捡东西、搬重物、走路、上楼，大部分力量应该来自髋关节和臀肌。腰的任务是保持稳定，把力量往上传。',
+    job:'“腰稳、髋动”：髋负责弯和发力，腰负责稳住。', key:'髋太僵、臀肌太弱时，腰被迫多弯、多出力，这是很多腰痛的起点。',
+    scene:{...BK, view:'hip', paint:bkp('glut','ham'), labels:[['hipLbl','臀大肌：发动机','cuff']]}},
+  {k:'nerve', n:'神经', role:'从腰里穿出的电线',
+    say:'脊髓到第 1–2 腰椎就结束了，下面是一束马尾神经。神经根从每两节之间的椎间孔穿出，一路通到腿和脚。',
+    job:'把大脑的指令传到腿，把腿的感觉传回大脑。', key:'神经怕挤、怕在发炎时被拉紧；通道被挤窄时，就会腿痛、腿麻。',
+    scene:{...BK, view:'leg', skin:[.25,.7], bones:.55, nerves:.9, nervePulse:['nerve_root_l5','nerve_sciatic'], labels:[['canal','马尾神经和神经根','nerve']]}},
+];
+const HB_BY = Object.fromEntries(HB_PARTS.map(p=>[p.k, p]));
+let hbPart = 'column';
+const WEAK = [
+  {n:'L4–L5、L5–S1 椎间盘', why:'腰椎和骨盆交界，弯腰时活动最多、承重最大。约九成腰椎间盘突出发生在这两节。', go:[['disc_lbp','弯腰痛'],['lumbar_radiculopathy','坐骨神经痛']]},
+  {n:'腰背肌肉和筋膜', why:'突然用力、疲劳或姿势别扭时最容易“闪”到。最常见，恢复也最快。', go:[['acute_lbp','闪腰']]},
+  {n:'下腰的小关节', why:'久站、反复后仰，或年纪增长后关节退变。', go:[['facet_lbp','后仰痛']]},
+  {n:'神经通道（椎管、椎间孔）', why:'中老年后椎间盘变扁、黄韧带增厚、小关节变大，通道逐渐变窄。', go:[['lumbar_stenosis','腰椎管狭窄']]},
+  {n:'骶髂关节', why:'单腿负重、摔坐，或孕产期韧带松弛时容易出问题。', go:[['si_joint','骶髂关节痛']]},
+  {n:'疼痛系统本身', why:'痛久了，神经系统会变敏感，组织好了痛还在。', go:[['chronic_lbp','慢性腰痛']]},
+];
+/* 腰椎侧面观（前方在左）：st 'parts' 标出各部分，'weak' 标出下腰两节 */
+function figLumbarCol(st){
+  const B = [[132,34,-6],[123,70,-3],[119,106,0],[123,142,5],[134,178,12]];   // L1–L5：中心 x, y, 旋转
+  const body = ([x,y,a],i)=>`<g transform="rotate(${a} ${x} ${y})"><rect class="bone" x="${x-28}" y="${y-13}" width="56" height="26" rx="5"/>`
+    + `<path class="bone" d="M${x+28} ${y-5} L${x+64} ${y-3} L${x+66} ${y+6} L${x+28} ${y+8} Z"/>${fT(x,y+4,'L'+(i+1),'b','middle')}</g>`;
+  const disc = (a,b,i)=>{ const x = (a[0]+b[0])/2, y = (a[1]+b[1])/2, r = (a[2]+b[2])/2, hot = st==='weak' && i>=3;
+    return `<g transform="rotate(${r} ${x} ${y})"><rect class="disc" x="${x-27}" y="${y-5}" width="54" height="10" rx="4"/><ellipse class="nuc" cx="${x-2}" cy="${y}" rx="9" ry="3"/>`
+      + (i<4 ? `<ellipse class="ten" cx="${x+40}" cy="${y}" rx="5" ry="4"/><circle class="nerve" cx="${x+31}" cy="${y+1}" r="3"/>` : '') + `</g>` + (hot ? fHot(x+2,y,16) : ''); };
+  const S = [B[4][0]+4, 212, 22];
+  let g = B.map(body).join('') + B.slice(0,4).map((b,i)=>disc(b,B[i+1],i)).join('') + disc(B[4],S,4)
+    + `<path class="bone" d="M110 206 L166 196 L182 238 L160 256 L132 252 Z"/>` + fT(146,234,'骶骨','b','middle')
+    + `<path class="gh" d="M100 30 Q86 106 104 186"/>`;
+  if(st==='parts') g += fL(95,70,66,58,['前凸','弧度'],'m','end') + fL(104,124,66,140,'椎间盘','','end')
+    + fL(161,124,252,110,'小关节') + fL(184,70,252,62,'棘突') + fL(178,230,252,222,'骶骨') + fL(152,161,252,166,['神经根从','椎间孔穿出']);
+  else g += fL(160,196,246,180,['最容易出问题：','L4–L5、L5–S1'],'r') + fL(95,70,66,58,['前凸','弧度'],'m','end') + fT(246,226,['活动最多、','承重最大'],'m');
+  return fSvg(360,264, st==='weak' ? '腰椎侧面观：下腰两节最容易出问题' : '腰椎侧面观', fT(8,14,'从侧面看（前方在左）','h') + g);
+}
 COND.back.tour = [
-  {nav:'总览', title:'腰痛不是一种病，是一类问题', sub:'同样是腰痛，可能来自椎间盘、小关节、神经根、骶髂关节，也可能是神经系统变敏感了。先找出是什么动作让它痛，讲解和练习才有针对性。',
-    widget:()=>`<div class="sys">${goBtn(1, '<b>危险信号</b><span>先排除要马上就医的情况</span>')}${goBtn(2, '<b>找出诱因</b><span>勾一勾，看更像哪一类</span>')}
-      ${goBtn(3, '<b>七类常见腰痛</b><span>每类都有完整讲解</span>')}${goBtn(4, '<b>日常动作</b><span>弯腰、起床、久坐怎么改</span>')}
-      ${goBtn(5, '<b>基础训练</b><span>热身 + 三个基础动作</span>')}${goBtn(6, '<b>恢复节奏</b><span>去诱因 → 打基础 → 加强</span>')}</div>`,
+  {nav:'健康的腰', title:()=>`健康的腰：${HB_BY[hbPart].n}是${HB_BY[hbPart].role}`, sub:'腰像一根有弧度的柱子：骨头和椎间盘承重，小关节管方向，深层肌肉撑稳，髋和臀负责出力，神经从中间穿过。点一个部分看它怎么工作。',
+    widget:()=>{ const p = HB_BY[hbPart];
+      return `<div class="relax-chips hb-chips" role="group" aria-label="腰的组成部分">${HB_PARTS.map((q,i)=>`<button type="button" data-hb="${q.k}" aria-pressed="${q.k===hbPart}">${i+1}. ${q.n}</button>`).join('')}</div>`
+        + `<div class="hb-card"><p>${p.say}</p><dl class="pk-dl"><div><dt>作用</dt><dd>${p.job}</dd></div><div><dt>关键</dt><dd>${p.key}</dd></div></dl></div>`; },
+    bind:card=>card.querySelectorAll('[data-hb]').forEach(b=>b.addEventListener('click',()=>{ hbPart = b.dataset.hb; render(false); })),
+    xpl:()=>({svg:figLumbarCol('parts'), cap:'腰椎侧面：5 节椎骨叠成向前的弧度，椎间盘夹在中间，后方是小关节和棘突。', text:[
+      ['分工','McGill 把健康的腰概括为“近端稳定、远端活动”：腰椎主要负责传递力量和保持稳定，大幅度的弯曲和旋转应由髋和胸椎承担。'],
+      ['椎间盘','成人椎间盘几乎没有血管，靠活动时的“挤压-回吸”换取营养；长时间保持一个姿势（无论坐还是弯）都不利于它。'],
+      ['小关节','腰椎小关节面近似矢状面，屈伸范围大、轴向旋转小（每节约 1–2°）；反复强制扭转容易损伤纤维环和小关节。'],
+      ['深层肌肉','多裂肌提供节段刚度，腹横肌和腹斜肌通过胸腰筋膜和腹内压形成“围箍”。腰痛后多裂肌常出现萎缩和脂肪浸润，且在疼痛缓解后仍可持续。'],
+      ['髋','髋关节活动度和臀肌力量不足时，弯腰、搬物等动作的屈曲会更多地转移到腰椎。']]}),
+    pro:()=>[['common','“腰稳、髋动”是 McGill 等脊柱生物力学研究者常用的概括，用于指导动作改正和训练。'],['sure','腰痛患者的多裂肌横截面积减小、激活延迟有较一致的研究证据。'],['cite','McGill《Low Back Disorders》；Hodges & Richardson 多裂肌和腹横肌研究；Lancet 腰痛系列（2018）']],
+    scene:()=>HB_BY[hbPart].scene},
+  {nav:'薄弱环节', title:'最关键的地方：腰和骨盆交界的两节', sub:'L4–L5、L5–S1 是腰椎和骨盆的连接处，活动最多、受力最大，也最容易出问题。下面按常见程度列出腰最容易出问题的地方，点开看对应的讲解。',
+    widget:()=>`<div class="lbp-res">${WEAK.map((w,i)=>`<div class="lbr"><strong>${i+1}. ${w.n}</strong><small>${w.why}</small><span class="lbr-m hb-go">${w.go.map(([id,n])=>`<a href="#${id}">${n} ›</a>`).join('')}</span></div>`).join('')}</div>`,
+    xpl:()=>({svg:figLumbarCol('weak'), cap:'下腰两节（红圈）处在“柱子”和“底座”的交界：弯腰时活动最多，搬重物时承重最大。', text:[
+      ['为什么是这两节','L5 坐在向前倾斜的骶骨上，承受全身最大的剪切力；腰椎屈伸活动有相当大一部分发生在 L4–L5、L5–S1。活动多、负荷大，退变也最早出现在这里。'],
+      ['数据','约 90% 以上的腰椎间盘突出发生在 L4–L5 和 L5–S1；腰椎峡部裂也最常见于 L5。'],
+      ['最常见 ≠ 最严重','肌肉、筋膜的急性拉伤最常见，通常 2–6 周明显好转；神经受压和椎管狭窄相对少见，但对生活影响更大。'],
+      ['影像','这两节在无症状人群的 MRI 上也最常看到退变，所以影像发现要和症状、体征对上才有意义。']]}),
+    pro:()=>[['sure','腰椎间盘突出好发于 L4–L5、L5–S1。'],['common','腰骶交界处的高活动度和高负荷是退变好发的主要原因。'],['cite','Lancet 腰痛系列（2018）；NICE NG59']],
+    scene:()=>({...BK, view:'side', skin:[.03,.28], paint:[{ids:['intervertebral_disc_l4_l5','intervertebral_disc_l5_s1'], color:0xE0533A, legend:'L4–L5、L5–S1 椎间盘', glow:true}, {ids:['vertebra_l4','vertebra_l5'], color:0xE0A33A, legend:'第 4、5 腰椎'}], labels:[['disc','L4–L5','pain'],['intervertebral_disc_l5_s1','L5–S1','pain']]})},
+  {nav:'腰痛分类', title:'腰痛不是一种病，是一类问题', sub:'同样是腰痛，可能来自椎间盘、小关节、神经根、骶髂关节，也可能是神经系统变敏感了。先找出是什么动作让它痛，讲解和练习才有针对性。',
+    widget:()=>`<div class="sys">${goBtn(3, '<b>危险信号</b><span>先排除要马上就医的情况</span>')}${goBtn(4, '<b>找出诱因</b><span>勾一勾，看更像哪一类</span>')}
+      ${goBtn(5, '<b>七类常见腰痛</b><span>每类都有完整讲解</span>')}${goBtn(6, '<b>日常动作</b><span>弯腰、起床、久坐怎么改</span>')}
+      ${goBtn(7, '<b>基础训练</b><span>热身 + 三个基础动作</span>')}${goBtn(8, '<b>恢复节奏</b><span>去诱因 → 打基础 → 加强</span>')}</div>`,
     xpl:()=>({svg:figSeg('anat'), cap:'腰椎的基本单位：两节椎骨、中间的椎间盘、后方一对小关节，神经根从椎间孔穿出。', text:[
       ['为什么要分类','腰痛的来源不同，让它加重的动作也不同：怕弯的和怕仰的，练法几乎相反。'],
       ['大多数是良性的','约 9 成腰痛找不到严重病因（非特异性腰痛）；骨折、肿瘤、感染、马尾综合征等严重情况不到 1%–2%，但必须先排除。'],
@@ -1486,6 +1626,243 @@ COND.back.tour = [
       ['复发是常态','约三分之一的人一年内会再痛一次。知道怎么处理（减少诱因、保持活动），复发就不可怕。']]}),
     pro:()=>[['common','“去除诱因 → 建立基础 → 提升表现”的分阶段思路，来自 McGill 的临床实践。'],['sure','保持活动、运动治疗和自我管理教育，是各指南一致的核心推荐。'],['cite','NICE NG59；WHO 慢性原发性腰痛指南（2023）；Lancet 腰痛系列（2018）']],
     scene:()=>({...BK, view:'back', paint:bkp('back','glut'), labels:[['mfLbl','练耐力','focus'],['hipLbl','用髋发力','cuff']]})},
+];
+
+
+/* ═════════════ 膝盖专区 ═════════════ */
+const KN_PAINT = {
+  quad:{ids:['vastus_medialis_muscle','vastus_lateralis_muscle','rectus_femoris_muscle','vastus_intermedius_muscle'], color:0xC0584C, legend:'股四头肌'},
+  ham:{ids:['semitendinosus_muscle','semimembranosus_muscle','long_head_of_biceps_femoris'], color:0xB97A63, legend:'腘绳肌'},
+  gmed:{ids:['gluteus_medius_muscle'], color:0xC46A4C, legend:'臀中肌'},
+  gmax:{ids:['gluteus_maximus_muscle'], color:0x9C5A66, legend:'臀大肌'},
+  it:{ids:['iliotibial_tract','tensor_fasciae_latae'], color:0xB0524A, legend:'髂胫束、阔筋膜张肌'},
+  calf:{ids:['medial_head_of_gastrocnemius','lateral_head_of_gastrocnemius','soleus_muscle'], color:0xB97A63, legend:'小腿三头肌'},
+  men:{ids:['medial_meniscus','lateral_meniscus'], color:0xE0A33A, legend:'半月板'},
+  mm:{ids:['medial_meniscus'], color:0xE0533A, legend:'内侧半月板'},
+  cru:{ids:['anterior_cruciate_ligament','posterior_cruciate_ligament'], color:0xE8BE45, legend:'前、后交叉韧带'},
+  col:{ids:['superficial_part_of_tibial_collateral_ligament','fibular_collateral_ligament'], color:0xD9C27F, legend:'内、外侧副韧带'},
+  mcl:{ids:['superficial_part_of_tibial_collateral_ligament'], color:0xD9C27F, legend:'内侧副韧带'},
+  bones:{ids:['femur','tibia'], color:0xE0C27A, legend:'股骨、胫骨'},
+  pat:{ids:['patella'], color:0xE0A33A, legend:'髌骨'},
+  pes:{ids:['anserine_bursa'], color:0xE0533A, legend:'鹅足囊'},
+  cap:{ids:['articular_capsule_of_knee_joint'], color:0xE0533A, legend:'膝关节囊'},
+};
+const knp = (...ks)=>ks.map((k, i)=>({...KN_PAINT[k], glow:i===0}));
+const KB = {skin:[.04,.32], bones:.9};
+const KNEE_TYPES = [
+  {id:'patellofemoral_pain', cue:'髌骨周围、下蹲上楼痛'}, {id:'knee_oa', cue:'45 岁以上、膝内侧、晨僵'}, {id:'meniscus_tear', cue:'关节缝痛、卡一下'},
+  {id:'patellar_tendinopathy', cue:'髌骨正下方、跳跃痛'}, {id:'itbs', cue:'膝外侧、跑到一定距离痛'},
+];
+const KNEE_Q = [
+  {k:'front', t:'痛在膝盖前面、髌骨周围，说不清具体哪一点', w:{patellofemoral_pain:2}},
+  {k:'squat', t:'下蹲、上下楼、久坐后站起来时痛', w:{patellofemoral_pain:2, knee_oa:1}},
+  {k:'below', t:'痛点在髌骨正下方，一根手指就能按出来', w:{patellar_tendinopathy:3}},
+  {k:'jump', t:'跳跃、落地、加速跑时痛，热身后反而减轻', w:{patellar_tendinopathy:2}},
+  {k:'outside', t:'痛在膝盖外侧，跑到一定距离准时出现，下坡更明显', w:{itbs:3}},
+  {k:'inner', t:'痛在膝盖内侧的关节缝上', w:{knee_oa:1, meniscus_tear:2}},
+  {k:'catch', t:'扭转、下蹲起身时“卡一下”，或有时伸不直', w:{meniscus_tear:3}},
+  {k:'swell', t:'扭伤或运动后，膝盖慢慢肿起来', w:{meniscus_tear:1, knee_oa:1}},
+  {k:'stiff', t:'早上起床膝盖僵，活动几分钟就好（不超过半小时）', w:{knee_oa:2}},
+  {k:'age', t:'45 岁以上', w:{knee_oa:2, meniscus_tear:1}},
+  {k:'cold', t:'走多了、天冷时痛，休息就好', w:{knee_oa:1}},
+  {k:'load', t:'年轻、爱运动，最近训练量明显增加', w:{patellofemoral_pain:1, patellar_tendinopathy:1, itbs:1}},
+];
+let knAns = new Set(), kcareSel = 'squat', kexSel = 'slr', hkPart = 'bones';
+const knRank = ()=>{ const sc = {}; KNEE_Q.filter(q=>knAns.has(q.k)).forEach(q=>Object.entries(q.w).forEach(([id, w])=>sc[id] = (sc[id]||0) + w));
+  return Object.entries(sc).filter(([,v])=>v >= 2).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([id, v])=>({id, v})); };
+const KNEE_SCENE = {
+  patellofemoral_pain:{...KB, view:'front', skin:[.08,.5], paint:knp('pat','quad'), labels:[['pat','髌股疼痛：髌骨后面受压','pain']]},
+  knee_oa:{...KB, view:'joint', skin:[0,.08], bones:.95, paint:knp('mm','cap'), labels:[['mm','关节炎：内侧间室','pain']]},
+  meniscus_tear:{...KB, view:'joint', skin:[0,.08], bones:.95, paint:knp('mm'), labels:[['mm','半月板：内侧后角','pain']]},
+  patellar_tendinopathy:{...KB, view:'lateral', skin:[.06,.5], paint:knp('quad'), labels:[['ptLbl','髌腱：髌骨正下方','pain']]},
+  itbs:{...KB, view:'itb', skin:[.06,.5], paint:knp('it','gmed'), labels:[['itKnee','髂胫束：膝外侧','pain']]},
+};
+const HK_PARTS = [
+  {k:'bones', n:'骨和关节软骨', role:'一个会滚又会滑的铰链', fig:()=>figKneeCoronal('anat'),
+    say:'大腿骨（股骨）下端是两个圆圆的髁，坐在小腿骨（胫骨）比较平的平台上。表面覆盖一层光滑的关节软骨，摩擦比冰刀在冰上还小。膝盖弯曲时，股骨在胫骨上既滚动又滑动。',
+    job:'承重、屈伸，屈膝时还能少量旋转。', key:'关节软骨没有血管和神经，靠活动时“挤一挤、松一松”吸收关节液里的营养。适度活动就是在养软骨。',
+    scene:{...KB, view:'front', skin:[.03,.28], paint:knp('bones','pat'), labels:[['femLbl','股骨','bone'],['tibLbl','胫骨','bone']]}},
+  {k:'menis', n:'半月板', role:'两块减震垫', fig:()=>figMeniscusTop('normal'),
+    say:'股骨的“圆”和胫骨的“平”并不吻合，中间垫着两块半月形的纤维软骨：内侧的像字母 C，外侧的像字母 O。它们让接触面积变大，把压力分散开。',
+    job:'分散压力、减震、帮助稳定。', key:'半月板承担膝关节一半以上的负荷；切掉一部分，剩下的软骨受力就明显增加。所以现在能缝就缝、能保就保。',
+    scene:{...KB, view:'joint', skin:[0,.08], bones:.95, paint:knp('men'), labels:[['mm','内侧半月板：垫在骨头之间','focus']]}},
+  {k:'lig', n:'韧带', role:'四条安全带', fig:()=>figKneeCoronal('anat'),
+    say:'关节里面有前、后交叉韧带，防止胫骨往前、往后滑出去；两侧有内、外侧副韧带，防止膝盖往两边歪。',
+    job:'拦住不该有的活动，并告诉大脑关节在什么位置。', key:'韧带只拦“意外”，日常的稳定主要靠肌肉。前交叉韧带断了，也有不少人通过系统训练恢复运动。',
+    scene:{...KB, view:'joint', skin:[0,.08], bones:.95, paint:knp('cru','col'), labels:[['acl','前交叉韧带','delt'],['mclLbl','内侧副韧带','delt']]}},
+  {k:'ext', n:'股四头肌、髌骨和髌腱', role:'伸膝的动力和滑轮', fig:()=>figPTendon('what'),
+    say:'大腿前面的股四头肌通过髌骨和髌腱拉动小腿，把膝盖伸直。髌骨像一个滑轮，在股骨前面的沟里上下滑动，让股四头肌更省力。',
+    job:'伸膝、下蹲起立、上下楼、落地缓冲。', key:'股四头肌是膝盖最重要的“减震器”。膝盖一痛，它最先变弱，所以几乎所有膝痛都要练它。',
+    scene:{...KB, view:'thigh', skin:[.06,.5], bones:.7, paint:knp('quad','pat'), labels:[['vmo','股内侧肌','cuff'],['ptLbl','髌腱','focus']]}},
+  {k:'chain', n:'髋和踝', role:'膝盖的上下游', fig:()=>figKneeAlign(),
+    say:'膝盖夹在髋和踝之间，基本只负责屈和伸。髋部（尤其臀中肌）控制大腿不往里倒，踝和足控制小腿不往里转。',
+    job:'决定膝盖在落地、下蹲、上下楼时朝哪个方向。', key:'臀肌无力或足弓塌陷时，膝盖容易往里扣，髌骨和膝内侧受力增加。很多膝痛要从髋和脚找原因。',
+    scene:{...KB, view:'leg', skin:[.06,.4], bones:.7, paint:knp('gmed','calf'), labels:[['hipLbl','臀中肌：稳住大腿','cuff'],['calfLbl','小腿和足：稳住下方','cuff']]}},
+];
+const HK_BY = Object.fromEntries(HK_PARTS.map(p=>[p.k, p]));
+const WEAK_K = [
+  {n:'髌骨后面（髌股关节）', why:'下蹲、上下楼时，髌骨被压向股骨的力可达体重的数倍。年轻人和跑步的人最常见的膝痛。', go:[['patellofemoral_pain','膝前痛']]},
+  {n:'膝内侧（内侧软骨和半月板）', why:'走路时大约六成到七成的力从膝内侧走，O 形腿时更多。中老年的关节炎和半月板退变多在这里。', go:[['knee_oa','膝关节炎'],['meniscus_tear','半月板']]},
+  {n:'髌骨下方（髌腱）', why:'跳跃时被反复“当弹簧用”，训练量一涨就容易出问题。', go:[['patellar_tendinopathy','跳跃膝']]},
+  {n:'膝外侧（髂胫束）', why:'跑步每一步落地时，膝盖都弯在它最受压的角度。', go:[['itbs','髂胫束综合征']]},
+  {n:'关节里面（交叉韧带）', why:'急停、变向、落地不稳时扭伤；常伴“啪”一声和迅速肿胀，需要就医。', step:2},
+  {n:'膝内侧和内下方（内侧副韧带、鹅足）', why:'被从外侧撞到时拉伤内侧副韧带；中老年、超重和关节炎的人常有膝内下方的鹅足滑囊痛。', step:2},
+];
+const KCARE = [
+  {k:'squat', n:'下蹲和起身', fig:figSquatK, tips:['屁股往后坐，髋和膝一起弯','膝盖对准第二、三脚趾，不往里扣','痛的时候只蹲到不痛的深度，扶着东西也可以'],
+    text:[['为什么','只用膝盖蹲时，膝盖冲得很前，髌骨受到的压力最大；髋一起弯，臀部分担一部分。'],['受力','髌股关节的压力：走平路约为体重的 0.5 倍，上下楼约 3.3 倍，深蹲约 7.6 倍（Reilly & Martens 1972）。'],['不是不能蹲','能蹲是好事，关键是深度和方式随恢复情况逐步增加。']],
+    scene:{...KB, view:'leg', skin:[.06,.4], bones:.7, paint:knp('gmax','quad'), labels:[['hipLbl','臀部一起出力','cuff']]}},
+  {k:'stairs', n:'上下楼', fig:figStairs, tips:['上楼：好腿先上，痛腿跟上','下楼：痛腿先下，好腿跟下','扶着扶手；痛得明显时一步一阶'],
+    text:[['为什么','上楼时“上面那条腿”负责把身体抬上去，下楼时“下面那条腿”负责接住身体。让好腿承担这两个最费力的动作。'],['口诀','好上坏下。']],
+    scene:{...KB, view:'thigh', skin:[.06,.5], bones:.7, paint:knp('quad'), labels:[['vmo','好腿负责抬和接','cuff']]}},
+  {k:'sit', n:'久坐和跪', fig:figKneeSit, tips:['每 30 分钟把腿伸直一会儿，或站起来走走','坐着时别长时间把腿盘起来、压在身下','痛的阶段少跪；需要跪时垫软垫'],
+    text:[['电影院征','久坐屈膝后站起来膝前痛，是髌股疼痛的典型表现：膝盖长时间弯着，髌骨一直被压着。'],['跪','跪时髌骨直接受压，髌腱病、髌前滑囊炎的人尤其要避开。']],
+    scene:{...KB, view:'front', skin:[.08,.5], paint:knp('pat'), labels:[['pat','长时间弯着受压','pain']]}},
+  {k:'run', n:'走路和跑步', fig:figCadence, tips:['步频提高 5%–10%，步子自然变小','脚落在身体下方，别跨得太远','加量每周不超过约 10%；先加距离，再加速度和坡'],
+    text:[['为什么','步子太大时脚落在身体前方很远，膝盖接近伸直着地，冲击大；步频提高后，膝和髋的负荷都下降。'],['研究','步频提高 5%–10% 可降低膝关节的负荷（Heiderscheit 2011 等）。'],['不是不能跑','规律跑步不会增加普通人患膝关节炎的风险。']],
+    scene:{...KB, view:'leg', skin:[.06,.4], bones:.7, paint:knp('quad','calf','gmax'), labels:[['calfLbl','一起缓冲','cuff']]}},
+  {k:'weight', n:'体重', fig:figWeight, tips:['超重时先定一个小目标：减 5% 体重','饮食控制 + 运动，比单靠运动更有效','选择对膝盖友好的运动：骑车、游泳、快走'],
+    text:[['为什么','体重每减少 1 千克，走路时膝盖每一步少受约 4 千克的力（Messier 2005）。'],['效果','超重的膝骨关节炎患者减重 5%–10%，疼痛和功能就有明显改善。']],
+    scene:{...KB, view:'joint', skin:[0,.08], bones:.95, paint:knp('men'), labels:[['mm','每一步都在受力','focus']]}},
+];
+const KEXS = [
+  {k:'slr', n:'直腿抬高', sub:'练股四头肌，膝盖不弯', fig:figSLR, dose:'10 次 × 3 组，每次停 3–5 秒', tips:['仰卧，另一条腿屈膝','先绷紧大腿，膝盖完全伸直','抬到另一侧膝盖的高度，慢慢放下'],
+    text:[['适合谁','几乎所有膝痛的起点，尤其下蹲就痛、肿还没消的时候。'],['进阶','脚踝绑沙袋；或改做坐位伸膝。']],
+    scene:{...KB, view:'thigh', skin:[.06,.5], bones:.7, paint:knp('quad'), labels:[['quadLbl','股四头肌','cuff']]}},
+  {k:'wallsit', n:'靠墙静蹲', sub:'等长收缩，常能先止痛', fig:figWallSit, dose:'绷住 30–45 秒 × 5 次', tips:['背贴墙，脚离墙一步','膝弯到不痛的角度（30°–60°）','膝盖对准脚尖，不往里扣'],
+    text:[['作用','肌肉绷住不动（等长收缩）时，膝关节受力稳定，很多人练完疼痛会暂时减轻。'],['适合谁','髌腱病、髌股疼痛、关节炎的早期训练。']],
+    scene:{...KB, view:'thigh', skin:[.06,.5], bones:.7, paint:knp('quad','gmax'), labels:[['vmo','绷住不动','cuff']]}},
+  {k:'sts', n:'坐站起立', sub:'最实用的功能训练', fig:figSitToStand, dose:'10 次 × 3 组', tips:['不用手撑，慢慢站起、慢慢坐下','膝盖对准脚尖','太难就把椅子垫高，容易就降低高度或单腿做'],
+    text:[['作用','同时练股四头肌和臀部，和日常起身、上下车完全一样的动作。'],['评估','30 秒内能做几次，也是常用的功能测试。']],
+    scene:{...KB, view:'leg', skin:[.06,.4], bones:.7, paint:knp('quad','gmax'), labels:[['hipLbl','臀部','cuff'],['vmo','股四头肌','cuff']]}},
+  {k:'clam', n:'侧卧抬腿、蚌式', sub:'练臀中肌，膝盖不内扣', fig:figClam, dose:'每侧 12 次 × 3 组', tips:['侧卧，上面的腿伸直','往上抬、略往后，脚尖朝前','进阶：膝上套弹力带，或改做蚌式'],
+    text:[['作用','臀中肌是单腿站时稳住骨盆和大腿的主要肌肉。它有力，膝盖就不容易往里扣。'],['适合谁','髌股疼痛、髂胫束综合征、关节炎。']],
+    scene:{...KB, view:'hip', skin:[.06,.5], bones:.8, paint:knp('gmed'), labels:[['hipLbl','臀中肌','cuff']]}},
+  {k:'stepdown', n:'台阶下', sub:'练控制，膝对脚尖', fig:figStepDown, dose:'10 次 × 3 组', tips:['站在台阶上，另一只脚悬空','慢慢下蹲，让悬空脚的脚跟点地','站着的那条腿膝盖对准脚尖，不往里扣'],
+    text:[['作用','练股四头肌的离心控制和髋膝的力线，最接近下楼、跑步落地的动作。'],['对着镜子','看膝盖有没有往里扣、骨盆有没有往一侧掉。']],
+    scene:{...KB, view:'leg', skin:[.06,.4], bones:.7, paint:knp('quad','gmed'), labels:[['vmo','慢慢控制','cuff']]}},
+  {k:'balance', n:'单腿站', sub:'练平衡和本体感觉', fig:figBalanceK, dose:'30 秒 × 3 次', tips:['膝盖微屈，对准脚尖','稳了就闭眼，或站在软垫上','刷牙、等车时都能练'],
+    text:[['作用','韧带和半月板损伤后，关节的位置感会变差。平衡训练帮助恢复。'],['预防','包含平衡和落地训练的热身方案，能减少运动中的膝关节损伤（如 FIFA 11+）。']],
+    scene:{...KB, view:'leg', skin:[.06,.4], bones:.7, paint:knp('gmed','calf'), labels:[['hipLbl','臀中肌','cuff'],['calfLbl','小腿和足','cuff']]}},
+];
+const KCARE_BY = Object.fromEntries(KCARE.map(x=>[x.k, x])), KEX_BY = Object.fromEntries(KEXS.map(x=>[x.k, x]));
+
+COND.knee = {
+  id:'knee', short:'膝盖专区', name:'膝盖专区：先认识健康的膝，再找出让你痛的动作', alias:'健康的膝 · 薄弱环节 · 危险信号 · 诱因自测 · 五类膝痛 · 日常动作 · 基础训练', side:'right', tour:null,
+  stageTag:'右腿 · 解剖学姿势', regions:['lumbar_pelvis','hip_thigh','knee_leg','ankle_foot'],
+  roles:{ focus:['vastus_medialis_muscle','vastus_lateralis_muscle','rectus_femoris_muscle'], lesion:[] }, sets:{}, setStyle:{},
+  legend:{ focus:'股四头肌 · 膝盖的减震器', lesion:'', lesionT:'' },
+  points:{
+    pat:{s:'patella', surface:{ant:1}},
+    mm:{s:'medial_meniscus', shift:{lat:-.012}},
+    lm:{s:'lateral_meniscus', shift:{lat:.012}},
+    acl:'anterior_cruciate_ligament',
+    mclLbl:'superficial_part_of_tibial_collateral_ligament',
+    vmo:{s:'vastus_medialis_muscle', end:'down', band:.04},
+    quadLbl:{s:'rectus_femoris_muscle', level:{bone:'femur', cun:9, div:19}},
+    ptLbl:{s:'patella', end:'down', shift:{up:-.025, ant:.012}},
+    itKnee:{s:'femur', end:'down', surface:{lat:1}, shift:{up:.035}},
+    hipLbl:'gluteus_medius_muscle',
+    calfLbl:'medial_head_of_gastrocnemius',
+    femLbl:{s:'femur', level:{bone:'femur', cun:12, div:19}},
+    tibLbl:{s:'tibia', level:{bone:'tibia', cun:6, div:16}},
+  },
+  views:{
+    front:{target:'patella', dir:{ant:1, lat:.3, up:.15}, dist:.5},
+    lateral:{target:'patella', dir:{lat:1, ant:.4, up:.1}, dist:.4},
+    joint:{target:'medial_meniscus', dir:{lat:-1, ant:.35, up:.3}, dist:.32},
+    thigh:{target:{mix:['patella','femur'], t:.45}, dir:{ant:.85, lat:.5, up:.1}, dist:.85},
+    hip:{target:'gluteus_medius_muscle', dir:{lat:1, ant:-.35, up:.1}, dist:.75},
+    itb:{target:{mix:['patella','femur'], t:.35}, dir:{lat:1, ant:.15, up:.1}, dist:1},
+    leg:{target:{mix:['femur','tibia'], t:.5}, dir:{ant:.9, lat:.45, up:.1}, dist:1.6},
+  },
+  ACU:{}, GOALS:[], TX:[], defaults:{phase:0, tx:{}, acu:{}}, goalScenes:{}, targetScenes:{},
+  steps:{}, goalsTitle:'', goalsSub:'', escalate:'',
+};
+COND.knee.tour = [
+  {nav:'健康的膝', title:()=>`健康的膝：${HK_BY[hkPart].n}是${HK_BY[hkPart].role}`, sub:'膝盖是一个会滚又会滑的铰链：骨和软骨承重，半月板减震，韧带当安全带，股四头肌负责伸膝，髋和踝决定它朝哪里用力。点一个部分看它怎么工作。',
+    widget:()=>{ const p = HK_BY[hkPart];
+      return `<div class="relax-chips hb-chips" role="group" aria-label="膝盖的组成部分">${HK_PARTS.map((q,i)=>`<button type="button" data-hk="${q.k}" aria-pressed="${q.k===hkPart}">${i+1}. ${q.n}</button>`).join('')}</div>`
+        + `<div class="hb-card"><p>${p.say}</p><dl class="pk-dl"><div><dt>作用</dt><dd>${p.job}</dd></div><div><dt>关键</dt><dd>${p.key}</dd></div></dl></div>`; },
+    bind:card=>card.querySelectorAll('[data-hk]').forEach(b=>b.addEventListener('click',()=>{ hkPart = b.dataset.hk; render(false); })),
+    xpl:()=>({svg:HK_BY[hkPart].fig(), cap:'', text:[
+      ['分工','膝关节以屈伸为主，屈膝时伴少量旋转。它的稳定靠三层：骨的形状（很弱）、韧带和半月板（被动）、肌肉（主动，最重要）。'],
+      ['软骨营养','成人关节软骨无血管，靠关节负荷时的挤压-回吸从滑液获得营养；长期制动会导致软骨变薄。'],
+      ['半月板','承担膝关节约 50%–70% 的负荷；全部切除后，关节接触应力可增加数倍，骨关节炎风险明显增加。'],
+      ['股四头肌','膝痛和膝损伤后，股四头肌会很快出现“关节源性抑制”，力量下降；这是几乎所有膝痛康复都要练它的原因。'],
+      ['上下游','髋外展、外旋肌无力和足过度旋前，会增加下蹲、落地时的膝外翻（内扣），与髌股疼痛等相关。']]}),
+    pro:()=>[['sure','股四头肌力量不足与膝骨关节炎、髌股疼痛的发生和进展相关。'],['common','髋部力量训练合并股四头肌训练，对髌股疼痛的效果优于单练股四头肌。'],['cite','JOSPT 髌股疼痛指南（2019）；NICE NG226（2022）；ESSKA 半月板共识']],
+    scene:()=>HK_BY[hkPart].scene},
+  {nav:'薄弱环节', title:'最关键的地方：髌骨后面和膝盖内侧', sub:'髌股关节在下蹲、上下楼时受力最大；膝内侧在走路时承担大部分负荷。下面按常见程度列出膝盖最容易出问题的地方，点开看对应的讲解。',
+    widget:()=>`<div class="lbp-res">${WEAK_K.map((w,i)=>`<div class="lbr"><strong>${i+1}. ${w.n}</strong><small>${w.why}</small><span class="lbr-m hb-go">${w.go ? w.go.map(([id,n])=>`<a href="#${id}">${n} ›</a>`).join('') : `<button type="button" data-go="${w.step}">看危险信号 ›</button>`}</span></div>`).join('')}</div>`,
+    xpl:()=>({svg:figKneeWeak(), cap:'右膝正面：数字对应下面列表的顺序。', text:[
+      ['髌股关节','髌骨后面的软骨是全身最厚的软骨之一，但下蹲时受到的压力也最大；疼痛多来自软骨下骨、脂肪垫和支持带。'],
+      ['内侧间室','步行时膝内收力矩使约 60%–70% 的负荷通过内侧间室；这也是骨关节炎最常见的部位。'],
+      ['韧带损伤','前交叉韧带断裂多为非接触性损伤（急停、变向、落地）；内侧副韧带多为外侧受撞的外翻损伤，大多可以保守治疗。'],
+      ['年龄分布','青少年和年轻运动者：髌股疼痛、髌腱病、髂胫束、韧带损伤；中老年：骨关节炎、退变性半月板撕裂、鹅足滑囊炎。']]}),
+    pro:()=>[['sure','髌股疼痛是青少年和成人最常见的膝痛之一；膝骨关节炎是中老年膝痛最常见的原因。'],['common','内侧间室骨关节炎远比外侧多见。'],['cite','JOSPT 髌股疼痛指南（2019）；Lancet 骨关节炎综述（2019）']],
+    scene:()=>({...KB, view:'front', skin:[.04,.3], paint:knp('mm','pat','cru','mcl'), labels:[['pat','髌股关节','pain'],['mm','内侧间室','pain'],['acl','交叉韧带','delt']]})},
+  {nav:'危险信号', title:'先排除需要马上就医的情况', sub:'这些情况不多见，但一旦出现，就不能按普通膝痛处理。',
+    widget:()=>`<ul class="tips warn">${[
+      '膝盖又红又肿又热，伴发烧或全身不舒服 —— 可能是关节感染，需急诊',
+      '摔伤、扭伤后走不了 4 步，或髌骨、腓骨头上一按就剧痛 —— 排除骨折',
+      '受伤时听到“啪”一声，1–2 小时内迅速肿起来，或之后经常打软腿 —— 可能韧带断裂、髌骨脱位',
+      '膝盖卡住、完全伸不直 —— 可能半月板翻转卡在关节里，需尽快评估',
+      '小腿肿胀、发热、按压痛，尤其久坐、手术后或长途旅行后 —— 排除下肢静脉血栓',
+      '儿童或青少年膝痛伴跛行，髋部活动受限 —— 髋部问题常常表现为膝痛',
+      '夜里不活动也痛醒、体重下降，或有肿瘤病史',
+    ].map(t=>`<li>${ICON_WARN}<span>${t}</span></li>`).join('')}</ul><p class="note-s">有任何一条，先去医院；都没有，再往下看。</p>`,
+    xpl:()=>({svg:'', text:[
+      ['渥太华膝关节规则','外伤后满足任一条需拍片：55 岁以上；腓骨头压痛；单纯髌骨压痛；不能屈膝到 90°；伤后和就诊时都不能负重走 4 步。'],
+      ['迅速大量积液','伤后 1–2 小时内出现的大量积液多为关节积血，最常见原因是前交叉韧带断裂，其次是骨折和髌骨脱位。'],
+      ['化脓性关节炎','红肿热痛、拒绝活动、伴发热，需要急诊穿刺；延误可在几天内破坏软骨。'],
+      ['儿童髋部','股骨头骨骺滑脱、Perthes 病等髋部疾病常以膝痛就诊，检查膝盖的同时一定要查髋。']]}),
+    pro:()=>[['sure','渥太华膝关节规则对骨折的敏感度接近 100%，可减少不必要的 X 线检查。'],['sure','疑似化脓性关节炎是急症。'],['cite','Stiell 等渥太华膝关节规则（1996）；NICE 相关指南']],
+    scene:()=>({...KB, view:'front', skin:[.25,.7], bones:.7, paint:knp('cap'), labels:[['pat','红肿热痛要急诊','pain']]})},
+  {nav:'找诱因', title:'找出让你痛的动作和位置', sub:'膝痛的位置和让它加重的动作，是判断类型最重要的线索。勾出符合的情况，看看更像哪一类。',
+    widget:()=>{ const rk = knRank();
+      return `<div class="opts lbq">${KNEE_Q.map(q=>`<label class="opt"><input type="checkbox" data-knq="${q.k}"${knAns.has(q.k) ? ' checked' : ''}><span>${q.t}</span></label>`).join('')}</div>
+      <div class="lbp-res">${!knAns.size ? `<p class="note-s">勾选后，这里会列出更接近的类型。</p>`
+        : rk.length ? `<h4>更接近这几类（可以同时存在）</h4>${rk.map((x, i)=>lbpCard(x.id, `<span class="lbr-m">${i===0 ? '最接近' : '也可能'}</span>`)).join('')}`
+        : `<p class="note-s">还看不出明显的模式。可以先从“日常动作”和“基础训练”开始，并请治疗师当面评估。</p>`}
+      ${knAns.size ? `<button type="button" class="lbq-x" data-knq-clear>清空重选</button>` : ''}</div>`; },
+    bind:card=>{ card.querySelectorAll('[data-knq]').forEach(b=>b.addEventListener('change',()=>{ const k = b.dataset.knq; if(b.checked) knAns.add(k); else knAns.delete(k); render(false); }));
+      card.querySelector('[data-knq-clear]')?.addEventListener('click',()=>{ knAns.clear(); render(false); }); },
+    xpl:()=>({svg:figKneeWhereTypes(), cap:'让患者用一根手指指出最痛的地方，比描述更准确。', text:[
+      ['位置','髌骨周围弥漫痛 → 髌股；髌尖一点 → 髌腱；内侧关节缝 → 关节炎或半月板；外上髁 → 髂胫束；内下方 → 鹅足。'],
+      ['动作','下蹲、上下楼、久坐起身 → 髌股；跳跃 → 髌腱；跑到固定距离 → 髂胫束；扭转、卡住 → 半月板；晨僵、走多了痛 → 关节炎。'],
+      ['年龄和病程','年轻、训练量增加 → 过度使用类；45 岁以上、慢慢起病 → 关节炎和退变性半月板。']]}),
+    pro:()=>[['common','按疼痛部位、诱发动作和年龄分类，是膝痛临床推理的常用起点。'],['sure','最终判断需要治疗师或医生当面检查；这里只是讲解线索，不是诊断。'],['cite','JOSPT 膝痛相关临床实践指南']],
+    scene:()=>{ const top = knRank()[0]; return top ? KNEE_SCENE[top.id] : {...KB, view:'front', skin:[.08,.5], paint:knp('pat','mm','it'), labels:[['pat','髌骨','focus'],['mm','内侧','focus'],['itKnee','外侧','focus']]}; }},
+  {nav:'五类膝痛', title:'五类常见膝痛', sub:'按痛的位置和让它加重的动作来分。点开任一类，看完整的七步讲解。',
+    widget:()=>`<div class="lbp-res">${KNEE_TYPES.map(t=>lbpCard(t.id, `<span class="lbr-m">${t.cue}</span>`)).join('')}</div>`,
+    pro:()=>[['common','同一个人可以同时有几类，例如中老年人的关节炎合并半月板退变，或跑者的髌股疼痛合并髂胫束问题。'],['sure','韧带断裂、骨折、感染等需要就医，见“危险信号”。']],
+    scene:()=>({...KB, view:'front', skin:[.06,.4], paint:knp('pat','mm','it'), labels:[['pat','髌股','pain'],['mm','内侧','pain'],['itKnee','外侧','pain']]})},
+  {nav:'日常动作', title:()=>`日常动作：${KCARE_BY[kcareSel].n}`, sub:'先改每天要做很多次的动作。少一次刺激，就多一分修复的时间。',
+    widget:()=>{ const x = KCARE_BY[kcareSel]; return chipsOf(KCARE, kcareSel, 'data-kcare') + `<ul class="tips ok">${x.tips.map(t=>`<li>${ICON_OK}<span>${t}</span></li>`).join('')}</ul>`; },
+    bind:bindPick('data-kcare', v=>kcareSel = v),
+    xpl:()=>{ const x = KCARE_BY[kcareSel]; return {svg:x.fig(), cap:'', text:x.text}; },
+    pro:()=>[['common','活动调整（下蹲方式、上下楼方法、久坐间歇）是髌股疼痛和关节炎教育的重要内容。'],['sure','超重的膝骨关节炎患者减重 ≥ 5% 有临床意义的改善。'],['common','提高跑步步频可降低膝关节负荷。']],
+    scene:()=>KCARE_BY[kcareSel].scene},
+  {nav:'基础训练', title:()=>`基础训练：${KEX_BY[kexSel].n}`, sub:()=>`${KEX_BY[kexSel].sub}。${KEX_BY[kexSel].dose}。练的时候疼痛不超过 5 分（满分 10 分），第二天早上回到平时的水平。`,
+    widget:()=>{ const x = KEX_BY[kexSel]; return chipsOf(KEXS, kexSel, 'data-kex') + `<ul class="tips ok">${x.tips.map(t=>`<li>${ICON_OK}<span>${t}</span></li>`).join('')}</ul>`; },
+    bind:bindPick('data-kex', v=>kexSel = v),
+    xpl:()=>{ const x = KEX_BY[kexSel]; return {svg:x.fig(), cap:'', text:x.text}; },
+    pro:()=>[['sure','股四头肌和髋部力量训练是髌股疼痛和膝骨关节炎证据最充分的治疗。'],['common','平衡和落地训练可降低运动中的膝关节损伤风险。'],['exp','从不痛的动作开始，每周 2–3 次，逐步加阻力和难度。']],
+    scene:()=>KEX_BY[kexSel].scene},
+  {nav:'恢复节奏', title:'修膝分三步：调负荷 → 练力量 → 回到运动', sub:'用“疼痛监测”来决定加还是减：看运动中的疼痛分数，和第二天早上的感觉。',
+    widget:()=>`<ul class="tips ok"><li>${ICON_OK}<span><b>第一步</b>：找出让它痛的动作和量，先减到能承受的水平；不是完全不动。</span></li>
+      <li>${ICON_OK}<span><b>第二步</b>：每周 2–3 次股四头肌 + 臀部训练，配合步行或骑车。</span></li>
+      <li>${ICON_OK}<span><b>第三步</b>：逐步加跑、跳、爬山和深蹲，每次只加一样，看第二天的反应。</span></li>
+      <li>${ICON_WARN}<span>出现迅速肿胀、卡住伸不直、打软腿，或 6–12 周没有好转，请复诊。</span></li></ul>
+      <div class="end-acts"><a class="back" href="#">看所有典型病症</a><a class="back" href="#new">分析我的症状</a></div>`,
+    xpl:()=>({svg:figPainMonitor(), cap:'疼痛监测模型：运动中疼痛不超过 5 分、第二天回到平时水平，就是身体能承受的量。', text:[
+      ['为什么不完全休息','膝盖的软骨、肌腱和肌肉都需要负荷才能维持和变强；完全休息会让它们的耐受力进一步下降。'],
+      ['怎么加量','每次只改变一个变量（距离、速度、深度、重量），每周加约 10%，看 24 小时后的反应。'],
+      ['时间','肌肉力量 6–8 周开始明显增加；肌腱和软骨的适应需要 3 个月以上。'],
+      ['复发','膝痛常有起伏。一次加重不等于前功尽弃，回到上一个能承受的水平，再慢慢往上加。']]}),
+    pro:()=>[['common','疼痛监测模型（Thomeé 1997）常用于髌股疼痛、肌腱病和关节炎的负荷指导。'],['sure','运动治疗是各类慢性膝痛的一线治疗。'],['cite','Thomeé 疼痛监测模型（1997）；NICE NG226；JOSPT 髌股疼痛指南（2019）']],
+    scene:()=>({...KB, view:'leg', skin:[.06,.4], bones:.7, paint:knp('quad','gmed'), labels:[['vmo','股四头肌','cuff'],['hipLbl','臀中肌','cuff']]})},
 ];
 
 const matchRef = name=>{ const n = String(name||''); return REFS.find(r=>r.kw.some(k=>n.includes(k))) || (/腱鞘炎/.test(n) && /腕|拇/.test(n) ? REF_BY.wrist : null); };
@@ -1920,15 +2297,87 @@ document.getElementById('rotR').addEventListener('click', ()=>nudge(o=>o.applyAx
 const spinBtn = document.getElementById('spin');
 spinBtn.addEventListener('click', ()=>{ controls.autoRotate = !controls.autoRotate; spinBtn.setAttribute('aria-pressed', controls.autoRotate); dismissHint(); });
 const pick = new THREE.Raycaster(), ndc = new THREE.Vector2();
-canvas.addEventListener('dblclick', e=>{
+/* 点一下结构：镜头飞过去放大、高亮它，旁边弹出讲解卡片 */
+const pickEl = document.getElementById('pick');
+const selMat = new THREE.MeshStandardMaterial({color:0xF2B84B, emissive:0xF2B84B, emissiveIntensity:.35, roughness:.5});
+let picked = null, downAt = null;
+const PICK_AI = new Map();
+const GROUP_TXT = {
+  bone:'身体的框架和杠杆，肌肉、韧带都附着在它上面。骨头本身很少是慢性疼痛的来源，但骨膜对牵拉和撞击很敏感。',
+  muscle:'收缩产生动作，也帮关节保持稳定。持续紧张、过度使用或突然拉伤，都会让它变得敏感、出现压痛。',
+  tendon:'把肌肉的力传给骨头。血供少、修复慢，反复超负荷容易退变（肌腱病）。',
+  ligament:'连接骨与骨，限制关节往不该去的方向活动，里面有感受关节位置的神经末梢。扭伤后愈合慢，需要逐步加载。',
+  capsule:'包住关节的“袋子”，内层分泌关节液。发炎或挛缩会让关节又痛又活动受限。',
+  bursa:'肌腱和骨之间的小水囊，用来减少摩擦。长期受挤压或摩擦会发炎、肿胀。',
+  sheath:'包着肌腱的隧道，让肌腱滑得顺。增厚变窄时，肌腱会卡住、摩擦痛。',
+  cartilage:'缓冲压力、让关节面光滑。关节软骨本身几乎没有神经；椎间盘只有外层纤维环有神经。',
+  fascia:'包裹和连接肌肉的结缔组织，帮助传递力量，里面有丰富的感觉神经末梢。',
+  retinaculum:'横跨在肌腱上方的“束带”，防止肌腱在活动时弹起来。',
+  nerve:'传递指令和感觉。受压或受刺激时，会出现放射痛、麻木或无力。',
+};
+const PICK_ROWS = [['say','一句话'],['where','位置'],['attach','起止点 / 连接'],['job','作用'],['nerve','神经支配'],['pain','为什么会痛'],['here','和这次的问题'],['hands','手法要点']];
+function clearPick(){ if(!picked) return; picked.mats.forEach(([m, mt])=>{ if(m.material===selMat) m.material = mt; }); picked = null; pickEl.hidden = true; pickEl.innerHTML = ''; }
+canvas.addEventListener('pointerdown', e=>{ downAt = {x:e.clientX, y:e.clientY, t:performance.now()}; });
+canvas.addEventListener('pointerup', e=>{ const d = downAt; downAt = null;
+  if(d && Math.hypot(e.clientX-d.x, e.clientY-d.y) < 6 && performance.now()-d.t < 500) pickAt(e); });
+function pickAt(e){
   const r = canvas.getBoundingClientRect();
   ndc.set((e.clientX-r.left)/r.width*2-1, -(e.clientY-r.top)/r.height*2+1);
   pick.setFromCamera(ndc, camera);
   const hits = pick.intersectObjects(scene.children, true).filter(h=>h.object.isMesh && h.object.visible && h.object.material.visible && (h.object.material.opacity??1)>.15);
-  const hit = hits.find(h=>h.object.material!==skinMat && h.object.material!==splintMat) || hits[0]; if(!hit) return;
-  const off = camera.position.clone().sub(controls.target); off.setLength(Math.max(controls.minDistance+.02, off.length()*.6));
-  moveTo(hit.point.clone().add(off), hit.point.clone(), 700);
+  const hit = hits.find(h=>h.object.userData.id && h.object.material!==skinMat && h.object.material!==splintMat);
+  if(!hit){ if(picked){ clearPick(); } return; }
+  const id = hit.object.userData.id;
+  clearPick();
+  picked = {id, mats:(meshesOf[id] || [hit.object]).map(m=>[m, m.material])};
+  picked.mats.forEach(([m])=>{ m.material = selMat; });
+  const size = new THREE.Box3().setFromObject(hit.object).getSize(V()).length();
+  const off = camera.position.clone().sub(controls.target).normalize().multiplyScalar(Math.min(controls.maxDistance, Math.max(controls.minDistance+.05, size*1.6, .32)));
+  moveTo(hit.point.clone().add(off), hit.point.clone(), 800);
+  showPick(id);
+}
+async function showPick(id){
+  const A = await atlasIndex().catch(()=>null); if(picked?.id !== id) return;
+  const st = A?.byId[id] || {zh:id, en:'', group:''}, G = A?.meta.groups || {}, R = A?.meta.regions || {};
+  const role = [];
+  if(C?.roles?.lesion?.includes(id)) role.push(`这次的病变结构：${C.legend?.lesionT || C.legend?.lesion || ''}`);
+  if(C?.roles?.focus?.includes(id)) role.push(`这次讲解的重点：${C.legend?.focus || ''}`);
+  for(const k in (C?.sets || {})) if(C.sets[k].includes?.(id)) role.push(`这次标为“${C.setStyle?.[k]?.legend || k}”`);
+  const pp = PALP.find(q=>q.ids.includes(id)), rx = pp ? RELAX[pp.k] : null;
+  const row = (k,v)=>v ? `<div><dt>${k}</dt><dd>${v}</dd></div>` : '';
+  const ai = PICK_AI.get(id + '|' + (C?.id || ''));
+  pickEl.innerHTML = `<div class="pk-h"><div><b>${esc(st.zh)}</b><small>${esc(String(st.en||'').replace(/[()]/g,''))}</small></div><button type="button" class="pk-x" data-pk="close" aria-label="关闭">×</button></div>`
+    + `<div class="pk-tags">${G[st.group] ? `<span>${G[st.group]}</span>` : ''}${R[st.region] ? `<span>${R[st.region]}</span>` : ''}</div>`
+    + (role.length ? `<p class="pk-role">${role.map(esc).join('<br>')}</p>` : '')
+    + (GROUP_TXT[st.group] ? `<p class="pk-p">${GROUP_TXT[st.group]}</p>` : '')
+    + (pp ? `<dl class="pk-dl">${row('找到它', pp.find)}${row('确认摸对', pp.act + (pp.feel ? '<br>' + pp.feel : ''))}${rx ? row('体位', rx[0]) + row('怎么放松', rx[1]) : ''}${row('注意', pp.warn)}</dl>` : '')
+    + (ai ? `<dl class="pk-dl pk-ai">${PICK_ROWS.map(([k,n])=>row(n, esc(ai[k]))).join('')}</dl><p class="pk-note">以上由 AI 生成，供参考。</p>`
+      : `<button type="button" class="pk-more" data-pk="ai">详细讲一讲</button><p class="pk-note" id="pkMsg"></p>`)
+    + `<button type="button" class="pk-back" data-pk="back">回到这一步的视角</button>`;
+  pickEl.hidden = false; pickEl.scrollTop = 0;
+}
+pickEl.addEventListener('click', async e=>{
+  const b = e.target.closest('[data-pk]'); if(!b) return;
+  if(b.dataset.pk==='close'){ clearPick(); return; }
+  if(b.dataset.pk==='back'){ clearPick(); lastView && flyTo(lastView); return; }
+  if(b.dataset.pk==='ai' && picked){
+    const id = picked.id, key = id + '|' + (C?.id || ''), msg = document.getElementById('pkMsg');
+    const sample = await sampleP;
+    if(!sample){ msg.textContent = '在 claude.ai 中打开这个讲解板，才能生成详细讲解。'; return; }
+    const A = await atlasIndex(), st = A.byId[id] || {zh:id};
+    b.disabled = true; b.textContent = '正在生成…（约 10–20 秒）';
+    const prompt = `你是解剖学和康复医学讲解助手，读者是康复师和推拿师，他们会再转述给患者。
+请详细讲解这个结构：${st.zh}（${st.en || id}；类别：${A.meta.groups[st.group] || st.group}；部位：${A.meta.regions[st.region] || st.region}）。
+当前讲解的病症：${C?.name || C?.short || '全身科普'}。
+只输出一个 JSON 对象，不要其他文字：
+{"say":"给患者听的一句大白话","where":"位置和形态","attach":"肌肉写起点→止点；其他结构写它连接哪些结构","job":"主要作用","nerve":"神经支配（不适用写空字符串）","pain":"常见问题，以及它为什么会痛","here":"和当前病症的关系（没有直接关系就如实说明）","hands":"怎么摸到它、怎么放松或保护（不适用写空字符串）"}
+每项 1–3 句，用简体中文，内容准确，不要引用文献。`;
+    try{ const r = await sample(prompt, {modelTier:'default', cache:false}); const j = parseLoose(r.text);
+      PICK_AI.set(key, j); if(picked?.id === id) showPick(id); }
+    catch(err){ if(picked?.id === id){ b.disabled = false; b.textContent = '详细讲一讲'; msg.textContent = '生成失败，请再试一次。'; } }
+  }
 });
+document.addEventListener('keydown', e=>{ if(e.key==='Escape' && picked) clearPick(); });
 function resize(){
   const r = stage.getBoundingClientRect(); if(!r.width||!r.height) return;
   renderer.setSize(r.width, r.height, false); camera.aspect = r.width/r.height; camera.updateProjectionMatrix();
@@ -1940,6 +2389,7 @@ const legendEl = document.getElementById('legend');
 let focusKey = null, focusUntil = 0;
 function applyScene(sc){
   if(!ready){ pending = sc; return; }
+  clearPick();
   for(const n in layers) layers[n].target = 0;
   if(sc.bones!=null) layers.bones.target = sc.bones;
   if(sc.ctx!=null) layers.ctx.target = sc.ctx;
@@ -2946,6 +3396,715 @@ const XPL = {
 };
 
 Object.assign(XPL, XPL_BACK);
+
+/* ═════════════ 膝盖专区：平面图 ═════════════ */
+// 右膝正面（患者面对你：外侧在左、内侧在右）
+const fSvgX = (x0,w,h,label,body)=>`<svg viewBox="${x0} 0 ${w} ${h}" role="img" aria-label="${label}">${body}</svg>`;
+const KNEE_LEG = 'M78 0 L142 0 C144 40 142 90 138 118 C137 128 138 140 136 150 C134 170 136 200 132 250 L90 250 C86 200 86 170 84 150 C82 140 83 128 82 118 C78 90 76 40 78 0 Z';
+const fKneeMap = (label, body)=>fSvgX(-50,410,256,label, fT(-44,14,'右膝 · 正面看','h') + fT(60,40,'外侧','h','middle') + fT(160,40,'内侧','h','middle')
+  + fSil(`<path d="${KNEE_LEG}"/>`) + `<ellipse class="gh" cx="110" cy="112" rx="14" ry="18"/><path class="gh" d="M84 138 L136 138 M108 130 L111 158"/>` + body);
+
+/* 冠状面：右膝从前面剖开（外侧在左） st: 'anat' | 'normal' | 'oa' */
+function figKneeCoronal(st){
+  const oa = st==='oa', md = oa ? -6 : 0;
+  const femur = `<path class="bone" d="M142 0 L202 0 L206 66 C234 76 252 98 250 122 C248 138 236 144 222 141 C208 138 196 134 172 134 C150 134 138 138 124 141 C110 144 98 138 96 122 C94 98 112 76 138 66 Z"/>`;
+  const tibia = `<path class="bone" d="M100 ${152} C120 148 150 150 166 156 L170 146 L176 146 L180 156 C196 ${150+md} 224 ${148+md} 246 ${152+md} L240 172 C222 182 212 190 206 250 L144 250 C138 190 128 182 110 172 Z"/>`;
+  const fib = `<path class="bone" d="M80 176 C82 168 98 166 102 176 L98 186 L96 250 L86 250 L84 186 Z"/>`;
+  const cartF = `<path class="cart" d="M100 128 C108 142 128 142 150 136"/>` + (oa ? `<path class="cart" style="opacity:.35" d="M196 136 C214 141 234 141 246 130"/>` : `<path class="cart" d="M196 136 C214 141 234 141 246 130"/>`);
+  const cartT = `<path class="cart" d="M104 151 C122 148 146 150 162 155"/>` + (oa ? '' : `<path class="cart" d="M184 155 C200 150 224 148 242 151"/>`);
+  const menL = `<path class="disc" d="M98 139 L128 146 L100 153 Z"/>`;
+  const menM = oa ? `<path class="les" d="M254 ${136+md} L222 ${142+md} L252 ${150+md} Z"/>` : `<path class="disc" d="M248 139 L218 146 L246 153 Z"/>`;
+  const lig = fLine('lig', 'M95 112 L88 176', 3.6) + fLine('lig', 'M251 108 L246 206', 4.2) + fLine('lig', 'M160 124 L178 152', 3) + fLine('lig', 'M186 124 L168 152', 3);
+  let g = femur + tibia + fib + cartF + cartT + menL + menM + lig + fT(60,30,'外侧','h','middle') + fT(290,30,'内侧','h','middle');
+  if(oa) g += `<path class="bone" d="M248 126 L260 122 L252 132 Z M244 ${154+md} L258 ${158+md} L246 ${162+md} Z"/>` + `<path class="cut" d="M200 ${158+md} C214 ${154+md} 228 ${154+md} 240 ${158+md} L236 ${168+md} C224 ${166+md} 212 ${166+md} 204 ${168+md} Z" opacity=".75"/>`
+    + `<ellipse class="syn" cx="262" cy="146" rx="9" ry="16" opacity=".8"/>` + fA(222,70,222,124,'arr thick') + fA(124,90,124,124,'arr');
+  if(st==='normal') g += fA(222,80,222,124,'arr-a') + fA(124,80,124,124,'arr-a') + fT(172,100,'压力平均分散','a','middle');
+  if(st==='anat') g += fT(172,40,'股骨','m','middle') + fT(176,226,'胫骨','m','middle') + fL(90,214,40,224,'腓骨','m','end')
+    + fL(110,146,40,150,'外侧半月板','','end') + fL(232,146,330,148,'内侧半月板') + fL(126,139,40,118,'关节软骨','','end')
+    + fL(172,138,330,92,'交叉韧带') + fL(249,180,330,190,'内侧副韧带') + fL(91,150,40,184,'外侧副韧带','','end');
+  if(oa) g += fL(220,140,330,112,'软骨变薄','r') + fL(254,124,330,72,'骨赘（骨刺）','r') + fL(246,144,330,136,['半月板退变、','向外挤出'],'r') + fL(262,152,330,172,'滑膜发炎','r')
+    + fL(220,162,330,212,['骨头受力处','变硬、水肿'],'r') + fT(222,62,'内侧负荷集中','r','middle');
+  return fSvgX(-50,450,250, oa ? '膝骨关节炎：内侧间室的变化' : '右膝冠状面', g);
+}
+
+/* 俯视胫骨平台：两块半月板（前方在上；右膝：内侧在左） st: 'normal' | 'tear' */
+function figMeniscusTop(st){
+  const tear = st==='tear';
+  const men = (d, w)=>`<path class="men-o" d="${d}" stroke-width="${w+2.4}"/><path class="men-l" d="${d}" stroke-width="${w}"/>`;
+  const plateau = `<path class="bone" d="M80 70 C110 36 150 52 180 60 C210 52 250 36 282 70 C310 104 300 160 268 182 C240 200 210 188 180 182 C150 188 120 200 92 182 C60 160 52 104 80 70 Z"/>`;
+  const mm = 'M160 70 C100 58 74 104 82 140 C90 172 126 184 158 172', lm = 'M206 78 C250 64 282 98 276 130 C270 162 234 172 208 160';
+  let g = plateau + men(mm, 20) + men(lm, 18)
+    + `<path class="vasc" stroke-width="3" d="M154 58 C94 48 64 100 72 140 C80 180 124 196 160 184"/>`
+    + `<ellipse class="lig-l" cx="182" cy="96" rx="9" ry="6" style="stroke:var(--lig-s);stroke-width:1.4;fill:var(--lig)"/><ellipse cx="182" cy="166" rx="9" ry="6" style="stroke:var(--lig-s);stroke-width:1.4;fill:var(--lig)"/>`
+    + fT(180,22,'前方（髌骨这边）','h','middle') + fT(180,222,'后方（腘窝这边）','h','middle') + fT(40,120,'内侧','h','middle') + fT(322,120,'外侧','h','middle');
+  if(tear) g += `<path class="tear" d="M96 150 L120 156 L110 166 L132 170"/>` + fHot(116,160,18)
+    + fL(120,168,60,206,['后角撕裂','（最常见）'],'r','end') + fL(86,110,40,80,['内侧半月板','和关节囊连得紧，','活动度小'],'','end');
+  else g += fL(84,108,40,82,['内侧半月板','（C 形）'],'','end') + fL(276,112,324,82,['外侧半月板','（O 形）'])
+    + fL(68,140,40,170,['外 1/3 有血供','（红区）'],'r','end') + fL(190,96,250,30,'前交叉韧带附着处') + fL(190,166,250,206,'后交叉韧带附着处');
+  return fSvgX(-60,450,236, tear ? '内侧半月板后角撕裂' : '俯视胫骨平台：两块半月板', g);
+}
+
+/* 侧面：伸膝装置与髌腱（前方在右） st: 'what' | 'normal' | 'now' */
+function figPTendon(st){
+  const now = st==='now';
+  let g = `<path class="mus" d="M178 0 L238 0 C240 30 236 56 226 80 L206 80 C196 56 184 30 178 0 Z"/>`
+    + `<path class="bone" d="M112 0 L166 0 L172 96 C194 104 206 128 198 148 C190 166 166 172 146 164 C128 156 114 138 118 112 Z"/>`
+    + fLine('ten', 'M216 96 L208 40', 10)
+    + `<ellipse class="bone" cx="220" cy="120" rx="12" ry="25" transform="rotate(-8 220 120)"/>`
+    + `<path class="bone" d="M128 178 C150 170 196 170 214 180 C222 186 224 196 218 204 L206 210 L198 250 L150 250 L144 208 C134 200 128 190 128 178 Z"/>`
+    + `<path class="fat" d="M196 150 C204 144 212 150 212 162 C210 174 200 178 194 172 C192 164 192 156 196 150 Z"/>`
+    + fLine('ten', 'M222 144 L216 200', now ? 13 : 7);
+  if(now) g += fHot(222,152,16) + `<path class="neo" d="M214 150 C220 156 214 162 220 168 M226 156 C222 162 228 168 222 174"/>`;
+  if(st==='normal') g += `<path class="arr-a" d="M246 146 L254 152 L240 158 L254 164 L240 170 L254 176 L246 182"/>` + fT(262,160,['像弹簧一样','储能、释放'],'a');
+  if(st==='what') g += fL(214,20,290,16,'股四头肌') + fL(212,64,290,52,'股四头肌腱') + fL(230,118,290,104,'髌骨') + fL(220,170,290,160,'髌腱') + fL(214,202,290,206,'胫骨结节')
+    + fL(198,162,96,184,'髌下脂肪垫','','end') + fT(140,60,'股骨','m','middle') + fT(172,236,'胫骨','m','middle');
+  if(now) g += fL(232,150,290,128,'髌尖下方压痛','r') + fL(226,170,290,170,['胶原排列紊乱、','新生血管长入'],'r') + fT(140,60,'股骨','m','middle');
+  return fSvg(380,250, now ? '髌腱病：靠近髌骨的一段增厚、敏感' : '伸膝装置：股四头肌—髌骨—髌腱', fT(8,244,'右膝 · 侧面看（前方在右）','h') + g);
+}
+
+/* 侧面：髂胫束（前方在右） st: 'what' | 'normal' | 'now' */
+function figItb(st){
+  const now = st==='now', angle = (x, deg, hot, t)=>{ const [ax,ay] = fRot(x, 228, x, 200, deg);
+    return `<path class="bone-o" d="M${x} 174 L${x} 200 L${ax} ${ay}" stroke-width="7.4"/><path class="bone-l" d="M${x} 174 L${x} 200 L${ax} ${ay}" stroke-width="5"/>`
+      + `<circle class="${hot ? 'hot-d' : 'knob'}" cx="${x}" cy="200" r="${hot ? 5 : 4}"/>` + fT(x, 246, t, hot ? 'r' : 's', 'middle'); };
+  let g = fSil(`<path d="M86 10 C120 0 160 2 176 14 C186 60 184 120 176 160 C172 176 174 190 170 206 C166 226 160 240 156 250 L108 250 C104 230 102 214 98 200 C92 170 86 120 80 70 C78 44 80 24 86 10 Z"/>`)
+    + `<path class="mus" d="M150 12 C166 14 178 22 180 40 L176 70 L160 64 Z"/>` + `<path class="mus" style="opacity:.6" d="M90 14 C110 8 132 10 144 18 L150 70 L118 82 C104 70 94 46 90 14 Z"/>`
+    + fLine('lig', 'M156 60 C154 110 156 160 160 196 L164 222', 7) + `<ellipse class="bone" cx="152" cy="196" rx="12" ry="9"/>`
+    + (now ? fHot(156,196,15) : '');
+  g += fT(352,14,'右腿 · 外侧看（前方在右）','h','end');
+  if(st==='what') g += fL(170,28,236,24,'阔筋膜张肌') + fL(110,40,40,40,'臀大肌','','end') + fL(158,120,236,110,'髂胫束') + fL(148,196,236,170,['股骨外上髁','（膝外侧骨突）']) + fL(164,222,236,214,'止于胫骨外侧');
+  else g += angle(262, 0, false, '伸直') + angle(306, 25, now, '20–30°') + angle(350, 70, false, '>60°')
+    + fT(300,150, now ? ['膝弯到 20–30° 时','正好压在骨突上'] : ['膝盖屈伸时，','髂胫束前后移动'], now ? 'r' : 'm', 'middle')
+    + (now ? fL(160,196,220,90,['跑步落地时','反复受压'],'r') : fL(158,120,220,90,'张力适中','a'));
+  return fSvg(360,256, now ? '髂胫束综合征：膝外侧受压' : '髂胫束', g);
+}
+
+/* 正面力线：好 vs 膝内扣 */
+function figKneeAlign(){
+  const leg = (hx, kx, ax, bad)=>`<path class="${bad ? 'arc-r' : 'capl'}" d="M${hx} 40 L${kx} 120 L${ax} 200"/>` + `<circle class="${bad ? 'hot-d' : 'knob'}" cx="${kx}" cy="120" r="7"/>` + `<path class="gh" d="M${hx} 40 L${ax} 200"/>`;
+  return fSvg(360,236,'下肢力线：膝盖对准脚尖 vs 膝内扣', fGnd(10,350,206)
+    + `<path class="bone-o" d="M50 34 L130 34" stroke-width="9"/><path class="bone-l" d="M50 34 L130 34" stroke-width="7"/>` + leg(60, 62, 64, false) + leg(120, 118, 116, false)
+    + `<path class="bone-o" d="M220 34 L300 34" stroke-width="9"/><path class="bone-l" d="M220 34 L300 34" stroke-width="7"/>` + leg(230, 252, 236, true) + leg(290, 268, 284, true)
+    + fMark(20,20,true) + fT(32,24,'髋—膝—踝在一条线上','a') + fMark(196,20,false) + fT(208,24,'膝盖往里扣','r')
+    + fL(258,120,304,150,['臀肌无力','足弓塌陷'],'r') + fT(90,228,'膝盖对准第二、三脚趾','a','middle') + fT(260,228,'髌骨和膝内侧受力增加','r','middle'));
+}
+
+/* 膝痛按位置分 */
+function figKneeWhereTypes(){
+  return fKneeMap('膝痛的位置是重要线索',
+    `<ellipse class="painz" cx="110" cy="112" rx="22" ry="26" opacity=".25"/><circle class="painz" cx="110" cy="134" r="6" opacity=".6"/><ellipse class="painz" cx="134" cy="138" rx="7" ry="6" opacity=".55"/>`
+    + `<ellipse class="painz" cx="84" cy="124" rx="6" ry="9" opacity=".55"/><circle class="painz" cx="128" cy="164" r="6" opacity=".45"/>`
+    + fL(122,98,176,70,['髌骨周围一圈','→ 髌股疼痛']) + fL(112,136,176,110,['髌骨正下方一点','→ 髌腱病']) + fL(136,140,176,150,['内侧关节缝','→ 关节炎、半月板'])
+    + fL(128,166,176,196,['内下方','→ 鹅足滑囊炎']) + fL(82,124,40,150,['外侧骨突','→ 髂胫束'],'','end'));
+}
+
+/* 最容易出问题的地方 */
+function figKneeWeak(){
+  const n = (x,y,k)=>fNum(x,y,k);
+  return fKneeMap('膝盖最容易出问题的地方',
+    `<ellipse class="painz" cx="110" cy="112" rx="18" ry="22" opacity=".3"/><ellipse class="painz pulse" cx="132" cy="138" rx="8" ry="6"/><circle class="painz" cx="110" cy="134" r="5" opacity=".5"/><ellipse class="painz" cx="84" cy="124" rx="5" ry="8" opacity=".45"/>`
+    + `<path class="gh-r" d="M104 120 L118 150 M118 120 L104 150"/>` + `<path class="pz" stroke-width="5" d="M136 120 L136 160"/>` + `<circle class="painz" cx="128" cy="164" r="5" opacity=".4"/>`
+    + n(96,96,1) + n(146,140,2) + n(98,140,3) + n(72,112,4) + n(112,154,5) + n(146,164,6)
+    + [[1,'髌骨后面（髌股关节）'],[2,'内侧关节缝（软骨、半月板）'],[3,'髌骨下方（髌腱）'],[4,'外侧骨突（髂胫束）'],[5,'关节里面（交叉韧带）'],[6,'内侧副韧带、鹅足']]
+      .map(([k,t],i)=>fNum(186,62+i*26,k) + fT(198,66+i*26,t)).join(''));
+}
+
+/* 疼痛监测：运动中的疼痛分数 */
+function figPainMonitor(){
+  const bar = (a,b,c)=>`<rect class="${c}" x="${20+a*32}" y="70" width="${(b-a)*32}" height="18"/>`;
+  return fSvg(360,190,'疼痛监测：运动中和运动后的疼痛', fT(8,14,'运动中的疼痛（0–10 分）','h')
+    + bar(0,2.5,'sc-ok') + bar(2.5,5.5,'sc-mid') + bar(5.5,10,'sc-bad') + [0,2,5,10].map(v=>fT(20+v*32,104,String(v),'s','middle')).join('')
+    + fT(60,56,'安全','a','middle') + fT(148,56,'可以接受','','middle') + fT(268,56,'太多了','r','middle')
+    + fT(20,136,['第二天早上：疼痛和僵硬回到平时的水平，','就说明这个量身体扛得住，可以继续或慢慢加量。'],'')
+    + fT(20,172,'没回到平时：下次把量减一点，不是停下来。','m'));
+}
+function figKneeStages(){
+  const st = (x,y,n,t,s,cls)=>`<rect class="${cls}" x="${x}" y="${y}" width="104" height="${168-y}" rx="8"/>` + fT(x+10,y+20,`${n} ${t}`,'') + fT(x+10,y+38,s,'s');
+  return fSvg(360,184,'修膝的三个阶段', fGnd(6,354,168)
+    + st(8,112,'1','调负荷',['减掉让它痛的量，','不是完全不动'],'stg1') + st(124,72,'2','练力量',['股四头肌 + 臀部，','每周 2–3 次'],'stg2') + st(240,32,'3','回到运动',['逐步加跑、跳、','爬山，看第二天'],'stg3')
+    + fA(112,110,128,92,'arr-a') + fA(228,70,244,52,'arr-a'));
+}
+
+/* 日常动作与训练：小人图 */
+function figSquatK(){
+  return fSvg(360,214,'下蹲：屁股往后坐，膝盖对准脚尖', fGnd(10,350,198)
+    + fMan({hd:[92,64], nk:[88,78], hp:[86,124], kn:[118,150], an:[96,194], ft:[108,196], el:[104,104], wr:[120,112], spine:'ok'})
+    + fMark(20,20,false) + fT(32,24,'只用膝盖蹲，屁股不动','r') + fL(118,150,150,120,['膝盖冲得很前，','髌骨压力大'],'r')
+    + fMan({hd:[286,80], nk:[276,92], hp:[232,128], kn:[268,150], an:[256,194], ft:[270,196], el:[290,108], wr:[310,106], spine:'ok'})
+    + fMark(196,20,true) + fT(208,24,'屁股往后坐，髋和膝一起弯','a') + fL(232,128,208,160,['臀部','一起出力'],'a','end') + fT(276,212,'痛时只蹲到不痛的深度','a','middle'));
+}
+function figStairs(){
+  const step = `<path class="furn" d="M20 196 L120 196 L120 166 L170 166 L170 136 L220 136 L220 106 L340 106"/>`;
+  return fSvg(360,214,'上下楼：好上坏下', step
+    + fMan({hd:[150,58], nk:[148,72], hp:[146,118], kn:[160,142], an:[156,164], ft:[168,166], kn2:[136,152], an2:[124,190], ft2:[134,196], el:[156,94], wr:[166,100]}, {s:.9})
+    + `<path class="capl" d="M180 40 L330 0"/>` + fT(250,46,'扶着扶手','a','middle')
+    + fT(20,40,['上楼：好腿先上','下楼：痛腿先下'],'a') + fT(20,84,['（好腿负责“抬”和“接住”，','痛腿只跟着走）'],'m'));
+}
+function figKneeSit(){
+  return fSvg(360,206,'久坐：每 30 分钟伸伸腿、站起来', fGnd(10,350,190)
+    + `<path class="furn" d="M48 146 L96 146 M52 146 L50 188 M92 146 L94 188 M50 146 L46 94"/>`
+    + fMan({hd:[76,72], nk:[72,88], hp:[70,140], kn:[110,140], an:[100,186], ft:[112,188], el:[90,116], wr:[104,130]})
+    + fL(110,140,140,60,['膝盖长时间','弯着，髌骨受压'],'r')
+    + `<path class="furn" d="M218 146 L266 146 M222 146 L220 188 M262 146 L264 188 M220 146 L216 94"/>`
+    + fMan({hd:[246,72], nk:[242,88], hp:[240,140], kn:[284,142], an:[330,148], ft:[338,138], el:[258,116], wr:[274,128]})
+    + fT(305,104,'把腿伸直一会儿','a','middle') + fT(180,30,'看电影、开长途车也一样','m','middle'));
+}
+function figCadence(){
+  return fSvg(400,206,'跑步：步子小一点、快一点', fGnd(10,350,190)
+    + fMan({hd:[84,40], nk:[82,54], hp:[76,108], kn:[104,128], an:[134,176], ft:[142,184], kn2:[60,140], an2:[40,128], ft2:[34,136], el:[66,80], wr:[74,100], el2:[96,78], wr2:[106,90], spine:'ok'})
+    + fMark(20,20,false) + fT(32,24,'步子太大，脚落在身体前很远','r') + fL(140,184,170,150,['膝盖伸直着地，','冲击大'],'r')
+    + fMan({hd:[266,40], nk:[264,54], hp:[258,108], kn:[276,140], an:[270,182], ft:[282,186], kn2:[244,138], an2:[226,124], ft2:[220,132], el:[250,80], wr:[256,100], el2:[278,78], wr2:[288,90], spine:'ok'})
+    + fMark(196,20,true) + fT(208,24,'步频提高 5%–10%','a') + fL(276,182,316,150,['脚落在','身体下方'],'a'));
+}
+function figWeight(){
+  return fSvg(360,170,'体重和膝盖的负荷', `<rect class="box" x="40" y="60" width="90" height="70" rx="10"/><circle class="knob" cx="85" cy="92" r="18"/><path class="mk-l" style="stroke:var(--accent)" d="M85 92 L94 82"/>`
+    + fT(85,152,'减重 1 千克','a','middle') + fA(150,95,206,95,'arr-a')
+    + fT(220,82,['走路时膝盖每一步','少受约 4 千克的力'],'a') + fT(220,130,['一天走几千步，','加起来就很可观'],'m') + fT(12,24,'超重的人减重 5%–10%，膝痛和功能明显改善','m'));
+}
+function figSLR(){
+  return fSvg(360,170,'直腿抬高', fGnd(10,350,150)
+    + fMan({hd:[300,138], nk:[284,142], hp:[200,146], kn:[152,114], an:[106,84], ft:[100,74], kn2:[160,104], an2:[128,146], ft2:[118,148], el:[256,148], wr:[230,148]})
+    + `<path class="capl" d="M200 146 L152 114 L106 84"/>` + fL(110,86,100,30,['伸直的腿抬到','另一侧膝盖的高度'],'a') + fL(176,128,230,70,['先绷紧大腿，','膝盖完全伸直'],'a')
+    + fT(236,108,['抬起停 3–5 秒，','慢慢放下，','10 次 × 3 组'],'m'));
+}
+function figWallSit(){
+  return fSvg(360,206,'靠墙静蹲', fGnd(10,350,190) + `<path class="furn" d="M60 10 L60 190"/>`
+    + fMan({hd:[76,64], nk:[72,78], hp:[72,128], kn:[116,138], an:[118,186], ft:[130,188], el:[84,104], wr:[96,120]})
+    + fL(116,138,170,104,['膝弯 30°–60°，','不痛的角度'],'a') + fL(74,110,170,60,'背贴墙','a') + fT(170,160,['绷住 30–45 秒，做 5 次；','膝盖对准脚尖'],'m'));
+}
+function figSitToStand(){
+  return fSvg(360,206,'坐站起立', fGnd(10,350,190) + `<path class="furn" d="M48 146 L96 146 M52 146 L50 188 M92 146 L94 188 M50 146 L46 94"/>`
+    + fMan({hd:[100,82], nk:[94,94], hp:[72,140], kn:[110,140], an:[106,186], ft:[118,188], el:[106,118], wr:[122,118]})
+    + fA(150,140,190,100,'arr-a')
+    + fMan({hd:[250,40], nk:[250,54], hp:[250,108], kn:[254,148], an:[252,186], ft:[264,188], el:[256,80], wr:[262,100]})
+    + fT(300,120,['不用手撑，','慢慢站起、','慢慢坐下'],'a') + fT(20,30,'10 次 × 3 组；太难就把椅子垫高','m'));
+}
+function figClam(){
+  return fSvg(360,180,'侧卧抬腿和蚌式', fGnd(10,350,156)
+    + fMan({hd:[40,128], nk:[56,134], hp:[150,138], kn:[214,138], an:[284,142], ft:[294,134], kn2:[222,106], an2:[292,98], ft2:[302,90], el:[60,152], wr:[90,150]})
+    + fL(250,108,240,50,['上面的腿伸直，','往上抬、略往后'],'a','end') + fT(90,40,['脚尖朝前，','不往天花板转'],'m') + fT(20,176,'进阶：膝盖上套弹力带，或改做蚌式（屈膝、两脚并拢，打开膝盖）','m'));
+}
+function figStepDown(){
+  return fSvg(360,214,'台阶下', `<path class="furn" d="M60 196 L60 120 L170 120 L170 196"/>` + fGnd(10,350,196)
+    + fMan({hd:[116,24], nk:[114,38], hp:[110,82], kn:[124,104], an:[118,118], ft:[130,120], kn2:[150,150], an2:[184,188], ft2:[194,192], el:[100,56], wr:[96,72], el2:[128,56], wr2:[134,72]})
+    + fL(124,104,230,80,['站在台阶上的膝盖','对准脚尖，不往里扣'],'a') + fL(186,188,230,172,['另一只脚的脚跟','慢慢点地再起'],'') + fT(20,40,'10 次 × 3 组','m'));
+}
+function figBalanceK(){
+  return fSvg(360,206,'单腿站', fGnd(10,350,190)
+    + fMan({hd:[160,30], nk:[160,44], hp:[160,100], kn:[162,146], an:[160,186], ft:[172,188], kn2:[178,132], an2:[170,160], ft2:[178,162], el:[140,70], wr:[124,84], el2:[180,70], wr2:[196,84]})
+    + fL(162,146,230,120,['膝盖微屈，','对准脚尖'],'a') + fT(220,60,['站 30 秒 × 3 次；','稳了就闭眼，或站软垫'],'m') + fT(20,60,['刷牙时就能练'],'a'));
+}
+
+const XPL_KNEE = {
+  knee_oa:{
+    where:{fig:()=>fKneeMap('膝骨关节炎的疼痛范围', `<ellipse class="painz pulse" cx="132" cy="138" rx="9" ry="8"/><ellipse class="painz" opacity=".18" cx="110" cy="126" rx="30" ry="34"/>`
+      + fL(134,140,176,140,['膝内侧关节缝','最常见']) + fL(110,100,176,80,['整个膝盖发僵、','隐隐作痛'])), cap:'痛多在膝内侧；早上起床发僵，活动几分钟就好。', text:[
+      ['临床诊断','45 岁以上、活动相关的膝痛、晨僵不超过 30 分钟，即可临床诊断，不需要先拍片（NICE NG226）。'],
+      ['为什么多在内侧','走路时膝关节约六成到七成的负荷经过内侧间室；O 形腿时更多。'],
+      ['和影像对不上','X 线上的严重程度和疼痛程度相关性差；拍片主要用于排除其他问题或考虑手术时。']]},
+    what:{fig:()=>figKneeCoronal('anat'), cap:'膝关节由股骨、胫骨、髌骨组成，中间有软骨和半月板，四周由韧带和关节囊包住。', text:[
+      ['全关节疾病','骨关节炎不只是“软骨磨损”：软骨退变、软骨下骨重塑和骨髓水肿、骨赘、滑膜炎、半月板退变同时存在。'],
+      ['痛从哪来','关节软骨没有神经；疼痛主要来自软骨下骨、滑膜、关节囊、韧带附着处，以及神经系统的敏化。'],
+      ['滑膜炎','“骨关节炎急性发作”时的肿、热、积液多来自滑膜炎，可以通过调整负荷、外用药、必要时注射缓解。']]},
+    why:{fig:st=>figKneeCoronal(st==='now' ? 'oa' : 'normal'), cap:{normal:'健康时：软骨光滑、半月板完整，压力在内外侧之间分散。', now:'关节炎时：内侧软骨变薄、半月板外移、骨赘形成，负荷进一步集中在内侧。'}, text:[
+      ['负荷与修复失衡','关节组织一直在“磨损—修复”。年龄、体重、旧伤、力线和肌肉力量决定了这个平衡往哪边倒。'],
+      ['恶性循环','痛 → 少动 → 肌肉变弱、体重增加 → 关节负荷更大 → 更痛。运动和减重打破的正是这个循环。'],
+      ['不是“越用越坏”','适度负荷促进软骨营养；跑步等运动不会增加普通人患膝骨关节炎的风险。']]},
+  },
+  meniscus_tear:{
+    where:{fig:()=>fKneeMap('半月板损伤的疼痛位置', `<ellipse class="painz pulse" cx="134" cy="140" rx="8" ry="6"/><path class="pz" stroke-width="6" d="M130 140 L138 140"/>`
+      + fL(136,140,176,140,['内侧关节缝','（偏后）']) + fT(176,190,['下蹲起身、扭转时痛；','可能有“卡一下”的感觉'],'m')), cap:'痛点多在内侧关节缝上，偏后方。', text:[
+      ['关节线压痛','按压内侧关节缝出现熟悉的疼痛，提示内侧半月板；敏感度较高，特异度一般。'],
+      ['机械症状','“卡一下”、打软腿多见；真正的交锁（伸不直、需要晃一晃才能解开）提示可能有翻转的撕裂片。'],
+      ['积液','外伤后数小时内逐渐肿起来，常见于半月板损伤；1–2 小时内迅速大量肿胀更提示前交叉韧带断裂或骨折。']]},
+    what:{fig:()=>figMeniscusTop('normal'), cap:'从上往下看胫骨平台：内侧半月板像 C，外侧像 O。', text:[
+      ['功能','增加股骨和胫骨的接触面积，承担一半以上的负荷，减震并辅助稳定。'],
+      ['血供','外 1/3（红区）有血供，撕裂可以愈合；内 2/3（白区）几乎没有血供。'],
+      ['为什么内侧多见','内侧半月板与关节囊和内侧副韧带深层相连，活动度小，屈膝扭转时更容易被卡住撕裂。']]},
+    why:{fig:st=>figMeniscusTop(st==='now' ? 'tear' : 'normal'), cap:{normal:'正常：半月板随膝盖屈伸前后滑动，始终垫在骨头之间。', now:'撕裂：屈膝负重扭转时被挤住撕开，后角最常见。'}, text:[
+      ['外伤性','年轻人在屈膝负重时扭转（足球、篮球急停变向），常合并韧带损伤。'],
+      ['退变性','40 岁以上，半月板含水减少、变脆，下蹲起身这样的小动作就可能撕开，常与早期骨关节炎并存。'],
+      ['影像','无症状的中老年人 MRI 上也常见半月板撕裂；疼痛是否来自撕裂，要结合检查判断。']]},
+  },
+  patellar_tendinopathy:{
+    where:{fig:()=>fKneeMap('髌腱病的疼痛位置', `<circle class="painz pulse" cx="110" cy="134" r="7"/>` + fL(112,134,176,120,['髌骨正下方','一根手指按得出'])
+      + fT(176,180,['起跳、落地、加速时痛；','热身后减轻，运动后加重'],'m')), cap:'痛点很局限，在髌骨下缘（髌尖）。', text:[
+      ['单腿斜板下蹲','在 25° 斜板上单腿下蹲，诱发髌尖熟悉的疼痛，是常用的诊断和监测动作。'],
+      ['与负荷相关','典型的肌腱痛：负荷大就痛，负荷停止很快缓解；静息痛不明显。'],
+      ['青少年','髌骨下极的骨骺炎（Sinding-Larsen-Johansson 病）表现类似，处理以负荷管理为主。']]},
+    what:{fig:()=>figPTendon('what'), cap:'股四头肌 → 股四头肌腱 → 髌骨 → 髌腱 → 胫骨结节，组成伸膝装置。', text:[
+      ['伸膝装置','股四头肌通过髌骨和髌腱拉动胫骨伸膝；髌骨像滑轮一样加大力臂。'],
+      ['弹簧','跳跃时，髌腱在起跳前被拉长储能、起跳时释放，承担很大的负荷。'],
+      ['病理','腱病：胶原排列紊乱、基质增多、新生血管和神经长入；炎症细胞很少，所以不叫“炎”更准确。']]},
+    why:{fig:st=>figPTendon(st), cap:{normal:'正常：肌腱像弹簧一样储能、释放。', now:'腱病：靠近髌骨的一段增厚、敏感，跳跃负荷一大就痛。'}, text:[
+      ['负荷变化','训练量、跳跃次数或比赛密度突然增加，是最主要的诱因。'],
+      ['适应速度','肌肉几周就能变强，肌腱的适应需要几个月；这段“时间差”里最容易出问题。'],
+      ['为什么要练而不是歇','完全休息时痛会减轻，但肌腱的耐受也下降，一恢复训练又痛。逐步加载才能让肌腱真正变强。']]},
+  },
+  itbs:{
+    where:{fig:()=>fKneeMap('髂胫束综合征的疼痛位置', `<ellipse class="painz pulse" cx="84" cy="124" rx="7" ry="10"/><path class="pz" stroke-width="8" d="M82 20 L84 112"/>`
+      + fL(82,124,40,150,['膝外侧','骨突上'],'','end') + fL(82,60,40,70,['大腿外侧','有时也紧'],'m','end')
+      + fT(176,120,['跑到一定距离','准时出现，','下坡更明显'],'m')), cap:'痛在膝外侧的骨突（股骨外上髁）附近。', text:[
+      ['Noble 试验','仰卧，膝屈约 30° 时按压股骨外上髁，再慢慢伸膝，诱发疼痛为阳性。'],
+      ['典型病程','跑步中准时出现、越跑越痛，停下就缓解；严重时走路、下楼也痛。'],
+      ['鉴别','外侧半月板损伤（关节线痛、卡住感）、腘肌腱病、外侧副韧带损伤。']]},
+    what:{fig:()=>figItb('what'), cap:'髂胫束从髋部延伸到胫骨外侧，经过膝外侧时跨过股骨外上髁。', text:[
+      ['结构','阔筋膜外侧的增厚部分，上接阔筋膜张肌和臀大肌，下止于胫骨外侧的 Gerdy 结节。'],
+      ['拉不长','它的抗拉强度很高，泡沫轴和拉伸几乎不能让它变长；能放松的是连着它的肌肉。'],
+      ['下面有什么','髂胫束和股骨之间有富含血管、神经的脂肪组织，这才是受压后疼痛的来源。']]},
+    why:{fig:st=>figItb(st), cap:{normal:'膝盖屈伸时，髂胫束在外上髁前后移动，张力适中。', now:'膝弯到 20–30° 时正好压在骨突上；跑步每一步落地都在这个角度。'}, text:[
+      ['压迫理论','膝屈 20–30° 时，髂胫束把下方敏感的脂肪组织压在股骨外上髁上。比过去的“来回摩擦”解释更受研究支持。'],
+      ['诱因','跑量骤增、下坡跑、弯道跑、步幅过大，以及髋外展肌无力导致的髋内收增加。'],
+      ['为什么练髋','臀中肌稳住骨盆，单腿着地时大腿不往里收，髂胫束的张力和对外上髁的压迫都更小。']]},
+  },
+};
+
+Object.assign(XPL, XPL_KNEE);
+
+/* ═════════════ 怎么治：针灸、推拿的原理和做法 ═════════════
+   选中“针灸”或“推拿 / 手法”时，在它下面展开分页讲解：每页先用几句大白话，再配图，专业细节放进“专业讲解”。 */
+const MASSAGE_TX = new Set(['manual','soft','release','mob']);
+const txKind = t=>!t ? null : t.id==='acu' || t.target==='acu' ? 'acu' : MASSAGE_TX.has(t.id) ? 'massage' : null;
+const TXV = {acu:[['why','原理'],['where','扎哪里'],['how','怎么扎'],['moxa','艾灸']], massage:[['why','原理'],['where','按哪里'],['exact','找准放松'],['how','怎么按']]};
+let txView = 'why';
+
+// 穴位为什么有效：[特定穴类别, 深部结构, 支配神经（脊髓节段）]
+const ACU_SCI = {
+  BL23:['肾的背俞穴','腰背筋膜、竖脊肌、腰方肌','L1–L2 脊神经后支'], BL25:['大肠的背俞穴','竖脊肌、多裂肌','L3–L4 脊神经后支'],
+  BL26:['背俞穴（关元俞）','竖脊肌、多裂肌，靠近 L5–S1 小关节','L5 脊神经后支'], BL27:['小肠的背俞穴','竖脊肌起点，骶髂关节背侧','S1 脊神经后支'],
+  BL28:['膀胱的背俞穴','臀大肌起点、骶髂后韧带','S2 脊神经后支（臀中皮神经）'],
+  GV3:['督脉穴','棘上韧带、棘间韧带','L4 脊神经后支内侧支'], GV4:['督脉穴','棘上韧带、棘间韧带','L2 脊神经后支内侧支'],
+  'EX-B7':['经外奇穴','竖脊肌外缘、腰方肌','L4 脊神经后支'],
+  BL40:['膀胱经合穴，膀胱的下合穴','腘窝中央，深部有胫神经、腘动静脉','胫神经（L4–S3）'],
+  BL54:['膀胱经穴','臀大肌、梨状肌下缘','臀下神经，深部是坐骨神经（L4–S3）'],
+  GB30:['胆经穴，足少阳与足太阳交会','臀大肌、梨状肌下缘','臀下神经，深部是坐骨神经（L4–S3）'],
+  BL36:['膀胱经穴','臀大肌下缘、股二头肌长头起点','股后皮神经，深部是坐骨神经'],
+  GB34:['胆经合穴，八会穴中的“筋会”','腓骨头前下方、腓骨长肌','腓总神经分叉处（L4–S1）'],
+  BL57:['膀胱经穴','腓肠肌两肌腹之间、比目鱼肌','胫神经（S1–S2）'], BL60:['膀胱经经穴','外踝后方、腓骨长短肌腱旁','腓肠神经（S1）'],
+  BL62:['膀胱经穴，八脉交会穴（通阳跷脉）','腓骨肌腱下方','腓肠神经（S1）'], GB40:['胆经原穴','趾短伸肌，邻近距腓前韧带','腓浅神经分支（L5–S1）'],
+  ST41:['胃经经穴','踇长伸肌腱与趾长伸肌腱之间','腓深神经（L5）'], KI3:['肾经原穴','内踝与跟腱之间','胫神经（L4–S2）'],
+  KI1:['肾经井穴','足底腱膜、趾短屈肌','足底内侧神经（胫神经分支）'],
+  ST35:['胃经穴','髌韧带外侧、髌下脂肪垫','隐神经髌下支、膝关节支（L3–L4）'], ST34:['胃经郄穴','股外侧肌','股神经（L2–L4）'],
+  SP10:['脾经穴','股内侧肌','股神经（L2–L4）'], ST36:['胃经合穴，胃的下合穴','胫骨前肌','腓深神经（L4–L5）'],
+  LI4:['大肠经原穴','第 1 骨间背侧肌','桡神经浅支（皮肤）、尺神经深支（肌肉）（C8–T1）'],
+  LI5:['大肠经经穴','拇长伸肌腱与拇短伸肌腱之间（鼻烟窝）','桡神经浅支（C6–C7）'],
+  LU7:['肺经络穴，八脉交会穴（通任脉）','肱桡肌腱与拇长展肌腱之间','桡神经浅支、前臂外侧皮神经（C6）'],
+  LI6:['大肠经络穴','拇长展肌、拇短伸肌肌腹','桡神经浅支（C6）'], LI10:['大肠经穴','桡侧腕长、短伸肌','桡神经深支（C6–C7）'],
+  LI11:['大肠经合穴','桡侧腕长伸肌、肱桡肌','桡神经（C5–C7）'], LI12:['大肠经穴','肱桡肌起点、伸肌总腱附近','桡神经（C5–C7）'],
+  LI14:['大肠经穴','三角肌止点前缘','腋神经（C5–C6）'], LI15:['大肠经穴，与阳跷脉交会','三角肌、冈上肌腱、肩峰下滑囊','腋神经、肩胛上神经（C5–C6）'],
+  SJ14:['三焦经穴','三角肌后部','腋神经（C5–C6）'], SI9:['小肠经穴','三角肌后缘、小圆肌、大圆肌','腋神经（C5–C6）'],
+  PC7:['心包经输穴、原穴','掌长肌腱与桡侧腕屈肌腱之间，深部是正中神经','正中神经（C6–T1）'],
+  PC6:['心包经络穴，八脉交会穴（通阴维脉）','掌长肌腱与桡侧腕屈肌腱之间，深部是正中神经','正中神经（C6–T1）'],
+  LU10:['肺经荥穴','拇短展肌、拇对掌肌','正中神经返支（C8–T1）'],
+  GB20:['胆经穴，与阳维脉交会','胸锁乳突肌与斜方肌之间，深部是头夹肌、枕下肌','枕小神经、枕大神经（C2–C3）'],
+  GB21:['胆经穴，与阳维脉交会','斜方肌上部、肩胛提肌','副神经、C3–C4 颈神经'], 'EX-HN15':['经外奇穴','斜方肌、头夹肌、颈半棘肌','C5–C6 颈神经后支'],
+  GV14:['督脉穴，“诸阳之会”','棘上韧带、棘间韧带','C7–C8 颈神经后支'], 'EX-UE8':['经外奇穴','第 2、3 掌骨间的骨间背侧肌','桡神经浅支、尺神经深支'],
+  SI3:['小肠经输穴，八脉交会穴（通督脉）','小指展肌','尺神经（C8–T1）'],
+};
+
+// 找准并放松一块肌肉：每个病症要重点放松的肌肉（触诊库 PALP 的 key），以及每块肌肉的体位和放松方法
+const MASS_MUS = {
+  acute_lbp:['erec','ql','gmax'], disc_lbp:['gmax','erec','ql'], facet_lbp:['erec','mf','ql','psoas'], lumbar_stenosis:['erec','gmax','psoas'],
+  si_joint:['gmax','piri','ql'], chronic_lbp:['erec','gmax'], lumbar_radiculopathy:['erec','gmax','hams'], deep_gluteal:['gmax','piri','hams'],
+  acute_neck:['trap','levsc'], cervical_radiculopathy:['trap','levsc','scal'], frozen_shoulder:['delt','infra','subsc'], shoulder:['trap','infra'],
+  lateral_elbow:['brrad'], carpal_tunnel:['wflex'], wrist:['snuff'], patellofemoral_pain:['quad','tfl'], ankle_sprain:['tibant','achil'], plantar_heel:['achil'],
+};
+const RELAX = {
+  erec:['俯卧，肚子下垫枕头，腰保持平或微微拱起','掌根顺着肌肉从上往下推；摸到压痛的条索，按住不动 60–90 秒，等手下变软。再让患者用 2 成力轻轻抬头抬肩 5 秒，放松后再按。'],
+  mf:['俯卧，肚子下垫枕头','拇指贴着棘突外侧，往深处、略向内按（隔着竖脊肌），按住 60 秒。它在最深层，力度要慢慢加，不能猛压。'],
+  ql:['侧卧，痛侧在上；上面的手臂举过头，上面的腿往后垂到床沿，让腰方肌被拉长','拇指从竖脊肌外缘往内、往下（朝腰椎横突方向）按住 60–90 秒。再让患者用 2 成力把上面的髋往肩膀方向提 5 秒，放松时顺势把髋往下拉一点，重复 3 次。'],
+  psoas:['仰卧屈膝','不建议直接按（深处有肠道和大血管）。更安全的是拉伸：弓步站，后腿伸直、骨盆往前推，30 秒 × 3 次。'],
+  gmax:['俯卧','掌根或肘揉 2–3 分钟；找到压痛点按住 60–90 秒。'],
+  piri:['俯卧屈膝 90°，小腿往外倒（大腿内旋），让梨状肌被拉长','在骶骨下缘和大转子连线的中点往深处按。再让患者用 2 成力把小腿往里推 5 秒，放松后小腿再往外倒一点，重复 3 次。出现腿麻立刻减力。'],
+  hams:['俯卧，小腿下垫枕头','揉捏大腿后侧肌腹。再做收缩-放松拉伸：仰卧直腿抬高到有拉伸感，让患者用 2 成力往下压 5 秒，放松后再抬高一点。腘窝正中不深压。'],
+  trap:['坐位或俯卧','拇指和四指把肌肉整块捏起，捏住 30–60 秒再慢慢放开；让患者头往对侧歪，可以加深放松。'],
+  levsc:['坐位，头转向对侧 45° 并低头（把肩胛提肌拉长）','拇指按在肩胛骨内上角上方的条索上，按住 60 秒。再让患者用 2 成力轻轻抬头 5 秒，放松时再多低一点头。'],
+  scal:['仰卧，头稍转向对侧','指腹在锁骨上方、胸锁乳突肌后缘的深处轻压 30 秒，力度要轻；出现手麻立刻放松。'],
+  delt:['坐位，手臂放松下垂或垫在枕头上','前、中、后三束各掌揉、拿捏 1 分钟。'],
+  infra:['俯卧或健侧卧','拇指或肘按冈下窝的压痛点 60–90 秒。再屈肘 90° 做小幅内旋，放松后把内旋角度加大一点。'],
+  subsc:['仰卧，手臂外展约 45°','手指从腋窝后壁、贴着肩胛骨前面慢慢往里滑，指腹轻压。动作要慢，患者不舒服就停。'],
+  brrad:['坐位，前臂放在桌上，拇指朝上','拇指顺着肌腹从肘往腕推揉，同时被动屈伸肘和腕。'],
+  wflex:['前臂掌心朝上，放松','只揉前臂掌侧的肌腹（肘下 3–8 cm），腕横纹附近不深压。'],
+  quad:['仰卧，膝下垫枕头','掌根揉、拿捏股四头肌；股外侧肌用掌根从髋往膝推。'],
+  tfl:['健侧卧','在髂前上棘外下方用拇指按住 60 秒，再做髋内收方向的拉伸。'],
+  tibant:['仰卧','拇指沿胫骨外缘从上往下推揉。'],
+  achil:['俯卧，脚伸出床沿','揉捏小腿肌腹（腓肠肌、比目鱼肌）；跟腱本身只轻柔捏揉。最后勾脚拉伸 30 秒。'],
+  snuff:['前臂放在桌上，拇指侧朝上','放松前臂靠拇指一侧的肌腹（肘下方）；腕部的肌腱本身不重压。'],
+};
+let relaxSel = null;
+const EXACT = {h:'怎样准确放松这一块肌肉', pts:[
+    '<b>先找准：</b>用骨头上的标志定位，再让患者做一个动作，手下变硬的那一条就是它。',
+    '<b>摆好姿势：</b>让这块肌肉处于放松或稍微拉长的位置，手才按得进去。',
+    '<b>再放松：</b>按住不动 60–90 秒，等手下变软；或者让患者用 2 成力顶一下、再放松，顺势拉长一点，重复 3 次。',
+    '<b>确认松了：</b>手下变软，按的痛从比如 6 分降到 3–4 分，活动范围变大。没变化就换位置或换方法，不要越按越重。'],
+  text:[['定位与确认','骨性标志定位，加抗阻收缩确认（手下肌腹变硬、走向与预期一致）。深层肌肉（腰方肌、多裂肌、腰大肌、肩胛下肌）只能间接按压到一部分，不能保证“单独”放松它。'],
+    ['持续按压','扳机点压力释放：压到组织的阻力屏障，保持 60–90 秒，组织放松后再往前跟进。对短期降低压痛和肌张力有中低质量证据。'],
+    ['收缩-放松','等长收缩后放松（PIR / PNF）：在拉长位用约 20% 的力量等长收缩 5–7 秒，放松时跟进到新的阻力屏障，重复 3–5 次。效果更多来自牵伸耐受度提高，而不是肌肉被“关掉”。'],
+    ['前后对比','治疗前后对比压痛（0–10 分或压力计）、活动度和诱发动作的疼痛；客观指标没有改善，说明位置或方法不对，或者这块肌肉不是主要问题。'],
+    ['对照 3D','这些肌肉的位置和“容易摸到 / 需要技巧 / 摸不到单块”的分级，也可以在“认识你的身体 › 触诊”里查看。']]};
+const ACU_KNOW = {h:'这些穴位为什么有效', pts:[
+    '<b>中医：</b>经络是气血运行的通路，“经脉所过，主治所及”：一条经走过哪里，它上面的穴位就能治那里的病。比如足太阳膀胱经从腰背一直走到腿后侧，所以腰痛、腿痛常取膀胱经的穴位。',
+    '<b>现代解释一：</b>很多穴位正好在和痛处同一脊髓节段的神经分布区里（上面每个穴位都标了支配神经和节段），针刺信号和疼痛信号在脊髓同一段汇合，疼痛信号被压低。',
+    '<b>现代解释二：</b>不少穴位在肌肉的运动点、肌腱旁或神经干附近，针感强；离痛处远的穴位，主要靠大脑层面的调节起作用。'],
+  text:[['特定穴','背俞穴：脏腑之气输注于背部的穴位，都在膀胱经第一侧线上，位置与相应脊神经节段大致对应。合穴：经气深入汇合处，多在肘膝附近，“合治内腑”，委中又被称为“腰背委中求”。原穴：脏腑原气经过和留止的部位，在腕踝附近。络穴：联络表里两经。郄穴：经气深聚处，多用于急性痛。八脉交会穴：通奇经八脉。'],
+    ['节段对应','背俞穴的排列与脊神经节段有很好的对应：腰部背俞穴的深层由同节段脊神经后支支配，与腰椎小关节、竖脊肌、多裂肌的神经支配重叠。这是局部取穴的神经解剖基础。'],
+    ['运动点与扳机点','研究发现相当比例的经典穴位与肌肉运动点、常见肌筋膜扳机点的位置相近，针刺这些位置容易引出局部抽搐反应和较强的得气感。'],
+    ['尚无定论的部分','经络在解剖上没有找到独立的实体结构；“穴位特异性”（刺真穴和刺非穴位的差别）研究结果不一致，比假针刺的优势通常较小。临床上把经络理论当作取穴经验的总结，把神经节段和中枢调节当作目前最可信的机理解释。']]};
+
+// 常用穴位刺法：[刺法, 注意]。寸 = 同身寸。
+const NEEDLE = {
+  LI5:['直刺 0.5–0.8 寸','避开桡动脉和桡神经浅支'], LU7:['向肘部斜刺 0.5–0.8 寸','皮薄，进针要浅'], LI6:['直刺或斜刺 0.5–0.8 寸',''], LI4:['直刺 0.5–1 寸','孕妇不针'],
+  LI15:['直刺或向下斜刺 0.8–1.5 寸',''], SJ14:['直刺 1–1.5 寸',''], SI9:['直刺 1–1.5 寸','不向胸壁方向深刺'], LI14:['直刺或向上斜刺 0.8–1.5 寸',''],
+  LI11:['直刺 1–1.5 寸',''], LI12:['直刺 0.5–1 寸',''], LI10:['直刺 1–1.5 寸',''],
+  PC7:['直刺 0.3–0.5 寸','正下方是正中神经，出现触电感要退针'], PC6:['直刺 0.5–1 寸','出现触电感要退针调整'], LU10:['直刺 0.5–0.8 寸',''],
+  GB20:['针尖微向下，朝鼻尖方向斜刺 0.8–1.2 寸','深部是延髓，严格控制角度和深度'], GB21:['直刺 0.5–0.8 寸','深部是肺尖，不可深刺；孕妇不针'],
+  'EX-HN15':['直刺 0.5–1 寸',''], GV14:['向上斜刺 0.5–1 寸',''], 'EX-UE8':['直刺 0.5–0.8 寸','边捻针边让患者慢慢转头'], SI3:['直刺 0.5–1 寸','可配合活动颈部'],
+  BL23:['直刺 0.5–1 寸','不向内上方深刺（深部是肾）'], BL25:['直刺 0.8–1.2 寸',''], BL26:['直刺 0.8–1.2 寸',''], BL27:['直刺或斜刺 0.8–1 寸',''], BL28:['直刺或斜刺 0.8–1.2 寸',''],
+  GV3:['向上斜刺 0.5–1 寸','常用灸法'], GV4:['向上斜刺 0.5–1 寸','常用灸法'], 'EX-B7':['直刺 1–1.5 寸',''],
+  BL40:['直刺 1–1.5 寸；急性腰扭伤可点刺出血','深部有腘动脉，避开搏动处；一般不灸'], BL54:['直刺 1.5–2 寸',''], GB30:['直刺 2–3 寸','可有向下肢放射的针感，不必强求'],
+  BL36:['直刺 1–2 寸',''], GB34:['直刺 1–1.5 寸',''], BL57:['直刺 1–2 寸',''],
+  ST35:['屈膝，向后内斜刺 0.5–1 寸','不刺入关节腔'], ST34:['直刺 1–1.2 寸',''], SP10:['直刺 1–1.5 寸',''], ST36:['直刺 1–2 寸',''],
+  GB40:['直刺 0.5–0.8 寸',''], BL62:['直刺 0.3–0.5 寸',''], ST41:['直刺 0.5–1 寸',''], BL60:['直刺 0.5–0.8 寸','孕妇不针'],
+  KI3:['直刺 0.5–1 寸',''], KI1:['直刺 0.5–1 寸','痛感较强，可改用按压或艾灸'],
+};
+
+// 各病症：acu = [给患者听的一句话, 专业说明]；moxa = 这次适不适合灸；massage.steps = [背部图上的区域, 部位, 怎么按]
+const TXD = {
+  acute_lbp:{
+    acu:['腰上取几个穴，再加膝盖后面的委中。急性期常边扎远处的穴、边让你慢慢活动腰。','局部取背俞穴（肾俞、大肠俞）和督脉腰阳关，远端取委中（“腰背委中求”）。急性腰扭伤常用“运动针法”：远端穴留针时让患者缓慢做屈伸、旋转活动。'],
+    moxa:'刚扭伤的 1–2 天以针刺为主；之后腰发僵、怕凉，可以温和灸肾俞、腰阳关。',
+    massage:{steps:[['glut','臀部、大腿后侧','先从不痛的地方开始：掌揉、滚法 2–3 分钟，让身体先放松。'],['es','腰两侧竖脊肌','掌根顺着肌肉从上往下推揉；绕着最痛点按，不直接重压它。'],['ql','腰方肌','侧卧，拇指往里、往下按住 30–60 秒，等它慢慢松开。'],[null,'带着活动收尾','在不加重的范围内，做小幅骨盆前后摆动，比较按前按后的活动度。']],
+      avoid:'急性期不做强力扳腰；不在脊柱正中的骨突上重压；出现腿麻、无力或大小便异常，先停下评估。'}},
+  disc_lbp:{
+    acu:['腰上取穴，再加委中。目的是先把痛和肌肉的紧绷降下来，方便你做方向性练习。','局部取肾俞、大肠俞、腰阳关，远端取委中。目标是降低疼痛和保护性肌紧张，为方向性练习创造条件。'],
+    moxa:'腰部发凉、遇冷加重时，可以温和灸或温针灸肾俞、大肠俞。灸完别马上久坐弯腰。',
+    massage:{steps:[['glut','臀部、大腿后侧','揉、滚 2–3 分钟，髋后侧松了，弯腰时才能多用髋。'],['es','腰两侧竖脊肌','趴在最舒服的姿势（肚子下可垫枕头），掌根顺着肌肉推揉，力度中等。'],['ql','腰方肌','侧卧，拇指按压 30–60 秒。'],[null,'接着做方向性练习','按完马上做让疼痛“往腰中间收”的那个方向的练习。']],
+      avoid:'不做“弯腰加扭转”的扳法；不要让患者长时间弯腰坐着按；腿痛往远处扩散要停止。'}},
+  facet_lbp:{
+    acu:['取小关节附近的穴位（大肠俞、关元俞、腰眼），再加委中。','局部取大肠俞、关元俞、腰眼，位置接近 L4–S1 小关节；远端取委中。'],
+    moxa:'慢性、早上起来僵为主的，可以温和灸腰眼、关元俞。',
+    massage:{steps:[['es','腰两侧竖脊肌、多裂肌','趴着时肚子下垫枕头，让腰微微拱起（小关节被打开），在脊柱旁开一指处顺着肌肉揉按。'],['ql','腰方肌','侧卧按压 30–60 秒。'],[null,'髋前侧（身体正面）','轻柔按压或拉伸髋屈肌，它太紧会把腰往后仰拉。'],[null,'带着往前弯收尾','抱膝、猫驼式这类让腰微微前弯的动作。']],
+      avoid:'按的时候别让腰塌着（后仰位会挤小关节）；不在骨突上用力点按。'}},
+  lumbar_stenosis:{
+    acu:['腰上取穴，再加腿上的委中、阳陵泉，兼顾腰和腿。','局部取肾俞、大肠俞，下肢取委中、阳陵泉，兼顾神经源性间歇性跛行的下肢症状。'],
+    moxa:'腰腿发凉、发沉时，可以温和灸肾俞、腰阳关；腿上感觉变迟钝的地方不灸。',
+    massage:{steps:[['es','腰两侧竖脊肌','侧卧蜷身，或趴着肚子下垫高，保持腰微微前弯，掌根揉。'],['glut','臀部','揉、按 2–3 分钟。'],['calf','小腿后侧','走路腿沉的，揉捏小腿肌肉。'],[null,'髋前侧（身体正面）','轻柔拉伸髋屈肌，减少站立时腰被拉成后仰。']],
+      avoid:'避开后仰体位和后伸扳法；老人常有骨质疏松，力度要轻，不做暴力手法；腿麻木的地方不热敷。'}},
+  si_joint:{
+    acu:['取骶髂关节附近的小肠俞、膀胱俞、秩边，再加环跳。','局部取小肠俞、膀胱俞（S1–S2 水平）和秩边，配环跳。'],
+    moxa:'慢性期局部发凉，可以温和灸小肠俞、膀胱俞；孕期腰骶部不灸。',
+    massage:{steps:[['glut','臀大肌、臀中肌','肘揉或掌揉，找到酸胀点按压 30–60 秒。'],['piri','梨状肌（臀部中间深处）','拇指慢慢加力往深处按，出现腿麻立即减力。'],['ql','腰方肌','侧卧按压。'],['add','大腿内侧','轻揉内收肌，它和臀肌一起稳住骨盆。']],
+      avoid:'不在骶髂关节的骨面上重压；孕期和产后用侧卧位，力度轻。'}},
+  chronic_lbp:{
+    acu:['局部加远处取穴，常配电针。每周 1–2 次，和运动一起做。','局部取肾俞、大肠俞、命门，远端取委中；慢性痛常配电针（2/100 Hz 交替）。作为运动和疼痛教育的辅助，不单独使用。'],
+    moxa:'怕冷、腰部发凉的，可以温和灸命门、肾俞，每次 15–20 分钟；在家用艾灸盒也可以，注意防烫。',
+    massage:{steps:[['wide','腰背大范围','舒缓的长推、揉，力度适中，重点是让你放松，而不是“按出痛”。'],['glut','臀部、髋周','揉、按 2–3 分钟。'],[null,'带着活动收尾','按完一起做几个日常动作，体会“动起来没那么可怕”。']],
+      avoid:'慢性痛不追求“越痛越有效”；按摩只是配角，主角是规律运动。'}},
+  lumbar_radiculopathy:{
+    acu:['腰上取穴，再沿着坐骨神经走的方向取环跳、委中、阳陵泉。扎的时候像触电一样往腿上窜，要马上说。','局部取大肠俞，沿坐骨神经走行取环跳、委中、阳陵泉。出现沿下肢放射的触电感说明触及神经干，应退针调整，不追求放电感。'],
+    moxa:'腿上麻木、感觉变迟钝的地方不灸，容易烫伤；腰部可以温和灸。',
+    massage:{steps:[['es','腰两侧竖脊肌','选最不痛的体位（常为侧卧、痛腿在上），轻到中等力度揉。'],['glut','臀部','揉按臀大肌、臀中肌；靠近臀部中间时力度要轻。'],['ham','大腿后侧、小腿','揉捏放松，不在神经走的线上重压或弹拨。']],
+      avoid:'不在坐骨神经走行处（臀部正中、大腿后正中）用力弹拨；腿麻、无力加重要停止；急性期不做扳法。'}},
+  deep_gluteal:{
+    acu:['环跳、秩边就在梨状肌附近，承扶、委中沿着神经往下。','环跳、秩边位于梨状肌及臀深间隙附近；承扶、委中沿坐骨神经走行。'],
+    moxa:'臀部可以温和灸，或温针灸环跳；腿麻的地方不灸。',
+    massage:{steps:[['glut','臀大肌','先放松浅层：掌揉、肘揉 2–3 分钟。'],['piri','梨状肌、臀部深层','拇指或肘慢慢往深处压，压到酸胀点停 30–60 秒；出现腿麻立刻减力、换位置。'],['ham','大腿后侧','揉捏腘绳肌。'],[null,'拉伸收尾','仰卧，把膝盖往对侧肩膀方向抱，拉伸梨状肌。']],
+      avoid:'不在坐骨神经上来回弹拨；压出腿麻是信号，要换位置、减力。'}},
+  acute_neck:{
+    acu:['先扎手背上的落枕穴或后溪，同时让你慢慢转头；再取风池、肩井。','先取远端外劳宫（落枕穴）或后溪，行针时嘱患者缓慢转头（运动针法）；再取局部风池、肩井。'],
+    moxa:'脖子发僵、怕风，可以温和灸大椎、肩井附近，每处 10 分钟。',
+    massage:{steps:[[null,'脖子到肩膀的斜坡','拿捏、揉上斜方肌和肩胛提肌 2–3 分钟。'],[null,'颈后两侧','拇指沿颈椎两旁从上往下轻揉。'],[null,'上背部','掌根按压上段胸椎，胸椎松了，转头会更顺。'],[null,'带着活动收尾','在不痛的范围内慢慢转头、低头。']],
+      avoid:'不做快速扭转的颈椎扳法；伴头晕、手麻或剧烈头痛，先就医。'}},
+  cervical_radiculopathy:{
+    acu:['取风池、颈百劳、大椎等脖子上的穴位，再加肩井。','局部取风池、颈百劳、大椎，配肩井。手臂放射痛明显时可加循经远端穴。'],
+    moxa:'颈肩发凉可以温和灸大椎；手上麻木的地方不灸。',
+    massage:{steps:[[null,'脖子到肩膀的斜坡','拿捏、揉上斜方肌和肩胛提肌。'],[null,'颈后两侧','轻柔揉按，力度比落枕更轻。'],[null,'两肩胛之间','掌根按压，松动胸椎。']],
+      avoid:'不做颈椎旋转扳法；手麻加重立即停止；不在颈部前侧和锁骨上窝深压（血管神经集中）。'}},
+  frozen_shoulder:{
+    acu:['肩髃、肩髎、肩贞围着肩关节一圈；常在针后带着活动肩膀。','局部取肩髃、肩髎、肩贞，针后配合主动或辅助活动。'],
+    moxa:'肩部怕冷、夜里痛得厉害的，可以温针灸肩髃、肩髎。',
+    massage:{steps:[[null,'三角肌、肩周','揉、滚 3–5 分钟，先让肌肉放松。'],[null,'肩后侧','拇指按压冈下肌、小圆肌 30–60 秒。'],[null,'腋前、胸前','轻柔按压胸大肌和肩胛下肌，帮助手往外转。'],[null,'关节松动','治疗师固定肩胛，把上臂骨头轻柔地往下、往后推动，在能忍受的范围内。']],
+      avoid:'夜里痛得厉害的阶段以缓解为主，不做强力扳拉；“越痛越有效”会让炎症更重。'}},
+  lateral_elbow:{
+    acu:['曲池、肘髎、手三里都在肘外侧和前臂伸肌上。','局部取曲池、肘髎，配手三里（桡侧腕伸肌肌腹）。'],
+    moxa:'可以温针灸或温和灸痛点附近，每处 10–15 分钟。',
+    massage:{steps:[[null,'前臂伸肌（肘外侧往下 3–5 cm）','拇指揉、按压酸胀点 30–60 秒。'],[null,'肘外侧骨点周围','轻柔地横着肌腱方向揉（深横向按摩），能忍受为度。'],[null,'上臂、肩部','放松肱三头肌和肩部，减少代偿。']],
+      avoid:'不在最痛的骨点上重压；按完 1–2 天内疼痛明显加重，就要减量。'}},
+  carpal_tunnel:{
+    acu:['大陵、内关在腕管附近。扎的时候手指像触电一样，要马上说。','局部取大陵、内关，配鱼际、合谷。出现手指放电感说明触及正中神经，应退针调整针向。'],
+    moxa:'一般不需要灸；手指麻木的地方不灸。',
+    massage:{steps:[[null,'前臂掌侧屈肌','拇指从肘往腕方向揉推。'],[null,'手掌大鱼际','揉按。'],[null,'颈肩','放松斜方肌，排除颈部对神经的影响。']],
+      avoid:'不在手腕横纹正中（腕管）上用力按；麻木加重要停止。'}},
+  patellofemoral_pain:{
+    acu:['犊鼻、梁丘、血海围着髌骨，足三里在膝盖下方。','局部取犊鼻、梁丘、血海，配足三里。'],
+    moxa:'膝盖怕凉，可以温和灸犊鼻、梁丘，每处 10–15 分钟。',
+    massage:{steps:[[null,'大腿外侧','掌根揉、滚髂胫束和股外侧肌，从髋往膝方向。'],[null,'大腿前侧','揉捏股四头肌。'],[null,'髌骨周围','轻柔推动髌骨，上下左右各 10 次。'],[null,'小腿后侧','揉捏放松。']],
+      avoid:'不直接压髌骨下面；按完膝前痛加重要减量。'}},
+  ankle_sprain:{
+    acu:['丘墟、申脉在外踝周围，解溪在踝前，昆仑在外踝后。','局部取丘墟、申脉、昆仑、解溪。急性期可在健侧对应部位取穴（缪刺），患侧少刺激。'],
+    moxa:'刚扭伤、又红又肿又热的头 2–3 天不灸；后期踝部僵、发凉，可以温和灸丘墟、昆仑。',
+    massage:{steps:[[null,'小腿外侧和后侧','揉捏腓骨肌和小腿肌肉。'],[null,'踝周（避开最肿的地方）','往心脏方向轻推，帮助消肿。'],[null,'关节松动（后期）','治疗师轻柔推动距骨，改善踝往上勾的角度。']],
+      avoid:'急性期不揉肿胀和痛点；怀疑骨折（走不了 4 步、骨头上有压痛）先拍片。'}},
+  plantar_heel:{
+    acu:['太溪、昆仑在踝两侧，承山在小腿，涌泉在脚底。','局部取太溪、昆仑，配承山（小腿三头肌）、涌泉。'],
+    moxa:'脚跟怕凉可以温和灸太溪、涌泉；糖尿病、脚底感觉变迟钝的不灸。',
+    massage:{steps:[[null,'小腿后侧','揉捏、按压腓肠肌和比目鱼肌 2–3 分钟。'],[null,'足底筋膜','拇指从脚跟往脚趾方向推；同时把脚趾往上翘，效果更好。'],[null,'脚跟内侧','轻柔按压，不重压最痛点。']],
+      avoid:'不在脚跟最痛点上猛压；糖尿病足避免重手法。'}},
+  wrist:{
+    acu:['阳溪、列缺、偏历就在发炎的肌腱旁边，合谷在手背。','局部取阳溪、列缺，循经取偏历、合谷。温针灸常用于慢性期。'],
+    moxa:'可以温针灸或温和灸阳溪、列缺附近，每处 10 分钟；手腕皮薄，特别注意别烫伤。',
+    massage:{steps:[[null,'前臂靠拇指一侧的肌肉','拇指从肘往腕方向揉推 2–3 分钟，放松拉动这两根肌腱的肌肉。'],[null,'前臂其他伸肌','揉捏放松。'],[null,'大鱼际','揉按。']],
+      avoid:'不在手腕拇指侧的骨突（腱鞘）上重压或弹拨；急性肿痛期以休息为主。'}},
+  shoulder:{
+    acu:['肩髃、肩髎在肩峰前后，肩贞在肩后，臂臑在上臂。','局部取肩髃、肩髎、肩贞，配臂臑。'],
+    moxa:'肩部怕凉，可以温和灸肩髃、肩髎。',
+    massage:{steps:[[null,'脖子到肩膀的斜坡','拿捏、揉上斜方肌。'],[null,'锁骨下外侧','拇指轻压胸小肌 30–60 秒，帮助肩胛回到好位置。'],[null,'肩后侧','按压冈下肌 30–60 秒。'],[null,'关节松动','治疗师轻柔地把肱骨头往下滑。']],
+      avoid:'不在肩膀外侧骨头下的痛点上重压；按完抬手更痛要减量。'}},
+};
+const BACK_TXD = new Set(['acute_lbp','disc_lbp','facet_lbp','lumbar_stenosis','si_joint','chronic_lbp','lumbar_radiculopathy','deep_gluteal']);
+
+/* ── 通用原理图：局部 → 脊髓 → 大脑 ── */
+function figMech(kind){
+  const acu = kind==='acu';
+  const tissue = `<rect class="xs" x="14" y="150" width="136" height="10"/><rect class="mus" x="14" y="160" width="136" height="40"/><rect class="bone" x="14" y="200" width="136" height="12"/>`
+    + fHot(120,178,9) + fT(120,145,'痛处','r','middle');
+  const tool = acu
+    ? `<path class="ndl-h" d="M60 100 L60 116"/><path class="ndl" d="M60 116 L60 182"/><circle class="dq" cx="60" cy="182" r="9"/>`
+    : `<rect class="hand" x="30" y="110" width="62" height="26" rx="12"/>` + fA(46,138,46,152,'arr-a',5) + fA(76,138,76,152,'arr-a',5);
+  const cord = `<circle class="cord" cx="212" cy="172" r="26"/><path class="gm" d="M200 160 C206 167 206 177 200 184 M224 160 C218 167 218 177 224 184 M205 172 L219 172"/>`;
+  const brain = `<ellipse class="brn" cx="286" cy="56" rx="56" ry="34"/><path class="gm" d="M256 48 C266 38 276 58 286 46 C296 36 306 56 316 46 M260 68 C272 60 284 76 296 66 C304 60 310 70 318 64"/>`;
+  return fSvg(360,236, acu ? '针刺止痛的三个层面' : '按摩缓解疼痛的三个层面',
+    fT(8,14, acu ? '针刺止痛的三个层面' : '按摩缓解疼痛的三个层面','h') + tissue + tool + cord + brain
+    + fT(acu ? 70 : 98, acu ? 108 : 120, acu ? ['① 针感','（酸、胀、沉）'] : ['① 按压、揉动'], 'a')
+    + fA(acu ? 66 : 92, acu ? 160 : 142, 186,164,'arr-a') + fA(130,180,186,178,'arr')
+    + fT(212,214,'② 脊髓：闸门','a','middle')
+    + fA(200,146,246,86,'arr thin') + fT(196,96,['疼痛信号','上传变弱'],'r','end')
+    + fT(286,60,'③ 大脑','a','middle')
+    + fA(306,92,232,152,'arr-a') + fT(270,128, acu ? ['向下抑制疼痛','释放内啡肽'] : ['紧张感下降','对痛不那么敏感'],'a')
+    + (acu ? '' : fA(190,190,152,190,'arr-a',5) + fT(150,228,'肌肉松下来','a','end')));
+}
+
+/* ── 针刺：层次与角度 ── */
+function figNeedle(){
+  const ndl = (x1,y1,x2,y2,hx,hy)=>`<path class="ndl-h" d="M${hx} ${hy} L${x1} ${y1}"/><path class="ndl" d="M${x1} ${y1} L${x2} ${y2}"/>`;
+  return fSvg(360,250,'针刺的层次和角度',
+    fT(8,14,'针刺的层次和角度','h') + fT(352,14,'1 寸 ≈ 本人拇指宽','s','end')
+    + `<rect class="xs" x="10" y="70" width="342" height="10"/><rect class="fat" x="10" y="80" width="342" height="24"/><rect class="mus" x="10" y="106" width="342" height="84"/><rect class="bone" x="10" y="190" width="342" height="14"/><path class="fas" d="M10 105 L352 105"/>`
+    + fT(350,78,'皮肤','s','end') + fT(350,96,'皮下脂肪','s','end') + fT(350,152,'肌肉','s','end') + fT(350,201,'骨','s','end')
+    + ndl(60,48,60,156,60,28) + `<circle class="dq" cx="60" cy="156" r="10"/>`
+    + ndl(136,52,196,138,124,35) + `<circle class="dq" cx="196" cy="138" r="10"/>`
+    + ndl(222,66,286,86,203,60)
+    + fT(70,176,'得气：酸、胀、沉','a')
+    + fT(60,224,'直刺 90°','','middle') + fT(60,240,'肌肉丰厚处','s','middle')
+    + fT(166,224,'斜刺 45°','','middle') + fT(166,240,'肌肉薄、深处有重要结构','s','middle')
+    + fT(272,224,'平刺 15°','','middle') + fT(272,240,'头面、骨面上','s','middle'));
+}
+
+/* ── 艾灸的三种做法 ── */
+function figMoxa(){
+  const stick = (x,y)=>`<rect class="mx" x="${x-8}" y="${y}" width="16" height="76" rx="2"/><rect class="mx-e" x="${x-8}" y="${y+72}" width="16" height="8" rx="2"/>`
+    + `<path class="smk" d="M${x+12} ${y+70} q5 -7 0 -14 q-5 -7 0 -14"/>`;
+  const skin = `<rect class="xs" x="10" y="150" width="342" height="10"/><rect class="mus" x="10" y="160" width="342" height="34"/>`;
+  const warm = x=>`<ellipse class="warm" cx="${x}" cy="152" rx="20" ry="6"/>`;
+  return fSvg(360,236,'艾灸的三种做法',
+    fT(8,14,'艾灸的三种做法','h') + skin
+    + stick(60,40) + warm(60) + fA(86,136,86,123,'arr-a',5) + fA(86,136,86,149,'arr-a',5) + fT(92,140,'2–3 cm','a')
+    + stick(180,30) + warm(180) + fA(206,74,206,50,'arr-a',6) + fA(206,74,206,102,'arr-a',6) + fT(212,80,'上下','a')
+    + `<path class="ndl" d="M300 104 L300 182"/><path class="ndl-h" d="M300 70 L300 104"/><rect class="mx" x="290" y="72" width="20" height="26" rx="2"/><rect class="mx-e" x="290" y="96" width="20" height="5" rx="1.5"/>`
+    + `<path class="smk" d="M314 96 q5 -7 0 -14 q-5 -7 0 -14"/><rect class="board" x="274" y="142" width="52" height="5" rx="1"/>` + warm(300)
+    + fL(278,146,236,180,'隔热纸板')
+    + fT(60,214,'温和灸','','middle') + fT(60,230,'固定不动，10–15 分钟','s','middle')
+    + fT(180,214,'雀啄灸','','middle') + fT(180,230,'一上一下，热感更强','s','middle')
+    + fT(300,214,'温针灸','','middle') + fT(300,230,'针柄上加一段艾','s','middle'));
+}
+
+/* ── 推拿：常用手法 + 力度 ── */
+function figMassTech(){
+  const tile = (i, name, sub, marks)=>{ const cx = 50 + i*87;
+    return `<ellipse class="mus" cx="${cx}" cy="90" rx="32" ry="13"/>` + marks(cx) + fT(cx,126,name,'','middle') + fT(cx,141,sub,'s','middle'); };
+  const bar = (a,b,c)=>`<rect class="${c}" x="${20+a*32}" y="172" width="${(b-a)*32}" height="14"/>`;
+  return fSvg(360,236,'常用手法和力度',
+    fT(8,14,'常用手法','h')
+    + tile(0,'揉','打圈、带动皮下',cx=>`<path class="arr-a" d="M${cx-13} 66 A13 9 0 1 1 ${cx-2} 76"/>` + fA(cx-8,77,cx-1,76,'arr-a',5))
+    + tile(1,'按压','停 30–60 秒',cx=>fA(cx,38,cx,74,'arr-a'))
+    + tile(2,'推','顺着肌肉走',cx=>fA(cx-28,70,cx+28,70,'arr-a'))
+    + tile(3,'拿捏','提起再放松',cx=>fA(cx-30,64,cx-10,78,'arr-a',6) + fA(cx+30,64,cx+10,78,'arr-a',6))
+    + fT(8,162,'力度（0–10 分）','h')
+    + bar(0,3.5,'sc0') + bar(3.5,6.5,'sc-ok') + bar(6.5,10,'sc-bad')
+    + [0,4,6,10].map(v=>fT(20+v*32,200,String(v),'s','middle')).join('')
+    + fT(76,220,'太轻','m','middle') + fT(180,220,'有点痛但舒服','a','middle') + fT(284,220,'太痛：肌肉反而更紧','r','middle'));
+}
+
+/* ── 腰背：按摩部位图、穴位图（从背后看，右侧为患侧示意） ── */
+const PRESS_ZONE = {
+  es:{d:`<path class="mzl" stroke-width="8" d="M108 90 L108 138"/><path class="mzl" stroke-width="8" d="M92 90 L92 138"/>`, at:[108,96]},
+  ql:{d:`<ellipse class="mz" cx="121" cy="124" rx="5.5" ry="10"/>`, at:[121,124]},
+  glut:{d:`<ellipse class="mz" cx="122" cy="148" rx="14" ry="10"/>`, at:[128,145]},
+  piri:{d:`<path class="mzl" stroke-width="6" d="M108 153 L131 157"/>`, at:[112,154]},
+  ham:{d:`<path class="mzl" stroke-width="11" d="M121 168 L123 192"/>`, at:[122,180]},
+  calf:{d:`<path class="mzl" stroke-width="11" d="M123 204 L124 224"/>`, at:[124,214]},
+  add:{d:`<path class="mzl" stroke-width="7" d="M107 166 L112 190"/>`, at:[109,178]},
+  wide:{d:`<rect class="mz" x="72" y="82" width="56" height="60" rx="16"/>`, at:[84,96]},
+};
+const fNum = (x,y,n)=>`<circle class="nb" cx="${x}" cy="${y}" r="6.5"/><text class="nbt" x="${x}" y="${y+3.2}" text-anchor="middle">${n}</text>`;
+function figPressMap(steps){
+  let body = steps.map(([z])=>z && PRESS_ZONE[z] ? PRESS_ZONE[z].d : '').join('') + fMark(100,122,false).replace('r="8"','r="6"');
+  body += steps.map(([z],i)=>z && PRESS_ZONE[z] ? fNum(...PRESS_ZONE[z].at, i+1) : '').join('');
+  body += steps.map(([z,short],i)=>fNum(180,44+i*24,i+1) + fT(192,48+i*24, short + (z ? '' : '（图上看不到）'), z ? '' : 'm')).join('');
+  const y = 44+steps.length*24;
+  body += fMark(180,y,false).replace('r="8"','r="6.5"') + fT(192,y+4,'脊柱正中不重压','r');
+  return fBackMap('按摩的部位和顺序', body);
+}
+const ACU_XY = {BL23:[107,114,1], BL25:[107,126,1], BL26:[107,131,1], BL27:[106,142,1], BL28:[106,148,1], GV3:[100,127], GV4:[100,114], 'EX-B7':[118,128,1],
+  BL40:[124,196], BL54:[114,154], GB30:[132,152], BL36:[121,166], GB34:[135,207], BL57:[124,216]};
+function figAcuMap(codes){
+  const pts = codes.filter(k=>ACU_XY[k]).map(k=>({k, x:ACU_XY[k][0], y:ACU_XY[k][1], bi:ACU_XY[k][2]})).sort((a,b)=>a.y-b.y);
+  let ly = 20; pts.forEach(p=>{ p.ly = Math.max(p.y, ly+20); ly = p.ly; });
+  const over = ly - 236; if(over>0) pts.forEach(p=>p.ly -= over);
+  const body = pts.map(p=>fL(p.x,p.y,176,p.ly-4, `${acuInfo(p.k).name} ${p.k}`)).join('')
+    + pts.map(p=>`<circle class="ap" cx="${p.x}" cy="${p.y}" r="3.4"/>` + (p.bi ? `<circle class="ap" cx="${200-p.x}" cy="${p.y}" r="3.4"/>` : '')).join('');
+  return fBackMap('这次选的穴位', body);
+}
+
+/* ── 讲解内容 ── */
+const TX_WHY = {
+  acu:{h:'扎针为什么能止痛', pts:[
+      '针扎进肌肉，你会觉得酸、胀、沉。这说明深层的神经被激活了。',
+      '这些信号进到脊髓，会把同一段传上来的疼痛信号“压下去”。',
+      '大脑也会放出身体自带的止痛物质（内啡肽），把疼痛的音量调小。',
+      '通常要扎几次才看得出效果。针灸负责把痛降下来，真正让身体变好的，还是后面的活动和训练。'],
+    cap:'针感信号和疼痛信号在脊髓汇合，疼痛信号被“压低”；大脑再向下发出抑制。',
+    text:[['① 局部','针刺入肌肉，激活深部的 Aδ、C 类神经纤维，产生酸、胀、重、麻的“得气”感。动物研究显示针刺局部释放腺苷，作用于 A1 受体产生局部镇痛（Goldman 2010）。'],
+      ['② 脊髓节段','针刺信号与疼痛信号在同一脊髓节段的后角汇合，通过抑制性中间神经元减少疼痛信号上传（闸门控制理论）。所以常取与痛处同一节段的穴位，例如腰痛取腰部的背俞穴。'],
+      ['③ 大脑','针刺激活中脑导水管周围灰质等下行抑制通路，并释放内源性阿片肽；纳洛酮可部分阻断针刺镇痛。电针 2 Hz 以脑啡肽、β-内啡肽为主，100 Hz 以强啡肽为主（韩济生）。'],
+      ['远端穴','如“腰背委中求”。中医用经络解释；现代多用条件性疼痛调制（一处刺激抑制另一处疼痛）和中枢调节解释，机制仍不完全清楚。'],
+      ['证据','个体数据荟萃分析显示，针刺治疗慢性肌肉骨骼痛优于假针刺和不针刺，但比假针刺的优势较小（Vickers 2018）。指南结论不一：NICE NG59 不推荐用于腰痛；NICE NG193 认为慢性原发性疼痛可以考虑；WHO 2023 慢性腰痛指南为有条件推荐。']]},
+  massage:{h:'按摩为什么能缓解疼痛', pts:[
+      '痛的时候，周围肌肉会自动绷紧来“保护”你；绷久了，肌肉自己也会痛：痛 → 紧 → 更痛。',
+      '按摩先打断这个循环，让肌肉松下来。',
+      '手的压力和揉动会产生“触压信号”，在脊髓把疼痛信号压低。这就是揉一揉会没那么痛的原因。',
+      '效果主要是短期的：按完趁着不那么痛，马上活动起来，效果才留得住。'],
+    cap:'触压信号在脊髓压低疼痛信号，紧绷的肌肉松下来，打断“痛 → 紧 → 更痛”的循环。',
+    text:[['疼痛-紧张循环','疼痛引起周围肌肉的保护性收缩；持续收缩的肌肉缺血、代谢物堆积，本身又成为痛源。按摩首先降低这种保护性张力。'],
+      ['触压信号','按压、揉动激活皮肤和肌肉里的低阈值机械感受器（Aβ 纤维），在脊髓后角抑制疼痛信号上传（闸门控制理论）。'],
+      ['全身放松','舒适的手法降低交感兴奋，减轻焦虑和对疼痛的警觉，属于中枢层面的调节。'],
+      ['常见误区','按摩不能把椎间盘“按回去”，也不能把骨头“复位”；所谓“筋结”多是敏感的肌肉区域（扳机点），不是能被揉散的实体。'],
+      ['证据','推拿按摩对腰痛有短期缓解作用，长期效果不明确（Cochrane）。NICE NG59 只建议把手法治疗作为包含运动的综合方案的一部分；WHO 2023 慢性腰痛指南为有条件推荐。']]},
+};
+const ACU_HOW = {h:'一次针灸的过程', pts:[
+    '消毒后进针，很快，大多只有一下轻微刺痛。',
+    '针到位后会酸、胀、沉，这是正常的。如果像触电一样往远处窜，马上告诉治疗师。',
+    '留针 20–30 分钟，可能接电针：感觉是有节奏的跳动，不应该痛。',
+    '一般每周 2–3 次，4–6 次后一起看效果。'],
+  cap:'肌肉厚的地方直刺，肌肉薄或深处有重要结构的地方斜刺，头面和骨面上平刺。',
+  text:[['同身寸','定位和深度都用“同身寸”：本人拇指指间关节的宽度为 1 寸，食指到小指四指并拢为 3 寸。'],
+    ['得气','以酸、胀、重为宜；出现沿肢体放射的触电感，说明针尖碰到神经干，应稍退针、调整方向，不要反复提插。'],
+    ['电针','得气后可接电针，常用 2/100 Hz 疏密波交替；强度以患者感到明显但舒适的跳动为度，每次 20–30 分钟。'],
+    ['疗程','每周 2–3 次，6–10 次为一疗程。4–6 次后疼痛和功能仍无改善，应重新评估，不要无限期延长。'],
+    ['安全','用一次性无菌针。风池、肩井和背部胸段深处有延髓、肺尖等重要结构，严格控制角度和深度。服抗凝药或凝血异常者慎用、少取穴；孕妇不针合谷、三阴交和腰骶、腹部穴位。晕针时立即出针、平卧。']]};
+const MOXA = {h:'艾灸怎么灸', pts:[
+    '把艾条点燃，离皮肤 2–3 cm，你会感到温热，不应该烫。觉得烫马上说。',
+    '每个穴位灸 10–15 分钟，皮肤微微发红就够了。',
+    '麻木的地方、红肿发热的地方、皮肤破了的地方不灸。'],
+  cap:'温和灸最常用；雀啄灸热感更强；温针灸是针和灸一起做。',
+  text:[['原理','艾灸主要是温热刺激：局部升温、血流增加，热感受器的信号也参与调节疼痛。中医认为它“温通经络、散寒止痛”，适合遇冷加重、局部发凉的情况。'],
+    ['温和灸','点燃艾条一端，距皮肤约 2–3 cm 固定不动，每穴 10–15 分钟，以温热、皮肤微红、不灼痛为度。'],
+    ['雀啄灸 / 回旋灸','艾条像小鸟啄食一样一上一下移动，或在穴位上方打圈。热感更强、范围更大，适合大范围发凉僵硬。'],
+    ['温针灸','针刺得气后，在针柄上插一段 1.5–2 cm 的艾段点燃，燃尽可再换 1–2 壮。针下皮肤上垫隔热纸板，防止艾灰掉落烫伤。'],
+    ['不宜灸','急性红肿热痛期；感觉减退（麻木）的区域、糖尿病足；皮肤破损；孕妇腰骶部和腹部。灸后起小水泡不要挑破，保持干燥；水泡大要就医处理。'],
+    ['证据','艾灸治疗肌肉骨骼疼痛的研究质量普遍偏低，属于传统疗法。']]};
+const MASS_HOW = {h:'力度、时间和手法', pts:[
+    '力度：有点痛但舒服，10 分里的 4–6 分。太痛就说，被按痛的肌肉反而会更紧。',
+    '先轻后重，先按周围，最后才到痛点附近。',
+    '每个部位 2–5 分钟，整次 15–30 分钟。',
+    '第二天有点酸、1–2 天内消退是正常的；痛得更厉害或出现麻木，下次要调整。'],
+  cap:'力度控制在 4–6 分：有点痛，但能放松地接受。',
+  text:[['力度','约 0–10 分里的 4–6 分；超过 7 分会引起反射性肌紧张和防御，适得其反。'],
+    ['顺序','由轻到重、由浅到深、由周围到痛点；先放松大范围，再处理局部敏感点。'],
+    ['时间','每个部位 2–5 分钟；敏感点持续按压 30–60 秒，等它松开；整次 15–30 分钟。'],
+    ['按完要动','按摩后的 1–2 小时是“窗口期”，趁疼痛降低去做练习或日常活动，效果才能留住。'],
+    ['频率','急性期每周 1–2 次；慢性痛不建议长期依赖被动治疗，逐步转为以运动为主。']]};
+
+
+/* ── 膝盖：针灸、推拿数据 ── */
+Object.assign(NEEDLE, {
+  'EX-LE4':['屈膝，向膝中斜刺 0.5–1 寸，或透向犊鼻','不刺入关节腔；严格消毒'], 'EX-LE2':['直刺 0.5–0.8 寸',''],
+  SP9:['直刺 1–2 寸',''], LR8:['直刺 1–1.5 寸',''], GB33:['直刺 1–1.5 寸',''], GB31:['直刺 1–2 寸',''],
+});
+Object.assign(ACU_SCI, {
+  'EX-LE4':['经外奇穴（与犊鼻合称“膝眼”）','髌韧带内侧、髌下脂肪垫','隐神经髌下支、膝关节支（L3–L4）'],
+  'EX-LE2':['经外奇穴','髌骨上缘、股四头肌腱','股神经前皮支（L2–L4）'],
+  SP9:['脾经合穴','胫骨内侧髁下方、鹅足附近','隐神经（L3–L4）'],
+  LR8:['肝经合穴','半腱肌、半膜肌肌腱前方','隐神经、闭孔神经分支（L2–L4）'],
+  GB33:['胆经穴','髂胫束与股二头肌腱之间，股骨外上髁上方','股外侧皮神经、腓总神经关节支（L4–S1）'],
+  GB31:['胆经穴','髂胫束后缘、股外侧肌','股外侧皮神经、股神经肌支（L2–L4）'],
+});
+Object.assign(MASS_MUS, { knee_oa:['quad','hams','tfl'], meniscus_tear:['quad','hams'], patellar_tendinopathy:['quad','achil'], itbs:['tfl','quad','gmax'] });
+Object.assign(TXD, {
+  knee_oa:{
+    acu:['膝盖前面的两个“膝眼”（犊鼻、内膝眼），加内下方的阴陵泉和外侧的阳陵泉。', '局部取膝眼（犊鼻、内膝眼），配阴陵泉、阳陵泉，酌加足三里。慢性、怕冷者常用温针灸。'],
+    moxa:'关节炎怕冷、阴雨天加重的，很适合温和灸或温针灸膝眼、足三里；膝盖又红又热、明显肿的时候不灸。',
+    massage:{steps:[[null,'大腿前侧','掌根揉、拿捏股四头肌 3–5 分钟，从髋往膝方向。'],[null,'大腿后侧和腘窝周围','揉捏腘绳肌，帮助膝盖伸直；腘窝正中不深压。'],[null,'髌骨周围','轻柔推动髌骨，上下左右各 10 次，改善髌骨活动度。'],[null,'带着活动收尾','在不痛的范围内主动屈伸膝盖 10 次。']],
+      avoid:'急性肿胀、发热时不做按摩；不强行扳直或压弯膝盖；不在内侧关节缝和骨赘处用力按。'}},
+  meniscus_tear:{
+    acu:['内膝眼、犊鼻在关节缝两侧，阴陵泉和曲泉在膝内侧。', '局部取膝眼，配阴陵泉、曲泉（内侧膝痛）。急性肿胀期以远端取穴为主。'],
+    moxa:'急性扭伤后又肿又热的头几天不灸；后期膝盖发僵、怕凉，可以温和灸膝眼。',
+    massage:{steps:[[null,'大腿前侧','揉、拿捏股四头肌，减轻因疼痛引起的肌肉抑制。'],[null,'大腿后侧','揉捏腘绳肌，帮助膝盖完全伸直。'],[null,'带着伸直收尾','坐位脚跟垫高，收紧大腿，帮膝盖伸直。']],
+      avoid:'不做强力屈膝加旋转的手法（可能加重撕裂）；不在内侧关节缝上用力按；卡住伸不直时不要硬扳。'}},
+  patellar_tendinopathy:{
+    acu:['犊鼻、内膝眼夹住髌腱两侧，梁丘在大腿前面的股四头肌上。', '局部取犊鼻、内膝眼（髌腱两侧），配梁丘、鹤顶。避免直接反复刺入肌腱。'],
+    moxa:'慢性期可以温和灸髌腱两侧；训练后局部发热、肿的时候不灸。',
+    massage:{steps:[[null,'大腿前侧和外侧','揉、拿捏股四头肌，降低髌腱受到的拉力。'],[null,'小腿后侧','揉捏小腿肌肉，改善踝的活动，落地时帮膝盖分担。'],[null,'髌腱本身','只做轻柔的横向按摩，不重压最痛点。']],
+      avoid:'不在髌尖最痛点上反复重压；按摩只是辅助，主角是渐进负荷训练。'}},
+  itbs:{
+    acu:['膝阳关在膝外侧的骨突上方，阳陵泉在膝外下方，风市在大腿外侧。', '局部取膝阳关，循经取风市、阳陵泉（足少阳胆经循行于下肢外侧）。'],
+    moxa:'跑后膝外侧发紧、怕凉可以温和灸膝阳关；急性痛、局部发热时不灸。',
+    massage:{steps:[[null,'阔筋膜张肌（髋前外侧）','拇指或肘按压 60 秒，它是拉紧髂胫束的肌肉之一。'],[null,'臀部','掌揉、肘揉臀大肌和臀中肌 2–3 分钟。'],[null,'股外侧肌','掌根从髋往膝推揉大腿外侧的肌肉。'],[null,'膝外侧骨突','只轻柔揉，不在骨突上用力按压。']],
+      avoid:'不要用力“刮”或滚膝外侧的痛点；髂胫束本身拉不长，重点是放松周围的肌肉。'}},
+});
+
+function txDetail(c, t){
+  const k = txKind(t); if(!k) return '';
+  const tabs = TXV[k], v = tabs.some(([id])=>id===txView) ? txView : 'why', D = TXD[c.id] || {}, back = BACK_TXD.has(c.id);
+  let h = '', pts = [], list = '', warn = '', x = null;
+  const li = (b,s,e,n='')=>`<li><b>${b}</b>${n ? `<small>${n}</small>` : ''}${s ? `<span>${s}</span>` : ''}${e ? `<em>${e}</em>` : ''}</li>`;
+  const codes = ()=>{ const s = selAcu(); return s.length ? s : Object.keys(c.ACU); };
+  if(v==='why'){ const W = TX_WHY[k]; h = W.h; pts = W.pts; x = {svg:figMech(k), cap:W.cap, text:W.text}; }
+  else if(k==='acu' && v==='where'){
+    h = '这次选的穴位'; pts = [D.acu ? D.acu[0] : '靠近痛处取穴，再沿经络取远处的穴位。', '3D 模型上紫色的点就是这些穴位。'];
+    const row = (k,v)=>v ? `<span class="acu-r"><i>${k}</i>${v}</span>` : '';
+    list = `<ol class="txd-list acu-list">${codes().map(q=>{ const i = acuInfo(q), z = ACU_SCI[q];
+        return `<li><b>${i.name}</b><small>${q}</small>${row('经络', (i.mer || '') + (z ? ' · ' + z[0] : ''))}${row('位置', i.loc)}${row('为什么选', i.why)}${z ? row('机理', `深部是${z[1]}；由${z[2]}支配。`) : ''}</li>`; }).join('')}</ol>`
+      + `<div class="acu-know"><h4>${ACU_KNOW.h}</h4><ul class="txd-pts">${ACU_KNOW.pts.map(p=>`<li>${p}</li>`).join('')}</ul></div>`;
+    x = {svg:back ? figAcuMap(codes()) : '', cap:back ? '背上的穴位左右对称，常两边都取；腿上的穴位取痛的一侧。' : '', text:[['取穴思路', D.acu ? D.acu[1] : '局部取穴结合循经远端取穴。'], ...ACU_KNOW.text]};
+  }
+  else if(k==='acu' && v==='how'){
+    h = ACU_HOW.h; pts = ACU_HOW.pts;
+    list = `<ol class="txd-list">${codes().map(q=>{ const i = acuInfo(q), n = NEEDLE[q] || ['按局部肌肉厚度决定深度','']; return li(i.name, n[0], n[1], q); }).join('')}</ol>`;
+    x = {svg:figNeedle(), cap:ACU_HOW.cap, text:ACU_HOW.text};
+  }
+  else if(v==='moxa'){ h = MOXA.h; pts = [...MOXA.pts.slice(0,2), `<b>这次：</b>${D.moxa || '局部发凉、遇冷加重时可以灸；红肿发热时不灸。'}`, MOXA.pts[2]]; x = {svg:figMoxa(), cap:MOXA.cap, text:MOXA.text}; }
+  else if(k==='massage' && v==='where'){
+    const M = D.massage || {steps:[[null, t.label || '3D 模型上高亮的部位', '揉、按 2–5 分钟，力度以有点痛但舒服为度。']], avoid:'不在骨突和最痛点上重压。'};
+    h = '按这个顺序按'; pts = [back ? '图上的数字就是顺序；3D 模型高亮的是重点放松的肌肉。' : '3D 模型上高亮的就是重点放松的肌肉。'];
+    list = `<ol class="txd-list">${M.steps.map(([,b,s])=>li(b,s)).join('')}</ol>`;
+    warn = `<p class="txd-warn">${ICON_WARN}<span>${M.avoid}</span></p>`;
+    x = back && D.massage ? {svg:figPressMap(M.steps), cap:'从背后看，右边是示意的痛侧。', text:[]} : null;
+  }
+  else if(k==='massage' && v==='exact'){
+    const ms = (MASS_MUS[c.id] || []).filter(q=>PALP_BY[q]), sel = ms.includes(relaxSel) ? relaxSel : ms[0];
+    h = EXACT.h; pts = EXACT.pts;
+    if(ms.length){ const p = PALP_BY[sel], r = RELAX[sel] || [], L = PALP_LV[p.lv];
+      const row = (k,v)=>v ? `<span class="acu-r"><i>${k}</i>${v}</span>` : '';
+      list = `<div class="relax"><div class="relax-chips" role="group" aria-label="选择肌肉">${ms.map(q=>`<button type="button" data-relax="${q}" aria-pressed="${q===sel}">${PALP_BY[q].n}</button>`).join('')}</div>`
+        + `<div class="txd-list relax-card"><b>${p.n}</b><small>${L.n}</small>${row('找到它', p.find)}${row('确认按对', `${p.act}${p.feel ? '<br>' + p.feel : ''}`)}${row('体位', r[0])}${row('怎么放松', r[1])}${row('确认松了', '手下变软、压痛下降 2 分以上、相关动作更轻松。')}</div></div>`;
+      if(p.warn) warn = `<p class="txd-warn">${ICON_WARN}<span>${p.warn}</span></p>`; }
+    x = {svg:'', text:EXACT.text};
+  }
+  else { h = MASS_HOW.h; pts = MASS_HOW.pts; x = {svg:figMassTech(), cap:MASS_HOW.cap, text:MASS_HOW.text}; }
+  return `<div class="txd"><div class="seg txd-tabs" role="group" aria-label="${t.n}讲解">${tabs.map(([id,n])=>`<button type="button" data-txv="${id}" aria-pressed="${id===v}">${n}</button>`).join('')}</div>`
+    + `<h3>${h}</h3>${pts.length ? `<ul class="txd-pts">${pts.map(p=>`<li>${p}</li>`).join('')}</ul>` : ''}${v==='where' && x ? xplHtml({...x, text:[]}) + list + warn + xplHtml({svg:'', text:x.text}) : list + warn + xplHtml(x)}</div>`;
+}
 let xplOpen = true; try{ xplOpen = localStorage.getItem('pain-xpl')!=='0'; }catch(e){}
 const ICON_ZOOM = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5M11 8.5v5M8.5 11h5"/></svg>';
 const xplOf = (c,k)=>{ const x = XPL[c.id]?.[k]; if(!x) return null; const st = k==='why' ? compare : (x.figState || 'what');
@@ -2999,12 +4158,16 @@ function buildSteps(c){
         const sel = txSel && prep.tx[txSel] ? txSel : list[0].id;
         return `<div class="plan">${c.GOALS.map((g,i)=>{ const items = list.filter(t=>t.goal===g.id); if(!items.length) return '';
           return `<div class="pg"><div class="pg-h"><b>${i+1}</b>${g.n}</div>${items.map(t=>`<button type="button" class="tx" data-tx="${t.id}" aria-pressed="${t.id===sel}">
-            <span class="tx-n">${t.n}</span><span class="who w-${t.who}">${t.who}</span>${t.id===sel?`<span class="tx-s">${t.say}${t.target==='acu'&&selAcu().length?`<br>穴位：${selAcu().map(k=>acuInfo(k).name).join('、')}`:''}</span>`:''}</button>`).join('')}</div>`; }).join('')}</div>`; },
+            <span class="tx-n">${t.n}</span>${txKind(t)&&t.id!==sel?'<span class="tx-more">原理和做法 ›</span>':''}<span class="who w-${t.who}">${t.who}</span>${t.id===sel?`<span class="tx-s">${t.say}${t.target==='acu'&&selAcu().length?`<br>穴位：${selAcu().map(k=>acuInfo(k).name).join('、')}`:''}</span>`:''}</button>${t.id===sel?txDetail(c,t):''}`).join('')}</div>`; }).join('')}</div>`; },
       pro:()=>[...selTx().map(t=>[t.tag, `<b>${t.n}</b>（${t.who}）：${t.pro}`]),
         ...selAcu().map(k=>{ const i = acuInfo(k); return ['tcm',`<b>${i.name} ${k}</b>${i.mer?`（${i.mer}）`:''}：${i.loc} 选穴：${i.why}`]; }),
         ['cite', S.planCite]],
       scene:()=>{ const list = selTx(); if(!list.length) return c.goalScenes[nowGoals()[0]];
-        const t = list.find(x=>x.id===txSel) || list[0]; return withLabel(c.targetScenes[t.target], t.label); }},
+        const t = list.find(x=>x.id===txSel) || list[0], base = withLabel(c.targetScenes[t.target], t.label);
+        const ms = (MASS_MUS[c.id] || []).filter(q=>PALP_BY[q]);
+        if(txKind(t)==='massage' && txView==='exact' && ms.length){ const p = PALP_BY[ms.includes(relaxSel) ? relaxSel : ms[0]];
+          return {...base, sets:{}, hl:[], focus:0, lesion:0, paint:[{ids:p.ids, color:0x2FA597, legend:`要放松的：${p.n}`, glow:true}], labels:[[p.t || p.ids[0], p.n, 'release']]}; }
+        return base; }},
     {nav:'你要做的', title:'这几件事，每天都能做', sub:'目标是让组织少受刺激，同时别让身体完全不动。',
       widget:()=>{ const list = selTx().filter(t=>t.home);
         return list.length ? `<ul class="tips ok">${list.map(t=>`<li>${ICON_OK}<span>${t.home}</span></li>`).join('')}</ul>`
@@ -3037,7 +4200,9 @@ function render(animate=true){
   if(animate){ card.classList.remove('enter'); void card.offsetWidth; card.classList.add('enter'); }
   card.querySelectorAll('[data-compare]').forEach(b=>b.addEventListener('click',()=>{ compare = b.dataset.compare; render(false); }));
   card.querySelectorAll('[data-goal]').forEach(b=>b.addEventListener('click',()=>{ goalSel = b.dataset.goal; render(false); }));
-  card.querySelectorAll('[data-tx]').forEach(b=>b.addEventListener('click',()=>{ txSel = b.dataset.tx; render(false); }));
+  card.querySelectorAll('[data-tx]').forEach(b=>b.addEventListener('click',()=>{ if(txSel!==b.dataset.tx) txView = 'why'; txSel = b.dataset.tx; render(false); }));
+  card.querySelectorAll('[data-txv]').forEach(b=>b.addEventListener('click',()=>{ txView = b.dataset.txv; render(false); }));
+  card.querySelectorAll('[data-relax]').forEach(b=>b.addEventListener('click',()=>{ relaxSel = b.dataset.relax; render(false); }));
   card.querySelectorAll('[data-grp]').forEach(b=>b.addEventListener('click',()=>{ bodyGrp = b.dataset.grp==='all' ? null : b.dataset.grp; render(false); }));
   card.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>go(+b.dataset.go)));
   card.querySelectorAll('[data-zoom]').forEach(b=>b.addEventListener('click',()=>openFig(b)));
@@ -3058,7 +4223,7 @@ nextBtn.addEventListener('click', ()=>go(cur+1));
 function selectCondition(id){
   const c = COND[id] || COND.wrist;
   if(C === c) return;
-  C = c; prep = loadPrep(c); compare = 'now'; goalSel = null; txSel = null; cur = 0;
+  C = c; prep = loadPrep(c); compare = 'now'; goalSel = null; txSel = null; txView = 'why'; cur = 0;
   ready = false; pending = null; tween = null;
   STEPS = buildSteps(c);
   renderConds();

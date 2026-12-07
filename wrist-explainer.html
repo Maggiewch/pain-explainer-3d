@@ -511,6 +511,10 @@ svg .stg1,svg .stg2,svg .stg3{stroke:var(--accent);stroke-width:1.2} svg .stg1{f
 .fit-t{font-size:12px;padding:2px 8px;border-radius:999px;white-space:nowrap;height:fit-content}
 .fit-t.f-y{background:var(--accent-soft);color:var(--accent)} .fit-t.f-n{background:var(--chip);color:var(--muted)} .fit-t.f-u{background:var(--warn-soft);color:var(--warn)}
 .cand em.ev-x{color:var(--ink)}
+.rep-3d{align-self:flex-start;margin-top:8px;padding:8px 14px;border-color:var(--accent);color:var(--accent);font-weight:500}
+.rep-go{width:100%;text-align:left;cursor:pointer;font:inherit}
+.rep-q{margin:8px 0 0;padding:8px 12px;border-left:3px solid var(--line);color:var(--muted);font-size:14px;background:var(--chip);border-radius:0 8px 8px 0}
+.rt-common-c{background:var(--accent-soft);color:var(--accent)} .rt-check-c{background:var(--warn-soft);color:var(--warn)} .rt-important-c{background:var(--pain-soft);color:var(--pain)}
 /* 引导问诊 */
 .iq-prog{display:flex;flex-direction:column;gap:6px;font-size:12px;color:var(--muted)}
 .iq-steps{display:flex;gap:4px}
@@ -4549,8 +4553,157 @@ function renderExamPage(){
   <section class="ex-sec"><h2>按病症查：要不要做检查</h2><div class="ex-refs">${REFS.filter(r=>EXAM_REF[r.id]).map(r=>`<details class="exr"><summary><strong>${esc(caseTitle(r))}</strong><small>${esc(r.hook)}</small></summary>${examRows(EXAM_REF[r.id])}<a class="refhit" href="#${r.id}">打开讲解 →</a></details>`).join('')}</div></section>
   <p class="fine">依据：NICE NG59（腰痛）、NG226（骨关节炎）；ACR 影像适宜性标准；渥太华踝、膝关节规则；Brinjikji 等 2015 年对无症状人群脊柱核磁的系统综述。内容用于辅助讲解，是否检查请遵医嘱。</p>`;
   const ta = el.querySelector('#exRep'), out = el.querySelector('#exRepOut');
-  ta.addEventListener('input', ()=>{ out.innerHTML = reportHtml(ta.value, ta.value.trim() ? '<p class="iq-note left">没有识别到常见词。可以把完整的“诊断意见”粘贴进来，或在“分析新的症状”里交给 AI 解读。</p>' : ''); });
+  const upd = ()=>{ out.innerHTML = reportHtml(ta.value, ta.value.trim() ? '<p class="iq-note left">没有识别到常见词。可以把完整的“诊断意见”粘贴进来，或在“分析新的症状”里交给 AI 解读。</p>' : '') + reportLocBtn(ta.value); };
+  ta.addEventListener('input', upd);
+  atlasIndex().then(upd).catch(()=>{});
 }
+
+/* ═════════════ 报告定位：把报告里的发现放到 3D 模型上 ═════════════
+   The report is split into clauses; each clause is matched to atlas structures (spinal levels, or a location word),
+   given a severity from RTERMS, and becomes one step of a generated tour. Runs locally; nothing is uploaded. */
+const RV = {   // camera per region: [dir, dist]
+  spine:[{lat:.9, ant:-.6, up:.2}, .32], cspine:[{lat:.9, ant:-.5, up:.15}, .3], knee:[{ant:1, lat:.35, up:.15}, .42], kneeMed:[{lat:-1, ant:.35, up:.3}, .32],
+  kneeLat:[{lat:1, ant:.35, up:.3}, .32], shoulder:[{lat:1, ant:.45, up:.35}, .36], elbow:[{lat:1, ant:.35, up:.1}, .32], wrist:[{ant:1, lat:.25, up:.05}, .26],
+  hip:[{lat:1, ant:.2, up:.1}, .5], pelvisBack:[{ant:-1, lat:.35, up:.15}, .5], ankle:[{lat:1, ant:.3, up:.25}, .3], ankleMed:[{lat:-1, ant:.3, up:.25}, .3],
+  sole:[{up:-1, ant:-.3, lat:.2}, .34], arm:[{ant:1, lat:.5, up:.1}, .9], leg:[{ant:.9, lat:.45, up:.1}, 1.5],
+};
+// [正则, 名称, 结构 id, 镜头, 神经]
+const LOCMAP = [
+  [/内侧半月板/, '内侧半月板', ['medial_meniscus'], 'kneeMed'],
+  [/外侧半月板/, '外侧半月板', ['lateral_meniscus'], 'kneeLat'],
+  [/前交叉韧带/, '前交叉韧带', ['anterior_cruciate_ligament'], 'kneeMed'],
+  [/后交叉韧带/, '后交叉韧带', ['posterior_cruciate_ligament'], 'kneeMed'],
+  [/内侧副韧带/, '内侧副韧带', ['superficial_part_of_tibial_collateral_ligament'], 'kneeMed'],
+  [/距腓前韧带/, '距腓前韧带', ['anterior_talofibular_ligament'], 'ankle'],
+  [/跟腓韧带/, '跟腓韧带', ['calcaneofibular_ligament'], 'ankle'],
+  [/外侧副韧带/, '外侧副韧带', ['fibular_collateral_ligament'], 'kneeLat'],
+  [/髌腱|髌韧带/, '髌腱（图谱未单独建模，标在膝盖骨下方）', ['infrapatellar_fat_pad'], 'knee'],
+  [/髌骨|髌股/, '膝盖骨（髌骨）', ['patella'], 'knee'],
+  [/鹅足/, '鹅足', ['anserine_bursa'], 'kneeMed'],
+  [/髂胫束/, '髂胫束', ['iliotibial_tract'], 'kneeLat'],
+  [/膝.{0,6}积液|关节腔.{0,4}积液|髌上囊/, '膝关节囊', ['articular_capsule_of_knee_joint','suprapatellar_bursa'], 'knee'],
+  [/冈上肌/, '冈上肌腱', ['supraspinatus_muscle'], 'shoulder'],
+  [/冈下肌/, '冈下肌腱', ['infraspinatus_muscle'], 'shoulder'],
+  [/肩胛下肌/, '肩胛下肌腱', ['subscapularis_muscle'], 'shoulder'],
+  [/小圆肌/, '小圆肌', ['teres_minor_muscle'], 'shoulder'],
+  [/肩峰下|三角肌下/, '肩峰下滑囊', ['subacromial_bursa','subdeltoid_bursa'], 'shoulder'],
+  [/肱二头肌长头/, '肱二头肌长头腱', ['long_head_of_biceps_brachii'], 'shoulder'],
+  [/肩锁关节/, '肩锁关节', ['articular_capsule_of_acromioclavicular_joint','acromioclavicular_ligament'], 'shoulder'],
+  [/肩.{0,6}盂唇|关节盂唇/, '肩关节盂唇', ['glenoid_labrum'], 'shoulder'],
+  [/肩关节囊|盂肱关节/, '肩关节囊', ['articular_capsule_of_glenohumeral_joint'], 'shoulder'],
+  [/伸肌总腱|桡侧腕短伸肌|外上髁/, '伸肌总腱（肘外侧）', ['extensor_carpi_radialis_brevis'], 'elbow'],
+  [/屈肌总腱|内上髁/, '屈肌总腱（肘内侧）', ['flexor_carpi_radialis','superficial_head_of_pronator_teres'], 'elbow'],
+  [/正中神经|腕管/, '正中神经、腕管', ['flexor_retinaculum_of_wrist'], 'wrist', 'nerve_median'],
+  [/尺神经/, '尺神经', [], 'elbow', 'nerve_ulnar'],
+  [/桡骨茎突|拇长展肌|拇短伸肌|第一伸肌/, '拇指一侧的肌腱（桡骨茎突处）', ['abductor_pollicis_longus','extensor_pollicis_brevis'], 'wrist'],
+  [/三角纤维软骨|TFCC/i, '三角纤维软骨（腕尺侧）', ['articular_disc_of_distal_radio_ulnar_joint'], 'wrist'],
+  [/舟骨/, '舟骨', ['scaphoid_bone'], 'wrist'],
+  [/臀中肌/, '臀中肌腱', ['gluteus_medius_muscle'], 'hip'],
+  [/大转子|转子.{0,2}滑囊/, '大转子滑囊', ['trochanteric_bursa_of_gluteus_medius_muscle','subcutaneous_trochanteric_bursa'], 'hip'],
+  [/髋臼唇|髋.{0,6}盂唇/, '髋臼唇', ['acetabular_labrum'], 'hip'],
+  [/髋关节.{0,4}积液|髋关节囊/, '髋关节囊', ['articular_capsule_of_hip_joint'], 'hip'],
+  [/梨状肌/, '梨状肌', ['piriformis_muscle'], 'pelvisBack', 'nerve_sciatic'],
+  [/骶髂关节/, '骶髂关节', ['posterior_sacro_iliac_ligament','interosseous_sacro_iliac_ligament'], 'pelvisBack'],
+  [/坐骨神经/, '坐骨神经', [], 'pelvisBack', 'nerve_sciatic'],
+  [/跟腱/, '跟腱', ['calcaneal_tendon'], 'ankle'],
+  [/足底筋膜|跖腱膜/, '足底筋膜', ['plantar_aponeurosis'], 'sole'],
+  [/胫后肌/, '胫后肌腱', ['tibialis_posterior_muscle','tendon_sheath_of_tibialis_posterior_muscle'], 'ankleMed'],
+  [/腓骨.{0,2}(长|短)?.{0,2}肌腱|腓骨肌腱/, '腓骨肌腱', ['common_tendon_sheath_of_fibularis_muscles'], 'ankle'],
+  [/第一跖趾|拇趾/, '大脚趾根', ['first_metatarsal_bone'], 'sole'],
+  [/距骨/, '距骨', ['talus'], 'ankle'],
+  [/跟骨/, '跟骨', ['calcaneus'], 'ankle'],
+  [/股骨/, '股骨（靠膝盖的一端）', ['femur'], 'knee', null, {s:'femur', end:'down', band:.04}],
+  [/胫骨/, '胫骨（靠膝盖的一端）', ['tibia'], 'knee', null, {s:'tibia', end:'up', band:.04}],
+  [/腓骨/, '腓骨', ['fibula'], 'ankle', null, {s:'fibula', end:'down', band:.04}],
+  [/肱骨/, '肱骨（靠肩的一端）', ['humerus'], 'shoulder', null, {s:'humerus', end:'up', band:.04}],
+  [/桡骨/, '桡骨（靠手腕的一端）', ['radius'], 'wrist', null, {s:'radius', end:'down', band:.03}],
+  [/尺骨/, '尺骨（靠手腕的一端）', ['ulna'], 'wrist', null, {s:'ulna', end:'down', band:.03}],
+  [/骶骨/, '骶骨', ['sacrum'], 'pelvisBack'],
+];
+const LOC_GENERIC = new Set(['距骨','跟骨','股骨（靠膝盖的一端）','胫骨（靠膝盖的一端）','腓骨','肱骨（靠肩的一端）','桡骨（靠手腕的一端）','尺骨（靠手腕的一端）','骶骨']);
+// nerve roots: the root that runs past a disc level (posterolateral herniation) and where it is felt
+const ROOT_OF = {l3_l4:'l4', l4_l5:'l5', l5_s1:'s1', c4_c5:'c5', c5_c6:'c6', c6_c7:'c7', c7_t1:'c8'};
+const ROOT_AREA = {l4:'大腿前面、膝盖到小腿内侧', l5:'大腿后外侧、小腿外侧、脚背和大脚趾', s1:'大腿后面、小腿后面、脚底和小脚趾',
+  c5:'肩外侧、上臂外侧', c6:'前臂外侧、拇指和食指', c7:'中指', c8:'小指、无名指和前臂内侧'};
+const NERVE_AREA = {nerve_median:'拇指、食指、中指和无名指的一半', nerve_ulnar:'小指和无名指的一半', nerve_sciatic:'大腿后面、小腿和脚'};
+const LV_COLOR = {important:[0xE0533A,0xB8402C,0xF07A62], check:[0xE0A33A,0xC7862A,0xEFC062,0xB9932F], common:[0x5E86B8,0x7FA2CF,0x46699A]};   // shades so each finding keeps its own legend row
+function sideOf(t){ const l = /左/.test(t), r = /右/.test(t); return l && !r ? 'left' : r && !l ? 'right' : null; }
+function locateReport(text){
+  const all = String(text || ''), out = [], whole = sideOf(all.replace(/左后|右后|左侧神经|右侧神经|向左|向右/g, ''));
+  all.split(/[。；;\n]+/).map(s=>s.trim()).filter(Boolean).forEach(cl=>{
+    const side = sideOf(cl) || whole, parts = cl.split(/[，,]/);
+    const add = (f, re)=>{ const part = re && parts.find(x=>re.test(x)), term = (part && readReport(part)[0]) || readReport(cl)[0], lv = term?.[2] || 'check';
+      const key = f.ids.join() + (f.nerves||[]).join(), dup = out.find(o=>o.key === key);
+      if(dup){ if(!dup.clauses.includes(cl)) dup.clauses.push(cl); if(lvRank(lv) < lvRank(dup.lv)){ dup.lv = lv; dup.term = term; } return; }
+      out.push({...f, key, clauses:[cl], lv, term, side}); };
+    // spinal levels such as L4/5, L5-S1, C5/6
+    let spine = false;
+    for(const m of cl.matchAll(/([CTL])\s*(\d{1,2})\s*[\/\-~～—–、]\s*([CTLS])?\s*(\d{1,2})/gi)){
+      const a = m[1].toLowerCase() + m[2], b = (m[3] || m[1]).toLowerCase() + m[4], disc = `intervertebral_disc_${a}_${b}`;
+      if(!ATLAS.byId[disc]) continue; spine = true;
+      const root = ROOT_OF[`${a}_${b}`], nerve = root && /神经|突出|脱出|游离|狭窄/.test(cl) && NERVE_LIB['nerve_root_' + root] ? 'nerve_root_' + root : null;
+      add({name:`${a.toUpperCase()}/${b.toUpperCase()} 椎间盘`, ids:[disc], cam:a[0] === 'c' ? 'cspine' : 'spine', nerves:nerve ? [nerve] : [], root:nerve ? root : null,
+        pt:nerve ? {s:disc, shift:{ant:-.02, lat:.012}} : disc});
+    }
+    for(const m of cl.matchAll(/([CTL])\s*(\d{1,2})\s*(椎体|椎骨)/gi)){ const v = `vertebra_${m[1].toLowerCase()}${m[2]}`;
+      if(ATLAS.byId[v]){ spine = true; add({name:`${m[1].toUpperCase()}${m[2]} 椎体`, ids:[v], cam:m[1].toLowerCase() === 'c' ? 'cspine' : 'spine', nerves:[], pt:v}); } }
+    if(spine) return;
+    // every specific location word in the clause; a bare bone name only when nothing more specific is there
+    const hits = LOCMAP.filter(([re])=>re.test(cl)), specific = hits.filter(h=>!LOC_GENERIC.has(h[1]));
+    (specific.length ? specific : hits.slice(0, 1)).forEach(([re, name, ids, cam, nerve, pt])=>{
+      const ok = ids.filter(id=>ATLAS.byId[id]); if(!ok.length && !nerve) return;
+      add({name, ids:ok, cam, nerves:nerve ? [nerve] : [], pt:pt || ok[0] || null}, re); });
+  });
+  return out;
+}
+const lvRank = lv=>({important:0, check:1, common:2})[lv] ?? 1;
+const NERVE_REGIONS = {nerve_median:['shoulder','arm_elbow','forearm_hand'], nerve_ulnar:['shoulder','arm_elbow','forearm_hand'], nerve_sciatic:['lumbar_pelvis','hip_thigh','knee_leg','ankle_foot'],
+  nerve_root_l4:['lumbar_pelvis','hip_thigh'], nerve_root_l5:['lumbar_pelvis'], nerve_root_s1:['lumbar_pelvis'], nerve_root_c5:['head_neck','shoulder'], nerve_root_c6:['head_neck','shoulder'], nerve_root_c7:['head_neck','shoulder'], nerve_root_c8:['head_neck','shoulder']};
+const NEIGHBOR = {knee_leg:['hip_thigh'], ankle_foot:['knee_leg'], forearm_hand:['arm_elbow'], arm_elbow:['forearm_hand'], shoulder:['arm_elbow'], hip_thigh:['lumbar_pelvis']};
+function buildReportCond(text){
+  const F = locateReport(text); if(!F.length) return null;
+  const side = F.find(f=>f.side)?.side || 'right', mixed = new Set(F.map(f=>f.side).filter(Boolean)).size > 1;
+  const regions = new Set();
+  F.forEach(f=>{ f.ids.forEach(id=>{ const r = ATLAS.byId[id]?.region; if(r){ regions.add(r); (NEIGHBOR[r]||[]).forEach(x=>regions.add(x)); } }); f.nerves.forEach(n=>(NERVE_REGIONS[n]||[]).forEach(x=>regions.add(x))); });
+  const points = {}, views = {};
+  F.forEach((f, i)=>{ points['f'+i] = f.pt || (f.nerves[0] ? NERVE_LIB[f.nerves[0]].path[Math.floor(NERVE_LIB[f.nerves[0]].path.length / 2)] : f.ids[0]);
+    const [dir, dist] = RV[f.cam] || RV.knee; views['v'+i] = {target:'f'+i, dir, dist}; views['o'+i] = {target:'f'+i, dir, dist:dist * 1.9}; });
+  const shade = {}; F.forEach(f=>{ const k = shade[f.lv] = (shade[f.lv] ?? -1) + 1; f.color = LV_COLOR[f.lv][k % LV_COLOR[f.lv].length]; });
+  const paintOf = (f, glow)=>f.ids.length ? [{ids:f.ids, color:f.color, legend:f.name.replace(/（.*?）/g, ''), glow}] : [];
+  const sceneOf = (list, view, focus)=>({skin:[.02, .3], bones:.85, view,
+    paint:list.flatMap(f=>paintOf(f, f === focus || !focus)),
+    nerves:list.some(f=>f.nerves.length) ? .9 : 0, nerveOnly:[...new Set(list.flatMap(f=>f.nerves))],
+    ...(focus?.nerves.length ? {nerveHot:'f' + F.indexOf(focus), nervePulse:focus.nerves} : {}),
+    labels:(focus ? [focus] : list).map(f=>['f' + F.indexOf(f), f.name, f.nerves.length && !f.ids.length ? 'nerve' : 'lesion'])});
+  const lvChip = f=>`<span class="rlv rt-${f.lv}-c">${RLV[f.lv]}</span>`;
+  const nerveSay = f=>f.root ? `这个位置旁边是 ${f.root.toUpperCase()} 神经根。如果它真的受到刺激，痛或麻会沿着${ROOT_AREA[f.root]}走。你的症状走的是这条路线吗？`
+    : f.nerves[0] && NERVE_AREA[f.nerves[0]] ? `受影响的话，麻木主要在${NERVE_AREA[f.nerves[0]]}。` : '';
+  const tour = [{nav:'总览', title:`报告里有 ${F.length} 处可以在模型上标出来`, sub:'颜色表示要不要担心：红色需要医生重视，黄色要和症状对一对，蓝色很常见，多数不用担心。点下面每一条，看它在身体的哪里。',
+    widget:()=>`<div class="lbp-res">${F.map((f, i)=>`<button type="button" class="lbr rep-go" data-go="${i + 1}"><strong>${esc(f.name)}${f.term ? `：${esc(f.term[1])}` : ''}</strong><small>${esc(f.clauses[0])}</small><span class="lbr-m">${RLV[f.lv]}</span></button>`).join('')}</div>
+      ${mixed ? '<p class="iq-note left">报告里左右两侧都有发现，模型只画了一侧，位置是对的，左右以报告为准。</p>' : ''}
+      <p class="iq-note left">片子上的发现，要和你哪里痛、怎么痛对得上，才可能是痛的来源。</p>`,
+    pro:()=>[['sure','影像异常在无症状人群中常见，需与症状、体征对应后再解释为疼痛来源。'],['exp','定位按报告文字自动匹配到图谱结构，属于示意；神经走行为示意，不是解剖扫描数据。']],
+    scene:()=>sceneOf(F, 'o0', null)}];
+  F.forEach((f, i)=>tour.push({nav:f.name.replace(/（.*?）/g, '').slice(0, 8), title:`${f.name}${f.term ? `：${f.term[1]}` : ''}`, sub:f.term ? f.term[3] : '报告提到了这个位置，具体意义要结合症状和医生的判断。',
+    widget:()=>`<div class="hb-card"><p>${lvChip(f)}</p>${f.clauses.map(c=>`<blockquote class="rep-q">${esc(c)}</blockquote>`).join('')}${nerveSay(f) ? `<p>${esc(nerveSay(f))}</p>` : ''}</div>`,
+    pro:()=>f.root ? [['common', `${f.name}后外侧突出常刺激下一节神经根（${f.root.toUpperCase()}）；极外侧突出则刺激同节段神经根。`]] : [],
+    scene:()=>sceneOf(F, 'v' + i, f)}));
+  return {id:'report', short:'报告定位', name:'检查报告：在模型上看位置', alias:'按报告文字自动标出，只在本机处理', side, bilateral:false,
+    stageTag:`${side === 'left' ? '左侧' : '右侧'} · 报告定位（示意）`, regions:[...regions],
+    roles:{focus:[], lesion:[]}, sets:{}, setStyle:{}, legend:{focus:'', lesion:'', lesionT:''}, points, views,
+    ACU:{}, GOALS:[], TX:[], defaults:{phase:0, tx:{}, acu:{}}, goalScenes:{}, targetScenes:{}, steps:{}, goalsTitle:'', goalsSub:'', escalate:'', tour};
+}
+// the button that opens the 3D view; shown under any report box once something can be located
+function reportLocBtn(text){
+  if(!ATLAS || !String(text || '').trim()) return '';
+  const n = locateReport(text).length;
+  return n ? `<button type="button" class="ghost rep-3d" data-rep3d>在 3D 模型上看位置（${n} 处）</button>` : '';
+}
+document.addEventListener('click', e=>{ const b = e.target.closest('[data-rep3d]'); if(!b) return;
+  const text = b.closest('.ex-sec, #aiBody')?.querySelector('#exRep, #iqRep')?.value || AI.iq?.rep || '';
+  try{ sessionStorage.setItem('pain-report', text); }catch(err){}
+  REPORT_TEXT = text; location.hash = 'report'; });
+let REPORT_TEXT = '';
 
 /* ═════════════ AI: symptom → red flags → candidate causes → generated explainer ═════════════ */
 const REGION_IDS = ['forearm_hand','arm_elbow','shoulder','head_neck','thorax','lumbar_pelvis','hip_thigh','knee_leg','ankle_foot'];
@@ -4872,7 +5025,7 @@ function renderAI(){
         <span><strong>${esc(c.name)}</strong>${c.alias?`<small>${esc(c.alias)}</small>`:''}<i class="fit f-${esc(c.fit)}">${esc(c.fit)}</i>
         <em>${esc(c.why)}</em>${(c.for||[]).length?`<em class="ev ev-y">支持：${(c.for||[]).map(esc).join('；')}</em>`:''}${(c.against||[]).length?`<em class="ev ev-n">不支持或待确认：${(c.against||[]).map(esc).join('；')}</em>`:''}<em>区别：${esc(c.distinguish)}</em>${(c.exams||[]).length?`<em class="ev-x">检查：${c.exams.map(x=>`${esc(x.name)}（${esc(x.use)}${x.why?'：'+esc(x.why):''}）`).join('；')}</em>`:''}${(c.tests||[]).length?`<em>建议检查：${(c.tests||[]).map(esc).join('、')}</em>`:''}${matchRef(c.name)?`<a class="refhit" href="#${matchRef(c.name).id}">有现成的参考讲解：${esc(caseTitle(matchRef(c.name)))} →</a>`:''}</span></label>`).join('')}
         <label class="cand"><input type="radio" name="cand" value="-1" ${AI.pick===-1?'checked':''}><span><strong>使用我的诊断</strong><input type="text" id="aiCustom" placeholder="例如：髌股疼痛综合征" value="${esc(AI.custom)}"></span></label></div>
-      ${(r.report||[]).length ? `<div class="ask"><h3>检查报告和症状对得上吗</h3><ul class="rfit">${r.report.map(f=>`<li><span class="fit-t f-${f.fit==='对得上'?'y':f.fit==='对不上'?'n':'u'}">${esc(f.fit||'不确定')}</span><div><strong>${esc(f.finding)}</strong><p>${esc(f.plain)}</p>${f.why?`<small>${esc(f.why)}</small>`:''}</div></li>`).join('')}</ul></div>` : ''}
+      ${(r.report||[]).length ? `<div class="ask" id="aiRepBox"><h3>检查报告和症状对得上吗</h3><ul class="rfit">${r.report.map(f=>`<li><span class="fit-t f-${f.fit==='对得上'?'y':f.fit==='对不上'?'n':'u'}">${esc(f.fit||'不确定')}</span><div><strong>${esc(f.finding)}</strong><p>${esc(f.plain)}</p>${f.why?`<small>${esc(f.why)}</small>`:''}</div></li>`).join('')}</ul>${reportLocBtn(AI.iq?.rep)}</div>` : ''}
       ${askHtml(r.ask||[])}
       <label class="fld"><span>补充给 AI 的信息（可选）</span><input type="text" id="aiNote" value="${esc(AI.note)}" placeholder="例如：检查发现 Clarke 征阳性"></label>
       <div class="ai-tools"><button type="button" class="ghost" id="aiCopyScreen">复制筛查结果</button>${AI.mode !== 'free' && AI.iq ? '<button type="button" class="ghost" id="aiReedit">回去修改回答</button>' : ''}</div>`;
@@ -5234,11 +5387,12 @@ const iqTest = ()=>`<p class="iq-lead">每个动作都要轻、慢，出现明�
   ${iqRegs().map(r=>{ const T = IREG[r].test; return `<div class="iq-test"><h4>${esc(T.t)}</h4>${T.how?`<p>${esc(T.how)}</p>`:''}${ione('test.'+r, T.o)}</div>`; }).join('')}`;
 const iqBg = ()=>igrp(IQ.act.t, imulti('act', IQ.act.o)) + igrp(IQ.hist.t, imulti('hist', IQ.hist.o));
 const IDID = [['xray','X 光'],['ct','CT'],['mri','核磁'],['us','B 超'],['emg','肌电图'],['blood','抽血'],['dxa','骨密度'],['none','都没做过']];
-const iqExam = ()=>`<p class="iq-lead">做过检查的话，把报告上的“检查所见”和“诊断意见”抄下来或粘贴进来。下面会先用大白话解释报告里的常见词，AI 分析时还会看这些发现和症状对不对得上。</p>
+const iqExam = ()=>{ if(!ATLAS) atlasIndex().then(()=>{ const o = aiBody.querySelector('#iqRepOut'); if(o && AI.stage === 'input') o.innerHTML = reportHtml(AI.iq.rep) + reportLocBtn(AI.iq.rep); }).catch(()=>{});
+  return `<p class="iq-lead">做过检查的话，把报告上的“检查所见”和“诊断意见”抄下来或粘贴进来。下面会先用大白话解释报告里的常见词，AI 分析时还会看这些发现和症状对不对得上。</p>
   ${igrp('做过哪些检查（可多选）', imulti('did', IDID))}
   <label class="fld"><span>检查报告（可选）</span><textarea id="iqRep" rows="5" placeholder="例如：L4/5 椎间盘膨出，L5/S1 椎间盘向左后突出，左侧神经根受压。">${esc(AI.iq.rep)}</textarea></label>
-  <div id="iqRepOut">${reportHtml(AI.iq.rep)}</div>
-  <a class="lbq-x" href="#exam">想了解各种检查能看什么、什么时候值得做？看“检查怎么看”</a>`;
+  <div id="iqRepOut">${reportHtml(AI.iq.rep)}${reportLocBtn(AI.iq.rep)}</div>
+  <a class="lbq-x" href="#exam">想了解各种检查能看什么、什么时候值得做？看“检查怎么看”</a>`; };
 const iqFree = ()=>`<p class="iq-lead">用自己的话说就行，比如“像岔气一样”“骨头里响”“阴天更明显”。可以跳过。</p>
   <label class="fld"><span>补充说明（可选）</span><textarea id="iqFree" rows="4" placeholder="例如：上个月开始跑步，每周 3 次，每次 5 公里">${esc(AI.iq.free)}</textarea></label>`;
 function iqSummary(){
@@ -5361,7 +5515,7 @@ aiBody.addEventListener('change', e=>{
 aiBody.addEventListener('input', e=>{
   if(AI.stage !== 'input') return;
   if(e.target.id === 'iqFree') AI.iq.free = e.target.value;
-  if(e.target.id === 'iqRep'){ AI.iq.rep = e.target.value; const o = aiBody.querySelector('#iqRepOut'); if(o) o.innerHTML = reportHtml(AI.iq.rep); }
+  if(e.target.id === 'iqRep'){ AI.iq.rep = e.target.value; const o = aiBody.querySelector('#iqRepOut'); if(o) o.innerHTML = reportHtml(AI.iq.rep) + reportLocBtn(AI.iq.rep); }
   if(e.target.dataset?.desc) AI.iq.desc[e.target.dataset.desc] = e.target.value;
   if(e.target.id === 'aiSumT' && AI.mode !== 'free'){ AI.iq.summary = e.target.value; AI.iq.edited = true; }
 });
@@ -5487,6 +5641,15 @@ async function route(){
   if(!h || h === 'home'){ show('home'); renderHome(); return; }
   if(h === 'new'){ show('new'); openAI(); return; }
   if(h === 'exam'){ show('exam'); renderExamPage(); return; }
+  if(h === 'report'){
+    show('app'); setLoading('正在读取报告…', 0, '');
+    try{ await atlasIndex(); }catch(err){ setLoading('结构目录读取失败：' + err.message, 0, '请检查网络后刷新页面'); return; }
+    let t = REPORT_TEXT; if(!t){ try{ t = sessionStorage.getItem('pain-report') || ''; }catch(err){} }
+    const c = buildReportCond(t);
+    if(!c){ location.replace('#exam'); return; }
+    if(decodeURIComponent(location.hash.slice(1)) !== 'report') return;
+    COND.report = c; selectCondition('report'); return;
+  }
   if(COND[h]){ show('app'); selectCondition(h); return; }
   if(REF_BY[h]){
     show('app'); setLoading('正在读取病例…', 0, '');

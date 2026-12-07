@@ -276,7 +276,8 @@ kbd{font-family:var(--f-mono);font-size:11px;border:1px solid var(--line);border
 .ask ul{margin:6px 0 0;padding-left:18px;font-size:14px}
 .err{margin:0;color:var(--pain);font-size:14px}
 .ai-foot{gap:10px}
-.ai-foot .ghost{padding:10px 16px}
+.ai-foot .ghost{padding:10px 16px;background:transparent;color:var(--ink);border:1px solid var(--line)}
+.ai-foot .ghost:hover{border-color:var(--accent);color:var(--accent)}
 .back{flex:none;display:inline-flex;align-items:center;gap:6px;font-size:13.5px;color:var(--accent);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:6px 13px}
 .back:hover{border-color:var(--accent)}
 
@@ -471,6 +472,127 @@ svg .abw{fill:none;stroke:color-mix(in srgb,var(--muscle) 40%,var(--panel));stro
 svg .sun{fill:#F2C14E} svg .sunr{stroke:#F2C14E;stroke-width:2.2;stroke-linecap:round}
 svg .fing{fill:none;stroke:var(--fig-skin-s);stroke-width:4;stroke-linecap:round} svg .fing-t{fill:var(--fig-skin);stroke:var(--fig-skin-s);stroke-width:1.4}
 svg .stg1,svg .stg2,svg .stg3{stroke:var(--accent);stroke-width:1.2} svg .stg1{fill:color-mix(in srgb,var(--accent) 10%,var(--panel))} svg .stg2{fill:color-mix(in srgb,var(--accent) 20%,var(--panel))} svg .stg3{fill:color-mix(in srgb,var(--accent) 32%,var(--panel))}
+/* 检查怎么看 */
+.ex-body{display:flex;flex-direction:column;gap:28px;max-width:980px}
+.ex-sec{display:flex;flex-direction:column;gap:12px}
+.ex-sec h2{margin:0;font-size:20px}
+.ex-rules{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:8px;font-size:15px;line-height:1.6}
+.eq-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.eq{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--panel);display:flex;flex-direction:column;gap:6px;font-size:14px;line-height:1.55}
+.eq h3{margin:0 0 2px;font-size:16px}
+.eq p{margin:0} .eq ul{margin:4px 0 0;padding-left:18px}
+.eq-skip{color:var(--warn)} .eq-note{color:var(--muted);font-size:13px}
+.rterms{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.rterms li{border-radius:12px;padding:10px 12px;border:1px solid var(--line);background:var(--panel);display:flex;flex-direction:column;gap:4px}
+.rterms li > div{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.rterms strong{font-size:15px} .rterms p{margin:0;font-size:14px;line-height:1.55}
+.rlv{font-size:12px;padding:2px 8px;border-radius:999px}
+.rt-common .rlv{background:var(--accent-soft);color:var(--accent)}
+.rt-check .rlv{background:var(--warn-soft);color:var(--warn)}
+.rt-important .rlv{background:var(--pain-soft);color:var(--pain)}
+.rt-important{border-color:color-mix(in srgb,var(--pain) 40%,var(--line))}
+.ex-refs{display:flex;flex-direction:column;gap:8px}
+.exr{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:0 14px}
+.exr summary{cursor:pointer;padding:12px 0;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+.exr summary small{color:var(--muted);font-size:13px}
+.exr[open]{padding-bottom:12px}
+.exr .refhit{display:inline-block;margin-top:8px}
+.exr.in-step{margin-top:12px}
+.exrecs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.exrecs li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:start}
+.exrecs strong{font-size:14px} .exrecs small{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+.exrecs p{margin:2px 0 0;font-size:14px;line-height:1.5}
+.exu{font-size:12px;padding:2px 8px;border-radius:999px;white-space:nowrap;margin-top:1px}
+.u-none{background:var(--chip);color:var(--muted)} .u-rule{background:var(--warn-soft);color:var(--warn)}
+.u-conf{background:var(--accent-soft);color:var(--accent)} .u-surg{background:var(--acu-soft);color:var(--acu)}
+.rfit{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.rfit li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;font-size:14px}
+.rfit p{margin:2px 0} .rfit small{color:var(--muted);font-size:12px}
+.fit-t{font-size:12px;padding:2px 8px;border-radius:999px;white-space:nowrap;height:fit-content}
+.fit-t.f-y{background:var(--accent-soft);color:var(--accent)} .fit-t.f-n{background:var(--chip);color:var(--muted)} .fit-t.f-u{background:var(--warn-soft);color:var(--warn)}
+.cand em.ev-x{color:var(--ink)}
+.rep-3d{align-self:flex-start;margin-top:8px;padding:8px 14px;border-color:var(--accent);color:var(--accent);font-weight:500}
+.rep-go{width:100%;text-align:left;cursor:pointer;font:inherit}
+.rep-q{margin:8px 0 0;padding:8px 12px;border-left:3px solid var(--line);color:var(--muted);font-size:14px;background:var(--chip);border-radius:0 8px 8px 0}
+.rt-common-c{background:var(--accent-soft);color:var(--accent)} .rt-check-c{background:var(--warn-soft);color:var(--warn)} .rt-important-c{background:var(--pain-soft);color:var(--pain)}
+/* 引导问诊 */
+.iq-prog{display:flex;flex-direction:column;gap:6px;font-size:12px;color:var(--muted)}
+.iq-steps{display:flex;gap:4px}
+.iq-st{flex:1;height:6px;border:0;border-radius:3px;background:var(--line);padding:0;cursor:pointer}
+.iq-st.done{background:color-mix(in srgb,var(--accent) 45%,var(--line))}
+.iq-st.on{background:var(--accent)}
+.iq-st:disabled{cursor:default}
+.iq-meta{display:flex;justify-content:space-between;align-items:center;gap:10px}
+#aiBody .iq-t{margin:0;font-size:20px;font-weight:600;color:var(--ink)}
+.iq-lead{margin:0;color:var(--muted);font-size:14px;line-height:1.55}
+.iq-g{display:flex;flex-direction:column;gap:8px}
+.iq-g h4,.iq-test h4{margin:0;font-size:14px;font-weight:500}
+.iq-col .opt{padding:7px 12px}
+.iq-o span{display:flex;flex-direction:column;gap:1px}
+.iq-o small{font-size:12px;color:var(--muted)}
+.iq-col{flex-direction:column}
+.iq-col .opt{width:100%}
+.iz-wrap{display:grid;grid-template-columns:230px minmax(0,1fr);gap:20px;align-items:start}
+.iz-map{display:flex;flex-direction:column;align-items:center;gap:8px}
+.izmap{width:100%;max-width:230px;height:auto;touch-action:manipulation}
+.izmap .fig{fill:var(--chip);stroke:var(--line);stroke-width:1.5}
+.izmap .limb{fill:none;stroke:var(--chip);stroke-linecap:round;stroke-linejoin:round}
+.izmap .limb-o{fill:none;stroke:var(--line);stroke-linecap:round;stroke-linejoin:round}
+.izmap .side{font:500 10px var(--f-mono);fill:var(--muted);letter-spacing:.08em}
+.iz-spine{stroke:var(--line);stroke-width:2;stroke-dasharray:3 3;fill:none}
+.iz{cursor:pointer;outline:none}
+.iz-hit{fill:transparent}
+.iz-c{fill:color-mix(in srgb,var(--accent) 10%,transparent);stroke:var(--accent);stroke-width:1.3;stroke-dasharray:2.5 2;transition:fill .12s}
+.iz:hover .iz-c,.iz:focus-visible .iz-c{fill:color-mix(in srgb,var(--accent) 32%,transparent);stroke-dasharray:none}
+.iz.on .iz-c{fill:var(--pain);stroke:var(--pain);stroke-dasharray:none;fill-opacity:.85}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:2px}
+.seg-b{border:0;background:transparent;border-radius:999px;padding:5px 16px;font-size:13px;cursor:pointer;color:var(--muted)}
+.seg-b.on{background:var(--accent);color:var(--accent-ink)}
+.iq-note{font-size:12px;color:var(--muted);text-align:center;margin:0}
+.iq-note.left{text-align:left}
+.iq-picked{font-size:13px;color:var(--pain);font-weight:500;text-align:center}
+.iz-side{display:flex;flex-direction:column;gap:12px;min-width:0}
+.iz-sel{display:flex;flex-direction:column;gap:8px;padding:10px 12px;border:1px solid var(--line);border-radius:12px}
+.iz-h{display:flex;justify-content:space-between;align-items:center}
+.iz-h strong{font-size:15px;font-weight:600;color:var(--pain)}
+.iz-sel > small{font-size:12px;color:var(--muted)}
+.zoom{width:100%;max-width:420px;max-height:360px;height:auto;align-self:center;touch-action:manipulation;background:color-mix(in srgb,var(--chip) 35%,var(--panel));border-radius:10px}
+.zoom .zs{fill:var(--chip);stroke:var(--muted);stroke-width:1.3;stroke-linejoin:round}
+.zoom .zb{fill:color-mix(in srgb,var(--muted) 12%,transparent);stroke:var(--muted);stroke-width:1;stroke-dasharray:3 2}
+.zoom .zl{fill:none;stroke:var(--muted);stroke-width:1;opacity:.7}
+.zoom .zl-d{stroke-dasharray:3 3}
+.zoom .zt{fill:var(--ink);font-weight:600;paint-order:stroke;stroke:var(--panel);stroke-width:3px}
+.zoom .zh{fill:var(--muted);paint-order:stroke;stroke:var(--panel);stroke-width:3px}
+.zoom .iz-c{stroke-width:1.4}
+.zoom .zp-t{fill:var(--pain);font-weight:600;paint-order:stroke;stroke:var(--panel);stroke-width:3px;pointer-events:none}
+.zm-seg{align-self:flex-start}
+.new-main{container-type:inline-size}
+@container (max-width:600px){ .iz-wrap{grid-template-columns:minmax(0,1fr)} .iz-map .izmap{max-width:240px} }
+.zm-picked{margin:0;font-size:13px;color:var(--muted)}
+.zm-picked.on{color:var(--pain);font-weight:500}
+.iq-g.sm h4{font-size:13px;color:var(--muted);font-weight:500}
+.iz-sel .fld input{font-size:14px;padding:8px 10px}
+
+.iq-empty{margin:0;color:var(--muted);font-size:14px;padding:16px;border:1px dashed var(--line);border-radius:12px}
+.iq-none{align-self:flex-start;padding:8px 16px}
+.iq-none.on{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+.nrs{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:4px}
+.nrs-b{position:relative;cursor:pointer}
+.nrs-b input{position:absolute;opacity:0;pointer-events:none}
+.nrs-b span{display:flex;align-items:center;justify-content:center;height:38px;border-radius:8px;border:1px solid var(--line);font:500 14px var(--f-mono);background:color-mix(in srgb,var(--pain) calc(var(--h) * 5%),var(--panel))}
+.nrs-b input:checked + span{border-color:var(--ink);box-shadow:0 0 0 2px var(--ink);background:color-mix(in srgb,var(--pain) calc(var(--h) * 9%),var(--panel))}
+.nrs-b input:focus-visible + span{box-shadow:0 0 0 2px var(--accent)}
+.nrs-l{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
+.iq-test{display:flex;flex-direction:column;gap:8px;padding:12px;border:1px solid var(--line);border-radius:12px}
+.iq-test p{margin:0;font-size:13px;color:var(--muted)}
+.ask-i{display:flex;flex-direction:column;gap:6px;padding:10px 0 4px;border-top:1px solid var(--line)}
+.ask-i small{font-size:12px;color:var(--muted)}
+.ask-q{margin:4px 0;font-size:14px}
+.ask #aiReask{align-self:flex-start;margin-top:6px}
+.ask{display:flex;flex-direction:column;gap:6px}
+.cand em.ev-y{color:var(--accent)} .cand em.ev-n{color:var(--warn)}
+.ai-tools{display:flex;gap:8px;flex-wrap:wrap}
+@media (max-width:640px){ .iz-wrap{grid-template-columns:minmax(0,1fr)} .izmap{max-width:250px} .nrs{gap:3px} .nrs-b span{height:34px;font-size:12px} }
 /* 腰背专区 widgets */
 .lbq{flex-direction:column;flex-wrap:nowrap;gap:6px}
 .lbq .opt{width:100%;padding:7px 12px}
@@ -631,7 +753,12 @@ svg .ap{fill:var(--acu);stroke:var(--panel);stroke-width:1.2}
   <div class="cta-row">
   <a class="cta" href="#new">
     <svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21" fill="currentColor" opacity=".16"/><path d="M15 26.5h8M15 21h14M15 15.5h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="29" cy="28.5" r="4.2" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="m32.2 31.7 3 3" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
-    <span><strong>分析新的症状</strong><small>描述症状 → 筛查危险信号 → 列出可能病因 → 生成七步讲解</small></span>
+    <span><strong>分析新的症状</strong><small>点出痛的位置 → 回答几组选择题 → 筛查危险信号 → 列出可能病因 → 生成七步讲解</small></span>
+    <span class="go" aria-hidden="true">→</span>
+  </a>
+  <a class="cta alt" href="#exam">
+    <svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21" fill="currentColor" opacity=".12"/><rect x="13" y="11" width="18" height="22" rx="2.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M17 18h10M17 23h10M17 28h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <span><strong>检查怎么看</strong><small>X 光、核磁、B 超、肌电图能看什么，什么时候值得做，报告上的词是什么意思</small></span>
     <span class="go" aria-hidden="true">→</span>
   </a>
   <a class="cta alt" href="#body">
@@ -651,27 +778,37 @@ svg .ap{fill:var(--acu);stroke:var(--panel);stroke-width:1.2}
   <p class="fine">典型病症由人工编写，作为讲解和 AI 生成的参考；内容用于辅助讲解，不能替代面诊和诊断。3D 全身图谱：Z-Anatomy（CC BY-SA 4.0）；皮肤：BodyParts3D © DBCLS（CC BY 4.0）。</p>
 </main>
 
+<main class="page" id="examPage" hidden>
+  <nav class="crumb"><a href="#">← 病症目录</a></nav>
+  <header>
+    <div class="kicker">检查怎么看</div>
+    <h1>医院的检查：能看什么、什么时候值得做、报告怎么读</h1>
+    <p class="lede">X 光、CT、核磁、B 超、肌电图、抽血、骨密度，各自能回答什么问题；报告上的常见词是什么意思；每个常见病症要不要做检查。</p>
+  </header>
+  <div id="examBody" class="ex-body"></div>
+</main>
+
 <main class="page" id="newPage" hidden>
   <nav class="crumb"><a href="#">← 病症目录</a></nav>
   <header>
     <div class="kicker">新症状分析</div>
-    <h1 id="aiTitle">描述症状，拆解部位和病因</h1>
-    <p class="lede">AI 先筛查危险信号，再列出可能的病因；你选定后，生成和典型病症一样的七步讲解。生成内容需要治疗师核对，不能替代诊断。调用会使用你自己的 Claude 用量。</p>
+    <h1 id="aiTitle">一步步说清楚：哪里痛、怎么痛</h1>
+    <p class="lede">先在人体图上点出痛的位置，再回答几组选择题，最后把回答整理成一段话，确认后交给 AI：筛查危险信号、列出可能的病因，再生成和典型病症一样的七步讲解。生成内容需要治疗师核对，不能替代诊断。调用会使用你自己的 Claude 用量。</p>
   </header>
   <div class="new-grid">
     <section class="new-main" aria-labelledby="aiTitle">
       <div id="aiBody" class="grp"></div>
-      <div class="sheet-foot ai-foot"><button type="button" id="aiAction">分析症状</button><button type="button" class="ghost" id="aiClose">返回目录</button></div>
+      <div class="sheet-foot ai-foot"><button type="button" id="aiAction">分析症状</button><button type="button" class="ghost" id="aiPrev" hidden>上一步</button><button type="button" class="ghost" id="aiClose">返回目录</button></div>
     </section>
     <aside class="new-side">
-      <h3>描述得越具体，拆解越准</h3>
+      <div id="newTips"><h3>描述得越具体，拆解越准</h3>
       <ul class="checklist">
         <li><b>哪里痛</b>具体位置、哪一侧、范围多大</li>
         <li><b>多久了</b>怎么开始的，有没有外伤</li>
         <li><b>什么时候加重或减轻</b>哪些动作、姿势，早上还是晚上</li>
         <li><b>有没有放射、麻木、无力</b>放射到哪里</li>
         <li><b>其他情况</b>发烧、夜痛、大小便、胸闷等</li>
-      </ul>
+      </ul></div>
       <h3 id="newRefsTitle">典型病症（可直接打开参考讲解）</h3>
       <div class="mini-refs" id="newRefs"></div>
     </aside>
@@ -4174,7 +4311,7 @@ function buildSteps(c){
           : `<p class="empty">这次方案里没有需要自己在家做的项目。</p>`; },
       pro:()=>S.home.pro, scene:()=>S.home.scene},
     {nav:'何时复诊', title:'出现这些情况，请尽快联系我', sub:S.flags.sub,
-      widget:()=>`<ul class="tips warn">${S.flags.items.map(t=>`<li>${ICON_WARN}<span>${t}</span></li>`).join('')}</ul>`,
+      widget:()=>`<ul class="tips warn">${S.flags.items.map(t=>`<li>${ICON_WARN}<span>${t}</span></li>`).join('')}</ul>${EXAM_REF[c.id] ? `<details class="exr in-step"><summary><strong>要不要做检查</strong><small>拍片、核磁、B 超、肌电图……什么时候值得做</small></summary>${examRows(EXAM_REF[c.id])}<a class="refhit" href="#exam">检查怎么看 →</a></details>` : ''}`,
       pro:()=>S.flags.pro, scene:()=>S.flags.scene},
   ];
 }
@@ -4303,6 +4440,271 @@ async function acuCheck(){
 }
 requestAnimationFrame(frame);
 
+/* ═════════════ 检查怎么看：医院常见检查、报告常见词、每个病症要不要做检查 ═════════════ */
+const EQUIP = [
+  {k:'xray', n:'X 光（DR）', see:'骨头：骨折、骨头对位、关节间隙变窄、骨刺、脊柱滑脱、钙化。', miss:'椎间盘、神经、肌肉、韧带、半月板和软骨本身都看不清。',
+    when:['外伤后怀疑骨折（膝、踝按渥太华规则判断要不要拍）','膝关节炎不典型或考虑手术：拍站立负重位','腰椎可能滑脱或不稳：加拍弯腰、后仰的动力位','怀疑肩部钙化'],
+    skip:'排除危险信号后的普通腰痛、颈肩痛，前 6 周拍片不会改变治疗。', note:'辐射很小。'},
+  {k:'ct', n:'CT', see:'骨头细节最清楚：细小或复杂骨折、骨性椎管狭窄、钙化。', miss:'软组织（椎间盘、神经、韧带）不如核磁清楚。',
+    when:['X 光看不清但怀疑骨折','骨科手术前规划','不能做核磁时（如体内有起搏器）'], skip:'只是为了“看看”软组织，一般选核磁。', note:'辐射比 X 光大得多。'},
+  {k:'mri', n:'核磁（MRI）', see:'软组织：椎间盘、神经根、脊髓、韧带、半月板、软骨、肌腱，以及骨头里的水肿。', miss:'不能告诉你“哪个异常在痛”；没有症状的人也常有异常。',
+    when:['手脚无力越来越重，或准备做注射、手术','怀疑肿瘤、感染、马尾综合征（大小便异常）','膝关节卡住伸不直','规范康复 6–12 周仍没有改善'],
+    skip:'普通腰痛、没有卡锁的中老年膝痛，做了常常只是看到和年龄有关的变化。', note:'没有辐射；时间长、较贵；体内有金属要先告诉医生。'},
+  {k:'us', n:'肌骨超声（B 超）', see:'浅层的肌腱、韧带、滑囊、积液、钙化，肩袖撕裂，腕管处神经是否增粗；能边动边看。', miss:'看不到骨头里面和关节深处；结果和操作医生的经验关系很大。',
+    when:['怀疑肩袖撕裂、肌腱病、滑囊炎','准备在超声引导下注射','需要和对侧比较、或作为治疗前后的对照'], skip:'', note:'便宜、没有辐射。'},
+  {k:'emg', n:'肌电图 / 神经传导', see:'神经的功能：哪条神经、在哪里受压、受压有多重。', miss:'看不到结构；发病不到 3 周时可能查不出异常。',
+    when:['手麻、脚麻持续，需要分清是颈腰椎还是手腕、肘部的神经卡压','腕管综合征考虑手术前分轻、中、重'], skip:'只是酸痛、没有麻木无力时用处不大。', note:'针电极会有点不舒服。'},
+  {k:'blood', n:'抽血化验', see:'血常规、CRP、血沉看感染和炎症；HLA-B27 和强直性脊柱炎相关；尿酸和痛风相关；类风湿因子、抗 CCP 抗体和类风湿相关；血糖和冻结肩相关。', miss:'单项轻度异常意义有限，要结合症状。',
+    when:['发烧、夜里持续痛，怀疑感染','年轻人晨僵超过半小时、夜里痛醒，怀疑炎症性腰背痛','关节突然红肿热痛，怀疑痛风'], skip:'', note:''},
+  {k:'dxa', n:'骨密度（双能 X 线）', see:'骨头的密度，用 T 值表示。', miss:'不能看到骨折本身。',
+    when:['老人轻微摔倒后背痛','长期用激素','绝经后女性、65 岁以上'], skip:'', note:'T 值 ≥ -1 正常；-1 到 -2.5 骨量减少；≤ -2.5 骨质疏松。'},
+];
+const EQ_BY = Object.fromEntries(EQUIP.map(e=>[e.k, e]));
+EQ_BY.none = {n:'先不用做检查'}; EQ_BY.block = {n:'诊断性阻滞或注射'}; EQ_BY.abi = {n:'下肢血管检查'};
+const EX_USE = {none:'一般不需要', rule:'用来排除', conf:'用来确认', surg:'注射或手术前'};
+// [检查, 用途, 什么时候, 能回答什么]
+const EXAM_REF = {
+  acute_neck:[['none','none','多数 1–2 周好转','靠症状和体检就能判断'],['xray','rule','车祸、摔倒等外伤后，或 2 周不好转','排除骨折和不稳']],
+  cervical_radiculopathy:[['mri','surg','手臂无力越来越重，或康复 6–12 周无效','看哪一节、哪一侧神经根受压，和麻的手指对不对得上'],['emg','conf','分不清是颈椎还是手腕、肘部的神经卡压时','确定神经受压的位置和程度']],
+  shoulder:[['us','conf','抬手无力，怀疑肩袖撕裂时','看肩袖是部分还是全层撕裂，有没有滑囊炎、钙化'],['xray','conf','怀疑钙化或肩顶关节炎','看钙化和骨刺'],['mri','surg','考虑手术时','看撕裂大小和肌肉质量']],
+  frozen_shoulder:[['xray','rule','诊断时拍一次','排除骨关节炎、钙化；冻结肩的片子通常正常'],['blood','rule','查血糖','冻结肩和糖尿病关系密切']],
+  lateral_elbow:[['none','none','','靠压痛和抗阻翘腕就能判断'],['us','conf','3 个月不好、考虑注射时','看肌腱增厚、撕裂和新生血管']],
+  wrist:[['none','none','','靠握拳尺偏试验就能判断'],['us','conf','诊断不清或准备注射时','看腱鞘增厚、积液，可引导注射']],
+  carpal_tunnel:[['emg','surg','症状持续 2–3 个月以上、考虑手术时','分轻、中、重；重度或手掌肌肉变瘦要考虑手术'],['us','conf','需要快速确认时','看正中神经在腕管处是否增粗']],
+  acute_lbp:[['none','none','6 周内、没有危险信号','拍片不会改变治疗'],['xray','rule','老人轻微摔倒、长期用激素、骨质疏松','排除压缩性骨折'],['dxa','rule','有压缩性骨折风险时','评估骨质疏松']],
+  disc_lbp:[['none','none','','没有症状的人片子上也常见椎间盘退变'],['mri','surg','6–12 周没有改善、症状加重或出现腿部无力','看椎间盘和神经根']],
+  facet_lbp:[['none','none','','片子不能确定小关节是不是痛的来源'],['block','conf','考虑射频治疗前','内侧支诊断性阻滞是目前最可靠的确认方法']],
+  lumbar_radiculopathy:[['mri','rule','出现大小便异常、两腿无力时：立刻做','排除马尾综合征'],['mri','surg','无力加重，或 6 周以上不好转、考虑注射或手术','看哪一节、哪一侧神经根受压，和腿痛路线对不对得上'],['emg','conf','诊断不清时','区分神经根和周围神经的问题']],
+  lumbar_stenosis:[['mri','surg','考虑手术时','看狭窄的节段和程度，要和走路腿麻对得上'],['xray','conf','考虑手术时加拍动力位','看有没有滑脱、不稳'],['abi','rule','走路腿痛、但弯腰坐下也不缓解时','区分血管性跛行']],
+  si_joint:[['none','none','','片子通常正常'],['blood','rule','年轻人晨僵超过半小时、夜里痛醒时','HLA-B27、CRP，排除强直性脊柱炎'],['mri','rule','怀疑炎症时','骶髂关节核磁看骨髓水肿'],['block','conf','诊断不清时','骶髂关节诊断性注射']],
+  chronic_lbp:[['none','none','','反复拍片帮助不大，还可能看到更多“退变”，增加担心']],
+  deep_gluteal:[['mri','rule','先排除腰椎问题','腰椎核磁'],['emg','conf','诊断不清时','帮助确认坐骨神经在臀部受压'],['block','conf','诊断不清时','超声引导下注射']],
+  knee_oa:[['none','none','45 岁以上、活动后痛、晨僵不超过半小时','可以直接诊断，不一定要拍片'],['xray','conf','症状不典型或考虑手术时','拍站立位，看关节间隙和 K-L 分级'],['mri','none','','一般不需要']],
+  meniscus_tear:[['mri','conf','膝关节卡住伸不直、反复打软腿','找移位的碎片（如桶柄样撕裂），这种要考虑手术'],['none','none','中老年、没有卡锁','先康复；核磁常看到撕裂，但不一定是痛的来源'],['xray','rule','50 岁以上','拍站立位，看是否合并骨关节炎']],
+  patellar_tendinopathy:[['none','none','','靠压痛点和单腿下蹲痛就能判断'],['us','conf','需要基线或诊断不清时','看髌腱增厚、低回声和新生血管']],
+  itbs:[['none','none','','靠症状和压痛就能判断'],['mri','rule','不典型时','排除外侧半月板损伤和应力性骨折']],
+  patellofemoral_pain:[['none','none','','影像通常正常'],['xray','rule','有外伤、明显肿胀、卡锁时','排除其他关节内问题']],
+  ankle_sprain:[['xray','rule','按渥太华踝关节规则：踝骨后缘或足外侧骨头压痛、走不了 4 步','排除骨折'],['us','conf','6 周后仍然不稳或痛','看韧带撕裂'],['mri','conf','6 周后仍然痛、反复卡住','看软骨和骨头损伤']],
+  plantar_heel:[['none','none','','靠早上头几步痛和压痛就能判断'],['us','conf','需要基线或诊断不清时','足底筋膜增厚（超过 4 毫米）支持诊断'],['xray','rule','怀疑应力性骨折时','不必为“骨刺”拍片，骨刺和痛关系不大']],
+};
+// 报告常见词：[正则, 名称, 等级, 大白话]  common = 很常见，多数不用担心；check = 要和症状对一对；important = 需要医生重视
+const RTERMS = [
+  [/膨出/, '椎间盘膨出', 'common', '椎间盘整体往外鼓了一点，像轮胎有点瘪。成年人非常常见，很多人并不痛。'],
+  [/突出/, '椎间盘突出', 'check', '一小部分往外凸。凸出的位置和腿或手臂痛、麻的路线对得上，才可能是痛的来源。'],
+  [/脱出|游离/, '椎间盘脱出 / 游离', 'important', '椎间盘内容物顶破外层，甚至掉出一块，可能压到神经；不少也能自己吸收。出现无力或大小便异常要尽快就医。'],
+  [/modic/i, 'Modic 改变', 'check', '椎间盘旁边的椎骨信号改变，和长期腰痛有一定关系，意义还有争议。'],
+  [/退行性变|退变/, '退行性变', 'common', '随年龄出现的磨损，就像头发变白，本身不等于痛的来源。'],
+  [/骨质增生|骨赘|骨刺/, '骨质增生（骨刺）', 'common', '关节或椎骨边缘长出的骨质，是长期受力的适应。中老年很常见，和痛不一定有关。'],
+  [/生理曲度.{0,2}(变直|消失|反弓)|曲度变直/, '生理曲度变直', 'common', '颈椎或腰椎的弯曲变小。很常见，也受拍片时姿势影响，一般不需要“矫正”。'],
+  [/椎管.{0,2}狭窄/, '椎管狭窄', 'check', '神经通道变窄。要看有没有走路腿麻、坐下就好的症状；只有影像没有症状，不需要处理。'],
+  [/滑脱/, '椎体滑脱', 'check', '上下两节椎骨前后错开。Ⅰ 度最常见，多数保守治疗；有神经症状或越来越重要复查。'],
+  [/黄韧带.{0,2}(肥厚|增厚)/, '黄韧带肥厚', 'check', '椎管后方的韧带变厚，会让通道变窄，常和椎管狭窄一起出现。'],
+  [/神经根.{0,4}(受压|压迫)|压迫.{0,6}神经根/, '神经根受压', 'important', '要看受压的是哪一节、哪一侧，和你痛、麻的路线对不对得上。'],
+  [/半月板.{0,16}(?<![IⅠ1])(Ⅰ|I|1)\s*度/, '半月板 Ⅰ 度信号', 'common', '半月板内部的退变，不是撕裂。'],
+  [/半月板.{0,16}(?<![IⅠ])(Ⅱ|II|2)\s*度/, '半月板 Ⅱ 度信号', 'common', '内部退变更明显，但没有裂到表面，不算撕裂。'],
+  [/半月板.{0,16}((Ⅲ|III|3)\s*度|撕裂)/, '半月板撕裂', 'check', '裂到了半月板表面。中老年的退变性撕裂很常见，多数先做康复；关节卡住伸不直才更考虑手术。'],
+  [/积液/, '积液', 'common', '关节或腱鞘里的液体比平时多，说明受了刺激。少量很常见。'],
+  [/骨髓水肿/, '骨髓水肿', 'check', '骨头里面有水肿，提示受力过大或有细微损伤，通常要减少负重一段时间。'],
+  [/软骨.{0,6}(变薄|磨损|缺损|损伤)/, '软骨磨损', 'check', '关节表面的软骨变薄，是骨关节炎的表现。程度和疼痛不完全一致，练肌力依然有效。'],
+  [/(K-?L|Kellgren)/i, 'K-L 分级', 'check', '膝骨关节炎在 X 光上的严重程度，0–4 级。数字和疼痛不完全一致。'],
+  [/肌腱.{0,2}(病|炎|变性|增厚)|腱病/, '肌腱病', 'check', '肌腱长期受力超过承受能力，变厚、结构变乱。需要逐步加量的力量训练，而不是一直休息。'],
+  [/部分.{0,2}撕裂/, '部分撕裂', 'check', '肌腱或韧带没有完全断开，多数先做康复训练。'],
+  [/全层撕裂|完全撕裂|断裂/, '全层撕裂 / 断裂', 'important', '完全断开。年轻人、外伤后、无力明显时，要尽快看骨科。'],
+  [/钙化/, '钙化', 'check', '肌腱里沉积了钙，肩部最常见。有时会突然剧痛，可以做冲击波或超声引导治疗。'],
+  [/滑囊.{0,2}(炎|积液|增厚)/, '滑囊炎', 'check', '关节旁边的“小水袋”受刺激，多由反复摩擦、压迫引起。'],
+  [/压缩性骨折|压缩变形|楔形变/, '压缩性骨折', 'important', '椎体被压扁一些，常见于骨质疏松的老人，需要查骨密度。'],
+  [/骨折/, '骨折', 'important', '骨头断裂。是否需要固定或手术，要听骨科医生的。'],
+  [/(传导速度|传导).{0,6}(减慢|延长|下降)|潜伏期.{0,2}延长/, '神经传导变慢', 'check', '神经在某处受压，信号通过变慢。腕管综合征最常见。'],
+  [/纤颤|正锐波|失神经/, '失神经电位', 'important', '神经受压比较重，肌肉开始“断电”，要尽快和医生讨论是否手术。'],
+  [/正中神经.{0,8}(增粗|肿胀)|横截面积/, '正中神经增粗', 'check', '腕管处神经受压肿胀，支持腕管综合征。'],
+  [/CRP|C\s*反应蛋白|血沉|ESR/i, 'CRP / 血沉', 'check', '炎症指标。明显升高要排除感染或炎症性关节病；轻度升高意义有限。'],
+  [/HLA-?B27/i, 'HLA-B27', 'check', '和强直性脊柱炎相关的基因标记。阳性不等于得病，要结合晨僵、夜间痛等症状。'],
+  [/尿酸/, '尿酸', 'check', '偏高是痛风的危险因素；痛风发作时血尿酸也可能不高。'],
+  [/T\s*值|T-?score/i, '骨密度 T 值', 'check', 'T 值 ≥ -1 正常；-1 到 -2.5 骨量减少；≤ -2.5 骨质疏松。'],
+  [/骨质疏松/, '骨质疏松', 'check', '骨头变脆，轻微外伤也可能骨折，需要医生评估是否用药。'],
+];
+const RLV = {common:'很常见，多数不用担心', check:'要和症状对一对', important:'需要医生重视'};
+// local reading of a pasted report: the terms it mentions, most serious first
+function readReport(text){
+  const t = String(text || ''); if(!t.trim()) return [];
+  const order = {important:0, check:1, common:2}, seen = new Set();
+  return RTERMS.filter(([re, n])=>{ if(!re.test(t) || seen.has(n)) return false; seen.add(n); return true; })
+    .filter(([, n])=>!(n === '骨折' && seen.has('压缩性骨折')))
+    .sort((a, b)=>order[a[2]] - order[b[2]]);
+}
+const reportHtml = (text, empty)=>{ const hits = readReport(text);
+  return hits.length ? `<ul class="rterms">${hits.map(([, n, lv, say])=>`<li class="rt-${lv}"><div><strong>${esc(n)}</strong><span class="rlv">${RLV[lv]}</span></div><p>${esc(say)}</p></li>`).join('')}</ul>
+    <p class="iq-note left">只是解释报告里的常见词。这些发现是不是你痛的原因，要看它们和症状对不对得上。</p>`
+    : (empty || ''); };
+const examRows = rows=>`<ul class="exrecs">${rows.map(([k, use, when, why])=>`<li><span class="exu u-${use}">${EX_USE[use]}</span><div><strong>${esc(EQ_BY[k]?.n || k)}</strong>${when ? `<small>${esc(when)}</small>` : ''}<p>${esc(why)}</p></div></li>`).join('')}</ul>`;
+function renderExamPage(){
+  const el = document.getElementById('examBody'); if(el.dataset.done) return; el.dataset.done = '1';
+  el.innerHTML = `
+  <section class="ex-sec"><h2>先记住三条</h2><ol class="ex-rules">
+    <li><strong>检查要能改变处理，才值得做。</strong>排除危险信号后，多数颈肩腰腿痛前 6 周拍片不会改变治疗。</li>
+    <li><strong>片子上的异常，要和症状对得上才算数。</strong>没有症状的人，核磁上也常见椎间盘膨出、半月板退变、骨刺。</li>
+    <li><strong>先排除危险，再确认诊断，最后才是手术前评估。</strong>不同目的，选的检查不一样。</li></ol></section>
+  <section class="ex-sec"><h2>报告上的词是什么意思</h2><p class="iq-lead">把报告上的“检查所见”和“诊断意见”粘贴进来，下面会解释里面的常见词。只在本机处理，不会上传。</p>
+    <label class="fld"><span>检查报告</span><textarea id="exRep" rows="5" placeholder="例如：L4/5 椎间盘膨出，L5/S1 椎间盘向左后突出，左侧神经根受压。腰椎生理曲度变直，椎体缘骨质增生。"></textarea></label>
+    <div id="exRepOut"></div></section>
+  <section class="ex-sec"><h2>常见检查能看什么</h2><div class="eq-grid">${EQUIP.map(e=>`<article class="eq"><h3>${e.n}</h3>
+    <p><b>看得清：</b>${e.see}</p><p><b>看不清：</b>${e.miss}</p>
+    <div><b>什么时候值得做：</b><ul>${e.when.map(w=>`<li>${w}</li>`).join('')}</ul></div>${e.skip ? `<p class="eq-skip"><b>不太需要：</b>${e.skip}</p>` : ''}${e.note ? `<p class="eq-note">${e.note}</p>` : ''}</article>`).join('')}</div></section>
+  <section class="ex-sec"><h2>按病症查：要不要做检查</h2><div class="ex-refs">${REFS.filter(r=>EXAM_REF[r.id]).map(r=>`<details class="exr"><summary><strong>${esc(caseTitle(r))}</strong><small>${esc(r.hook)}</small></summary>${examRows(EXAM_REF[r.id])}<a class="refhit" href="#${r.id}">打开讲解 →</a></details>`).join('')}</div></section>
+  <p class="fine">依据：NICE NG59（腰痛）、NG226（骨关节炎）；ACR 影像适宜性标准；渥太华踝、膝关节规则；Brinjikji 等 2015 年对无症状人群脊柱核磁的系统综述。内容用于辅助讲解，是否检查请遵医嘱。</p>`;
+  const ta = el.querySelector('#exRep'), out = el.querySelector('#exRepOut');
+  const upd = ()=>{ out.innerHTML = reportHtml(ta.value, ta.value.trim() ? '<p class="iq-note left">没有识别到常见词。可以把完整的“诊断意见”粘贴进来，或在“分析新的症状”里交给 AI 解读。</p>' : '') + reportLocBtn(ta.value); };
+  ta.addEventListener('input', upd);
+  atlasIndex().then(upd).catch(()=>{});
+}
+
+/* ═════════════ 报告定位：把报告里的发现放到 3D 模型上 ═════════════
+   The report is split into clauses; each clause is matched to atlas structures (spinal levels, or a location word),
+   given a severity from RTERMS, and becomes one step of a generated tour. Runs locally; nothing is uploaded. */
+const RV = {   // camera per region: [dir, dist]
+  spine:[{lat:.9, ant:-.6, up:.2}, .32], cspine:[{lat:.9, ant:-.5, up:.15}, .3], knee:[{ant:1, lat:.35, up:.15}, .42], kneeMed:[{lat:-1, ant:.35, up:.3}, .32],
+  kneeLat:[{lat:1, ant:.35, up:.3}, .32], shoulder:[{lat:1, ant:.45, up:.35}, .36], elbow:[{lat:1, ant:.35, up:.1}, .32], wrist:[{ant:1, lat:.25, up:.05}, .26],
+  hip:[{lat:1, ant:.2, up:.1}, .5], pelvisBack:[{ant:-1, lat:.35, up:.15}, .5], ankle:[{lat:1, ant:.3, up:.25}, .3], ankleMed:[{lat:-1, ant:.3, up:.25}, .3],
+  sole:[{up:-1, ant:-.3, lat:.2}, .34], arm:[{ant:1, lat:.5, up:.1}, .9], leg:[{ant:.9, lat:.45, up:.1}, 1.5],
+};
+// [正则, 名称, 结构 id, 镜头, 神经]
+const LOCMAP = [
+  [/内侧半月板/, '内侧半月板', ['medial_meniscus'], 'kneeMed'],
+  [/外侧半月板/, '外侧半月板', ['lateral_meniscus'], 'kneeLat'],
+  [/前交叉韧带/, '前交叉韧带', ['anterior_cruciate_ligament'], 'kneeMed'],
+  [/后交叉韧带/, '后交叉韧带', ['posterior_cruciate_ligament'], 'kneeMed'],
+  [/内侧副韧带/, '内侧副韧带', ['superficial_part_of_tibial_collateral_ligament'], 'kneeMed'],
+  [/距腓前韧带/, '距腓前韧带', ['anterior_talofibular_ligament'], 'ankle'],
+  [/跟腓韧带/, '跟腓韧带', ['calcaneofibular_ligament'], 'ankle'],
+  [/外侧副韧带/, '外侧副韧带', ['fibular_collateral_ligament'], 'kneeLat'],
+  [/髌腱|髌韧带/, '髌腱（图谱未单独建模，标在膝盖骨下方）', ['infrapatellar_fat_pad'], 'knee'],
+  [/髌骨|髌股/, '膝盖骨（髌骨）', ['patella'], 'knee'],
+  [/鹅足/, '鹅足', ['anserine_bursa'], 'kneeMed'],
+  [/髂胫束/, '髂胫束', ['iliotibial_tract'], 'kneeLat'],
+  [/膝.{0,6}积液|关节腔.{0,4}积液|髌上囊/, '膝关节囊', ['articular_capsule_of_knee_joint','suprapatellar_bursa'], 'knee'],
+  [/冈上肌/, '冈上肌腱', ['supraspinatus_muscle'], 'shoulder'],
+  [/冈下肌/, '冈下肌腱', ['infraspinatus_muscle'], 'shoulder'],
+  [/肩胛下肌/, '肩胛下肌腱', ['subscapularis_muscle'], 'shoulder'],
+  [/小圆肌/, '小圆肌', ['teres_minor_muscle'], 'shoulder'],
+  [/肩峰下|三角肌下/, '肩峰下滑囊', ['subacromial_bursa','subdeltoid_bursa'], 'shoulder'],
+  [/肱二头肌长头/, '肱二头肌长头腱', ['long_head_of_biceps_brachii'], 'shoulder'],
+  [/肩锁关节/, '肩锁关节', ['articular_capsule_of_acromioclavicular_joint','acromioclavicular_ligament'], 'shoulder'],
+  [/肩.{0,6}盂唇|关节盂唇/, '肩关节盂唇', ['glenoid_labrum'], 'shoulder'],
+  [/肩关节囊|盂肱关节/, '肩关节囊', ['articular_capsule_of_glenohumeral_joint'], 'shoulder'],
+  [/伸肌总腱|桡侧腕短伸肌|外上髁/, '伸肌总腱（肘外侧）', ['extensor_carpi_radialis_brevis'], 'elbow'],
+  [/屈肌总腱|内上髁/, '屈肌总腱（肘内侧）', ['flexor_carpi_radialis','superficial_head_of_pronator_teres'], 'elbow'],
+  [/正中神经|腕管/, '正中神经、腕管', ['flexor_retinaculum_of_wrist'], 'wrist', 'nerve_median'],
+  [/尺神经/, '尺神经', [], 'elbow', 'nerve_ulnar'],
+  [/桡骨茎突|拇长展肌|拇短伸肌|第一伸肌/, '拇指一侧的肌腱（桡骨茎突处）', ['abductor_pollicis_longus','extensor_pollicis_brevis'], 'wrist'],
+  [/三角纤维软骨|TFCC/i, '三角纤维软骨（腕尺侧）', ['articular_disc_of_distal_radio_ulnar_joint'], 'wrist'],
+  [/舟骨/, '舟骨', ['scaphoid_bone'], 'wrist'],
+  [/臀中肌/, '臀中肌腱', ['gluteus_medius_muscle'], 'hip'],
+  [/大转子|转子.{0,2}滑囊/, '大转子滑囊', ['trochanteric_bursa_of_gluteus_medius_muscle','subcutaneous_trochanteric_bursa'], 'hip'],
+  [/髋臼唇|髋.{0,6}盂唇/, '髋臼唇', ['acetabular_labrum'], 'hip'],
+  [/髋关节.{0,4}积液|髋关节囊/, '髋关节囊', ['articular_capsule_of_hip_joint'], 'hip'],
+  [/梨状肌/, '梨状肌', ['piriformis_muscle'], 'pelvisBack', 'nerve_sciatic'],
+  [/骶髂关节/, '骶髂关节', ['posterior_sacro_iliac_ligament','interosseous_sacro_iliac_ligament'], 'pelvisBack'],
+  [/坐骨神经/, '坐骨神经', [], 'pelvisBack', 'nerve_sciatic'],
+  [/跟腱/, '跟腱', ['calcaneal_tendon'], 'ankle'],
+  [/足底筋膜|跖腱膜/, '足底筋膜', ['plantar_aponeurosis'], 'sole'],
+  [/胫后肌/, '胫后肌腱', ['tibialis_posterior_muscle','tendon_sheath_of_tibialis_posterior_muscle'], 'ankleMed'],
+  [/腓骨.{0,2}(长|短)?.{0,2}肌腱|腓骨肌腱/, '腓骨肌腱', ['common_tendon_sheath_of_fibularis_muscles'], 'ankle'],
+  [/第一跖趾|拇趾/, '大脚趾根', ['first_metatarsal_bone'], 'sole'],
+  [/距骨/, '距骨', ['talus'], 'ankle'],
+  [/跟骨/, '跟骨', ['calcaneus'], 'ankle'],
+  [/股骨/, '股骨（靠膝盖的一端）', ['femur'], 'knee', null, {s:'femur', end:'down', band:.04}],
+  [/胫骨/, '胫骨（靠膝盖的一端）', ['tibia'], 'knee', null, {s:'tibia', end:'up', band:.04}],
+  [/腓骨/, '腓骨', ['fibula'], 'ankle', null, {s:'fibula', end:'down', band:.04}],
+  [/肱骨/, '肱骨（靠肩的一端）', ['humerus'], 'shoulder', null, {s:'humerus', end:'up', band:.04}],
+  [/桡骨/, '桡骨（靠手腕的一端）', ['radius'], 'wrist', null, {s:'radius', end:'down', band:.03}],
+  [/尺骨/, '尺骨（靠手腕的一端）', ['ulna'], 'wrist', null, {s:'ulna', end:'down', band:.03}],
+  [/骶骨/, '骶骨', ['sacrum'], 'pelvisBack'],
+];
+const LOC_GENERIC = new Set(['距骨','跟骨','股骨（靠膝盖的一端）','胫骨（靠膝盖的一端）','腓骨','肱骨（靠肩的一端）','桡骨（靠手腕的一端）','尺骨（靠手腕的一端）','骶骨']);
+// nerve roots: the root that runs past a disc level (posterolateral herniation) and where it is felt
+const ROOT_OF = {l3_l4:'l4', l4_l5:'l5', l5_s1:'s1', c4_c5:'c5', c5_c6:'c6', c6_c7:'c7', c7_t1:'c8'};
+const ROOT_AREA = {l4:'大腿前面、膝盖到小腿内侧', l5:'大腿后外侧、小腿外侧、脚背和大脚趾', s1:'大腿后面、小腿后面、脚底和小脚趾',
+  c5:'肩外侧、上臂外侧', c6:'前臂外侧、拇指和食指', c7:'中指', c8:'小指、无名指和前臂内侧'};
+const NERVE_AREA = {nerve_median:'拇指、食指、中指和无名指的一半', nerve_ulnar:'小指和无名指的一半', nerve_sciatic:'大腿后面、小腿和脚'};
+const LV_COLOR = {important:[0xE0533A,0xB8402C,0xF07A62], check:[0xE0A33A,0xC7862A,0xEFC062,0xB9932F], common:[0x5E86B8,0x7FA2CF,0x46699A]};   // shades so each finding keeps its own legend row
+function sideOf(t){ const l = /左/.test(t), r = /右/.test(t); return l && !r ? 'left' : r && !l ? 'right' : null; }
+function locateReport(text){
+  const all = String(text || ''), out = [], whole = sideOf(all.replace(/左后|右后|左侧神经|右侧神经|向左|向右/g, ''));
+  all.split(/[。；;\n]+/).map(s=>s.trim()).filter(Boolean).forEach(cl=>{
+    const side = sideOf(cl) || whole, parts = cl.split(/[，,]/);
+    const add = (f, re)=>{ const part = re && parts.find(x=>re.test(x)), term = (part && readReport(part)[0]) || readReport(cl)[0], lv = term?.[2] || 'check';
+      const key = f.ids.join() + (f.nerves||[]).join(), dup = out.find(o=>o.key === key);
+      if(dup){ if(!dup.clauses.includes(cl)) dup.clauses.push(cl); if(lvRank(lv) < lvRank(dup.lv)){ dup.lv = lv; dup.term = term; } return; }
+      out.push({...f, key, clauses:[cl], lv, term, side}); };
+    // spinal levels such as L4/5, L5-S1, C5/6
+    let spine = false;
+    for(const m of cl.matchAll(/([CTL])\s*(\d{1,2})\s*[\/\-~～—–、]\s*([CTLS])?\s*(\d{1,2})/gi)){
+      const a = m[1].toLowerCase() + m[2], b = (m[3] || m[1]).toLowerCase() + m[4], disc = `intervertebral_disc_${a}_${b}`;
+      if(!ATLAS.byId[disc]) continue; spine = true;
+      const root = ROOT_OF[`${a}_${b}`], nerve = root && /神经|突出|脱出|游离|狭窄/.test(cl) && NERVE_LIB['nerve_root_' + root] ? 'nerve_root_' + root : null;
+      add({name:`${a.toUpperCase()}/${b.toUpperCase()} 椎间盘`, ids:[disc], cam:a[0] === 'c' ? 'cspine' : 'spine', nerves:nerve ? [nerve] : [], root:nerve ? root : null,
+        pt:nerve ? {s:disc, shift:{ant:-.02, lat:.012}} : disc});
+    }
+    for(const m of cl.matchAll(/([CTL])\s*(\d{1,2})\s*(椎体|椎骨)/gi)){ const v = `vertebra_${m[1].toLowerCase()}${m[2]}`;
+      if(ATLAS.byId[v]){ spine = true; add({name:`${m[1].toUpperCase()}${m[2]} 椎体`, ids:[v], cam:m[1].toLowerCase() === 'c' ? 'cspine' : 'spine', nerves:[], pt:v}); } }
+    if(spine) return;
+    // every specific location word in the clause; a bare bone name only when nothing more specific is there
+    const hits = LOCMAP.filter(([re])=>re.test(cl)), specific = hits.filter(h=>!LOC_GENERIC.has(h[1]));
+    (specific.length ? specific : hits.slice(0, 1)).forEach(([re, name, ids, cam, nerve, pt])=>{
+      const ok = ids.filter(id=>ATLAS.byId[id]); if(!ok.length && !nerve) return;
+      add({name, ids:ok, cam, nerves:nerve ? [nerve] : [], pt:pt || ok[0] || null}, re); });
+  });
+  return out;
+}
+const lvRank = lv=>({important:0, check:1, common:2})[lv] ?? 1;
+const NERVE_REGIONS = {nerve_median:['shoulder','arm_elbow','forearm_hand'], nerve_ulnar:['shoulder','arm_elbow','forearm_hand'], nerve_sciatic:['lumbar_pelvis','hip_thigh','knee_leg','ankle_foot'],
+  nerve_root_l4:['lumbar_pelvis','hip_thigh'], nerve_root_l5:['lumbar_pelvis'], nerve_root_s1:['lumbar_pelvis'], nerve_root_c5:['head_neck','shoulder'], nerve_root_c6:['head_neck','shoulder'], nerve_root_c7:['head_neck','shoulder'], nerve_root_c8:['head_neck','shoulder']};
+const NEIGHBOR = {knee_leg:['hip_thigh'], ankle_foot:['knee_leg'], forearm_hand:['arm_elbow'], arm_elbow:['forearm_hand'], shoulder:['arm_elbow'], hip_thigh:['lumbar_pelvis']};
+function buildReportCond(text){
+  const F = locateReport(text); if(!F.length) return null;
+  const side = F.find(f=>f.side)?.side || 'right', mixed = new Set(F.map(f=>f.side).filter(Boolean)).size > 1;
+  const regions = new Set();
+  F.forEach(f=>{ f.ids.forEach(id=>{ const r = ATLAS.byId[id]?.region; if(r){ regions.add(r); (NEIGHBOR[r]||[]).forEach(x=>regions.add(x)); } }); f.nerves.forEach(n=>(NERVE_REGIONS[n]||[]).forEach(x=>regions.add(x))); });
+  const points = {}, views = {};
+  F.forEach((f, i)=>{ points['f'+i] = f.pt || (f.nerves[0] ? NERVE_LIB[f.nerves[0]].path[Math.floor(NERVE_LIB[f.nerves[0]].path.length / 2)] : f.ids[0]);
+    const [dir, dist] = RV[f.cam] || RV.knee; views['v'+i] = {target:'f'+i, dir, dist}; views['o'+i] = {target:'f'+i, dir, dist:dist * 1.9}; });
+  const shade = {}; F.forEach(f=>{ const k = shade[f.lv] = (shade[f.lv] ?? -1) + 1; f.color = LV_COLOR[f.lv][k % LV_COLOR[f.lv].length]; });
+  const paintOf = (f, glow)=>f.ids.length ? [{ids:f.ids, color:f.color, legend:f.name.replace(/（.*?）/g, ''), glow}] : [];
+  const sceneOf = (list, view, focus)=>({skin:[.02, .3], bones:.85, view,
+    paint:list.flatMap(f=>paintOf(f, f === focus || !focus)),
+    nerves:list.some(f=>f.nerves.length) ? .9 : 0, nerveOnly:[...new Set(list.flatMap(f=>f.nerves))],
+    ...(focus?.nerves.length ? {nerveHot:'f' + F.indexOf(focus), nervePulse:focus.nerves} : {}),
+    labels:(focus ? [focus] : list).map(f=>['f' + F.indexOf(f), f.name, f.nerves.length && !f.ids.length ? 'nerve' : 'lesion'])});
+  const lvChip = f=>`<span class="rlv rt-${f.lv}-c">${RLV[f.lv]}</span>`;
+  const nerveSay = f=>f.root ? `这个位置旁边是 ${f.root.toUpperCase()} 神经根。如果它真的受到刺激，痛或麻会沿着${ROOT_AREA[f.root]}走。你的症状走的是这条路线吗？`
+    : f.nerves[0] && NERVE_AREA[f.nerves[0]] ? `受影响的话，麻木主要在${NERVE_AREA[f.nerves[0]]}。` : '';
+  const tour = [{nav:'总览', title:`报告里有 ${F.length} 处可以在模型上标出来`, sub:'颜色表示要不要担心：红色需要医生重视，黄色要和症状对一对，蓝色很常见，多数不用担心。点下面每一条，看它在身体的哪里。',
+    widget:()=>`<div class="lbp-res">${F.map((f, i)=>`<button type="button" class="lbr rep-go" data-go="${i + 1}"><strong>${esc(f.name)}${f.term ? `：${esc(f.term[1])}` : ''}</strong><small>${esc(f.clauses[0])}</small><span class="lbr-m">${RLV[f.lv]}</span></button>`).join('')}</div>
+      ${mixed ? '<p class="iq-note left">报告里左右两侧都有发现，模型只画了一侧，位置是对的，左右以报告为准。</p>' : ''}
+      <p class="iq-note left">片子上的发现，要和你哪里痛、怎么痛对得上，才可能是痛的来源。</p>`,
+    pro:()=>[['sure','影像异常在无症状人群中常见，需与症状、体征对应后再解释为疼痛来源。'],['exp','定位按报告文字自动匹配到图谱结构，属于示意；神经走行为示意，不是解剖扫描数据。']],
+    scene:()=>sceneOf(F, 'o0', null)}];
+  F.forEach((f, i)=>tour.push({nav:f.name.replace(/（.*?）/g, '').slice(0, 8), title:`${f.name}${f.term ? `：${f.term[1]}` : ''}`, sub:f.term ? f.term[3] : '报告提到了这个位置，具体意义要结合症状和医生的判断。',
+    widget:()=>`<div class="hb-card"><p>${lvChip(f)}</p>${f.clauses.map(c=>`<blockquote class="rep-q">${esc(c)}</blockquote>`).join('')}${nerveSay(f) ? `<p>${esc(nerveSay(f))}</p>` : ''}</div>`,
+    pro:()=>f.root ? [['common', `${f.name}后外侧突出常刺激下一节神经根（${f.root.toUpperCase()}）；极外侧突出则刺激同节段神经根。`]] : [],
+    scene:()=>sceneOf(F, 'v' + i, f)}));
+  return {id:'report', short:'报告定位', name:'检查报告：在模型上看位置', alias:'按报告文字自动标出，只在本机处理', side, bilateral:false,
+    stageTag:`${side === 'left' ? '左侧' : '右侧'} · 报告定位（示意）`, regions:[...regions],
+    roles:{focus:[], lesion:[]}, sets:{}, setStyle:{}, legend:{focus:'', lesion:'', lesionT:''}, points, views,
+    ACU:{}, GOALS:[], TX:[], defaults:{phase:0, tx:{}, acu:{}}, goalScenes:{}, targetScenes:{}, steps:{}, goalsTitle:'', goalsSub:'', escalate:'', tour};
+}
+// the button that opens the 3D view; shown under any report box once something can be located
+function reportLocBtn(text){
+  if(!ATLAS || !String(text || '').trim()) return '';
+  const n = locateReport(text).length;
+  return n ? `<button type="button" class="ghost rep-3d" data-rep3d>在 3D 模型上看位置（${n} 处）</button>` : '';
+}
+document.addEventListener('click', e=>{ const b = e.target.closest('[data-rep3d]'); if(!b) return;
+  const text = b.closest('.ex-sec, #aiBody')?.querySelector('#exRep, #iqRep')?.value || AI.iq?.rep || '';
+  try{ sessionStorage.setItem('pain-report', text); }catch(err){}
+  REPORT_TEXT = text; location.hash = 'report'; });
+let REPORT_TEXT = '';
+
 /* ═════════════ AI: symptom → red flags → candidate causes → generated explainer ═════════════ */
 const REGION_IDS = ['forearm_hand','arm_elbow','shoulder','head_neck','thorax','lumbar_pelvis','hip_thigh','knee_leg','ankle_foot'];
 let ATLAS = null;                                   // {meta, structures, byId}
@@ -4342,19 +4744,25 @@ function copyText(text, btn, label){
     let ok = false; try{ ok = document.execCommand('copy'); }catch(e){} ta.remove(); done(ok); };
   if(navigator.clipboard?.writeText) navigator.clipboard.writeText(text).then(()=>done(true), fallback); else fallback();
 }
-const SCREEN_PROMPT = (text, side)=>`你是康复医学与推拿临床的辅助助手，使用者是康复师或推拿师（不是患者）。根据下面的症状描述完成两件事：
+const SCREEN_PROMPT = (text, side, intake, local)=>`你是康复医学与推拿临床的辅助助手，使用者是康复师或推拿师（不是患者）。根据下面的症状描述完成这几件事：
 1. 危险信号筛查：找出提示骨折、感染、肿瘤、马尾综合征、心脏或血管急症、进行性神经损害等需要转诊或立即就医的线索；没有就返回空数组。
-2. 列出 2–4 个最可能的肌肉骨骼病因，按可能性从高到低排序。
+2. 列出 2–4 个最可能的肌肉骨骼病因，按可能性从高到低排序。每个候选写出支持它的回答和不支持它（或还缺）的信息。
+3. 如果有检查报告：逐条看主要发现，用大白话解释，并判断它和症状、体征对不对得上（对不上的多半是与年龄相关、和疼痛无关的发现）。
+4. 每个候选写 1–3 个真正能改变判断或处理的检查（X 光、CT、核磁、肌骨超声、肌电图、抽血、骨密度等），写明用途（排除|确认|手术前|不需要）和它能回答什么；不需要检查时直接写“不需要”。
+5. 提出 0–3 个最能区分这几个候选的追问。每个问题患者能听懂，给 2–4 个简短选项，并说明它用来区分哪几个候选；已经回答过的不要再问。
+
+症状描述里可能有口语（例如“岔气”“闪了”“筋扭了”），先理解成准确的描述再判断。${intake ? '有结构化问诊时，以问诊里患者逐项选择的结果为准。' : ''}
 
 只输出一个 JSON 对象，不要其他文字：
 {"redFlags":[{"sign":"线索","action":"立即就医|尽快就诊|转诊评估"}],"stop":false,"side":"right|left|unknown",
- "candidates":[{"name":"规范病名","alias":"常见俗称","region":"部位 id","fit":"高|中|低","why":"支持这个判断的要点（一句）","distinguish":"与其他候选的区别要点（一句）","tests":["建议做的体格检查"]}],
- "ask":["还需要追问的问题（0–3 个）"]}
+ "candidates":[{"name":"规范病名","alias":"常见俗称","region":"部位 id","fit":"高|中|低","why":"支持这个判断的要点（一句）","for":["支持它的回答（简短）"],"against":["不支持它或还缺的信息（简短）"],"distinguish":"与其他候选的区别要点（一句）","tests":["建议做的体格检查"],"exams":[{"name":"检查","use":"排除|确认|手术前|不需要","why":"能回答什么（一句）"}]}],
+ "report":[{"finding":"报告里的发现","plain":"大白话解释","fit":"对得上|对不上|不确定","why":"为什么（一句）"}],
+ "ask":[{"q":"追问","opts":["选项1","选项2"],"why":"用来区分哪几个候选"}]}
 region 只能取：${REGION_IDS.join(', ')}。
 存在需要立即就医的危险信号时 stop 为 true。不要引用文献。
 
 患侧（治疗师指定）：${side==='left'?'左侧':side==='right'?'右侧':'未指定'}
-症状描述：
+${intake ? `结构化问诊（患者逐项点选的结果）：\n${JSON.stringify(intake)}\n` : ''}${local?.length ? `按规则初步匹配到的典型病症（仅供参考，可以不采纳）：${local.join('、')}\n` : ''}症状描述：
 <<<
 ${text}
 >>>`;
@@ -4585,16 +4993,20 @@ async function saveToLibrary(c){
 }
 
 /* ── the sheet ── */
-const aiBody = document.getElementById('aiBody'), aiAction = document.getElementById('aiAction');
-let AI = {stage:'input', text:'', side:'unknown', screen:null, pick:0, note:'', custom:'', ctl:null, error:'', progress:0};
+const aiBody = document.getElementById('aiBody'), aiAction = document.getElementById('aiAction'), aiPrev = document.getElementById('aiPrev');
+let AI = {stage:'input', mode:'guided', iq:null, intake:null, local:[], askAns:{}, text:'', side:'unknown', screen:null, pick:0, note:'', custom:'', ctl:null, error:'', progress:0};
 const ERR = {not_granted:'你没有允许这个页面使用 Claude，可以在页面的权限菜单里打开。', sampling_disabled:'当前账号无法使用 Claude。',
   rate_limited:'调用太频繁或已达到用量上限，请稍后再试。', session_expired:'登录已过期，请重新登录 claude.ai。', refused:'Claude 拒绝了这次请求，请调整描述后再试。',
   invalid_json:'返回的内容格式不完整，请再试一次。', prompt_too_large:'内容太长，请缩短症状描述。', cancelled:'已停止。'};
 
 function renderAI(){
   const s = AI.stage; renderNewRefs();
-  if(s==='input'){
-    aiBody.innerHTML = `<label class="fld fld-row"><span>示例症状</span><select id="aiCase"><option value="">（自己输入）</option>${TEST_CASES.map((c,i)=>`<option value="${i}">${i+1}. ${esc(c.k)}</option>`).join('')}</select></label>
+  aiPrev.hidden = true;
+  document.getElementById('newTips').hidden = !(s === 'input' && AI.mode === 'free');
+  if(s==='input' && AI.mode !== 'free') renderIntake();
+  else if(s==='input'){
+    aiBody.innerHTML = `<button type="button" class="lbq-x" data-iqmode="guided">← 改用引导问诊（一步步点选，更准）</button>
+      <label class="fld fld-row"><span>示例症状</span><select id="aiCase"><option value="">（自己输入）</option>${TEST_CASES.map((c,i)=>`<option value="${i}">${i+1}. ${esc(c.k)}</option>`).join('')}</select></label>
       <label class="fld"><span>症状描述</span><textarea id="aiText" rows="7" placeholder="例如：右膝前方痛 3 个月，上下楼梯和久坐后起身时加重，蹲下时疼，没有外伤，不肿。">${esc(AI.text)}</textarea></label>
       <label class="fld fld-row"><span>患侧</span><select id="aiSide"><option value="unknown">由 AI 判断</option><option value="right">右侧</option><option value="left">左侧</option></select></label>
       <details class="imp"><summary>导入已有的病症数据（JSON）</summary><textarea id="aiImport" rows="4" placeholder="粘贴病症 JSON"></textarea></details>`;
@@ -4611,12 +5023,22 @@ function renderAI(){
         ${r.stop?'<label class="ack"><input type="checkbox" id="aiAck"> 已排除或已转诊，仍需要给患者讲解</label>':''}</div>` : '<p class="ok-note">未发现明显的危险信号。</p>'}
       <div class="cands"><h3>可能的病因（按可能性排序）</h3>${(r.candidates||[]).map((c,i)=>`<label class="cand"><input type="radio" name="cand" value="${i}" ${i===AI.pick?'checked':''}>
         <span><strong>${esc(c.name)}</strong>${c.alias?`<small>${esc(c.alias)}</small>`:''}<i class="fit f-${esc(c.fit)}">${esc(c.fit)}</i>
-        <em>${esc(c.why)}</em><em>区别：${esc(c.distinguish)}</em>${(c.tests||[]).length?`<em>建议检查：${(c.tests||[]).map(esc).join('、')}</em>`:''}${matchRef(c.name)?`<a class="refhit" href="#${matchRef(c.name).id}">有现成的参考讲解：${esc(caseTitle(matchRef(c.name)))} →</a>`:''}</span></label>`).join('')}
+        <em>${esc(c.why)}</em>${(c.for||[]).length?`<em class="ev ev-y">支持：${(c.for||[]).map(esc).join('；')}</em>`:''}${(c.against||[]).length?`<em class="ev ev-n">不支持或待确认：${(c.against||[]).map(esc).join('；')}</em>`:''}<em>区别：${esc(c.distinguish)}</em>${(c.exams||[]).length?`<em class="ev-x">检查：${c.exams.map(x=>`${esc(x.name)}（${esc(x.use)}${x.why?'：'+esc(x.why):''}）`).join('；')}</em>`:''}${(c.tests||[]).length?`<em>建议检查：${(c.tests||[]).map(esc).join('、')}</em>`:''}${matchRef(c.name)?`<a class="refhit" href="#${matchRef(c.name).id}">有现成的参考讲解：${esc(caseTitle(matchRef(c.name)))} →</a>`:''}</span></label>`).join('')}
         <label class="cand"><input type="radio" name="cand" value="-1" ${AI.pick===-1?'checked':''}><span><strong>使用我的诊断</strong><input type="text" id="aiCustom" placeholder="例如：髌股疼痛综合征" value="${esc(AI.custom)}"></span></label></div>
-      ${(r.ask||[]).length ? `<div class="ask"><h3>建议追问</h3><ul>${r.ask.map(q=>`<li>${esc(q)}</li>`).join('')}</ul></div>` : ''}
+      ${(r.report||[]).length ? `<div class="ask" id="aiRepBox"><h3>检查报告和症状对得上吗</h3><ul class="rfit">${r.report.map(f=>`<li><span class="fit-t f-${f.fit==='对得上'?'y':f.fit==='对不上'?'n':'u'}">${esc(f.fit||'不确定')}</span><div><strong>${esc(f.finding)}</strong><p>${esc(f.plain)}</p>${f.why?`<small>${esc(f.why)}</small>`:''}</div></li>`).join('')}</ul>${reportLocBtn(AI.iq?.rep)}</div>` : ''}
+      ${askHtml(r.ask||[])}
       <label class="fld"><span>补充给 AI 的信息（可选）</span><input type="text" id="aiNote" value="${esc(AI.note)}" placeholder="例如：检查发现 Clarke 征阳性"></label>
-      <div><button type="button" class="ghost" id="aiCopyScreen">复制筛查结果</button></div>`;
-    aiBody.querySelector('#aiCopyScreen').addEventListener('click', e=>copyText(JSON.stringify({症状:AI.text, 患侧:AI.side, 筛查:AI.screen}, null, 1), e.currentTarget, '复制筛查结果'));
+      <div class="ai-tools"><button type="button" class="ghost" id="aiCopyScreen">复制筛查结果</button>${AI.mode !== 'free' && AI.iq ? '<button type="button" class="ghost" id="aiReedit">回去修改回答</button>' : ''}</div>`;
+    aiBody.querySelector('#aiCopyScreen').addEventListener('click', e=>copyText(JSON.stringify({症状:AI.text, 患侧:AI.side, 问诊:AI.intake||undefined, 筛查:AI.screen}, null, 1), e.currentTarget, '复制筛查结果'));
+    aiBody.querySelector('#aiReedit')?.addEventListener('click', ()=>{ AI.stage = 'input'; AI.iq.page = IPAGES.length - 1; renderAI(); });
+    const reask = aiBody.querySelector('#aiReask');
+    aiBody.querySelectorAll('[data-ask]').forEach(inp=>inp.addEventListener('change', ()=>{ AI.askAns[inp.dataset.ask] = +inp.value; if(reask) reask.disabled = false; }));
+    reask?.addEventListener('click', ()=>{
+      const pairs = Object.entries(AI.askAns).map(([i, j])=>{ const a = r.ask[i]; return a && typeof a === 'object' ? {问:a.q, 答:a.opts?.[j]} : null; }).filter(x=>x?.答);
+      if(!pairs.length) return;
+      const text = `${AI.text}\n追问补充：${pairs.map(p=>`${p.问}——${p.答}`).join('；')}`;
+      aiScreen(text, AI.intake ? {...AI.intake, 追问:[...(AI.intake.追问||[]), ...pairs]} : null, 'pick');
+    });
     aiAction.textContent = '生成讲解'; aiAction.disabled = false;
     const ack = aiBody.querySelector('#aiAck'); if(ack){ aiAction.disabled = !ack.checked; ack.addEventListener('change', ()=>aiAction.disabled = !ack.checked); }
   } else if(s==='error'){
@@ -4628,6 +5050,478 @@ function renderAI(){
         ?? (ta.select(), b.textContent = '已选中，按 Ctrl/⌘+C 复制'); });
   }
 }
+/* ═════════════ 引导问诊：先在身上点出位置，再按部位选答案，最后复述确认 ═════════════
+   Answers live in AI.iq: zones ('knee.R' / 'lowback'), sel (multi-choice keys like 'agg.squat', 'spot.knee.front'),
+   one (single-choice: age, onset, dur, course, radk, 'test.<region>'), nrs. The summary text and a structured
+   object go to the AI; REF_W turns the same answers into a rough local match with the reference cases. */
+// x, y are for the patient's right side in the front view; the left side and the back view are mirrored
+const IZONES = [
+  {id:'head', n:'头', r:'head_neck', f:[100,30], b:[100,30], rr:12},
+  {id:'neck', n:'脖子', r:'head_neck', f:[100,61], b:[100,61], rr:7},
+  {id:'nsh', n:'脖子和肩膀之间', r:'head_neck', b:[82,73], pair:true, rr:7},
+  {id:'shoulder', n:'肩', r:'shoulder', f:[68,88], b:[66,90], pair:true, rr:9},
+  {id:'chest', n:'胸口', r:'thorax', f:[100,108], rr:12},
+  {id:'upback', n:'后背上部', r:'thorax', b:[100,112], rr:12},
+  {id:'uarm', n:'大臂', r:'arm_elbow', f:[61,118], b:[61,118], pair:true, rr:8},
+  {id:'elbow', n:'肘', r:'arm_elbow', f:[55,149], b:[55,149], pair:true, rr:8},
+  {id:'farm', n:'小臂', r:'forearm_hand', f:[50,182], b:[50,182], pair:true, rr:8},
+  {id:'hand', n:'手腕和手', r:'forearm_hand', f:[44,222], b:[44,222], pair:true, rr:10},
+  {id:'lowback', n:'腰', r:'lumbar_pelvis', b:[100,170], rr:13},
+  {id:'sacral', n:'腰带下方', r:'lumbar_pelvis', b:[100,202], rr:8},
+  {id:'buttock', n:'屁股', r:'lumbar_pelvis', b:[83,219], pair:true, rr:10},
+  {id:'groin', n:'大腿根前面', r:'hip_thigh', f:[86,220], pair:true, rr:8},
+  {id:'hipl', n:'胯外侧', r:'hip_thigh', f:[67,210], b:[66,205], pair:true, rr:7},
+  {id:'thigh', n:'大腿', r:'hip_thigh', f:[87,266], b:[87,266], pair:true, rr:10},
+  {id:'knee', n:'膝盖', r:'knee_leg', f:[85,313], b:[85,313], pair:true, rr:10},
+  {id:'leg', n:'小腿', r:'knee_leg', f:[83,358], b:[83,358], pair:true, rr:9},
+  {id:'ankle', n:'脚踝', r:'ankle_foot', f:[80,400], b:[80,400], pair:true, rr:8},
+  {id:'foot', n:'脚', r:'ankle_foot', f:[75,423], b:[75,424], pair:true, rr:8},
+];
+const IZB = Object.fromEntries(IZONES.map(z=>[z.id, z]));
+// close-ups: each area gets a zoomed drawing to tap the exact spot on, labelled in everyday words.
+// Drawings are of the patient's RIGHT side; panels are mirrored for the left. med = which edge of the panel is
+// toward the body's midline (limbs); lr = front/back view of a trunk drawing (labels 你的左/右 at the top corners).
+const ARM_O = `<path class="zs" d="M50 0 C46 50 47 110 49 150 C46 200 55 260 60 290 C56 310 56 330 58 350 L98 350 C100 330 98 310 92 290 C96 260 104 200 101 150 C103 110 104 50 100 0 Z"/>
+  <path class="zs" d="M61 300 C49 312 41 326 39 342 C38 351 47 353 50 345 C53 334 58 325 63 318"/>
+  ${[[58,44],[67,48],[76,47],[85,42]].map(([x, l])=>`<rect class="zs" x="${x}" y="345" width="8" height="${l}" rx="4"/>`).join('')}`;
+const LEG_O = `<path class="zs" d="M42 0 C40 60 50 120 52 150 C50 168 54 180 56 190 C54 240 60 300 64 340 L88 340 C92 300 98 240 96 190 C98 180 102 168 100 150 C102 120 108 60 108 0 Z"/>`;
+const FOOT_O = `<path class="zs" d="M48 0 L82 0 C82 40 84 80 88 100 C110 108 138 116 158 128 C168 134 166 146 152 147 L44 147 C30 147 26 126 36 112 C42 104 46 90 46 60 Z"/>`;
+const SHO_O = `<path class="zs" d="M160 0 L132 0 C131 18 128 32 120 40 C92 46 62 50 44 62 C30 72 25 92 26 120 L28 200 L72 200 L74 128 C80 150 82 175 84 200 L160 200 Z"/>`;
+const TORSO_O = `<path class="zs" d="M28 8 C50 0 100 0 122 8 L126 158 C110 166 40 166 24 158 Z"/>`;
+const HEAD_O = (x)=>`<path class="zs" d="M${x-15} 108 L${x-15} 165 L${x+15} 165 L${x+15} 108 Z"/><ellipse class="zs" cx="${x-41}" cy="72" rx="6" ry="11"/><ellipse class="zs" cx="${x+41}" cy="72" rx="6" ry="11"/><ellipse class="zs" cx="${x}" cy="68" rx="40" ry="50"/>`;
+const ZD = {
+  arm:{panels:[
+    {x:[0,150], t:'手心这面', med:'r', d:`${ARM_O}<path class="zl" d="M55 150 Q75 157 95 150 M60 291 Q76 297 92 291"/><circle class="zb" cx="48" cy="146" r="4"/><circle class="zb" cx="102" cy="146" r="4"/>`},
+    {x:[150,300], t:'手背这面', med:'l', d:`<g transform="translate(300,0) scale(-1,1)">${ARM_O}</g><circle class="zb" cx="225" cy="150" r="5"/><path class="zl" d="M204 346 L242 346"/>`}]},
+  leg:{panels:[
+    {x:[0,150], t:'前面', med:'r', d:`${LEG_O}<ellipse class="zb" cx="76" cy="150" rx="15" ry="18"/><path class="zl" d="M71 168 L73 192 M81 168 L80 192 M54 174 Q76 178 98 174"/>`},
+    {x:[150,300], t:'后面', med:'l', d:`<g transform="translate(300,0) scale(-1,1)">${LEG_O}</g><path class="zl" d="M206 152 Q225 160 244 152 M212 205 Q225 240 222 280 M238 205 Q232 240 230 280"/>`}]},
+  foot:{panels:[
+    {x:[0,170], t:'从外侧看', d:`${FOOT_O}<circle class="zb" cx="74" cy="104" r="7"/><path class="zl" d="M40 60 C38 80 38 96 40 108"/>`},
+    {x:[170,340], t:'从里侧看', d:`<g transform="translate(340,0) scale(-1,1)">${FOOT_O}</g><circle class="zb" cx="266" cy="100" r="7"/>`},
+    {x:[340,440], t:'脚底', d:`<path class="zs" d="M372 146 C360 120 360 92 366 62 C370 36 378 22 392 20 C410 20 420 36 418 62 C416 92 412 122 404 146 C398 156 378 156 372 146 Z"/>${[[377,13,7],[392,10,5],[404,12,4.5],[414,16,4],[422,23,3.5]].map(([x, y, r])=>`<circle class="zs" cx="${x}" cy="${y}" r="${r}"/>`).join('')}`}]},
+  sho:{panels:[
+    {x:[0,160], t:'前面', med:'r', d:`${SHO_O}<path class="zl" d="M120 46 Q86 50 54 60"/>`},
+    {x:[160,320], t:'后面', med:'l', d:`<g transform="translate(320,0) scale(-1,1)">${SHO_O}</g><path class="zb" d="M180 64 L246 58 L206 150 Z M182 74 L262 62"/>`}]},
+  head:{panels:[
+    {x:[0,150], t:'前面', d:`${HEAD_O(75)}<path class="zl" d="M62 64 Q66 60 70 64 M80 64 Q84 60 88 64 M70 96 Q75 99 80 96"/>`},
+    {x:[150,300], t:'后面', d:`${HEAD_O(225)}<path class="zl" d="M190 106 Q225 116 260 106 M225 118 L225 165"/>`}]},
+  torso:{panels:[
+    {x:[0,150], t:'前面', lr:'f', d:`${TORSO_O}<path class="zl" d="M75 16 L75 92 M40 70 Q60 84 75 88 Q90 84 110 70 M36 108 Q75 128 114 108"/>`},
+    {x:[150,300], t:'后面', lr:'b', d:`<g transform="translate(150,0)">${TORSO_O}</g><path class="zl zl-d" d="M225 6 L225 160"/><path class="zb" d="M190 30 L212 26 L206 92 Z M260 30 L238 26 L244 92 Z"/>`}]},
+  backp:{panels:[
+    {x:[0,200], t:'后面', lr:'b', d:`<path class="zs" d="M40 0 L160 0 C164 40 166 70 170 100 C182 150 180 200 162 236 L38 236 C20 200 18 150 30 100 C34 70 36 40 40 0 Z"/>
+      <path class="zl zl-d" d="M100 0 L100 110"/><path class="zl" d="M30 100 Q100 112 170 100"/><path class="zb" d="M84 112 L116 112 L100 164 Z"/>
+      <path class="zl" d="M100 164 L100 236 M100 200 Q70 238 40 222 M100 200 Q130 238 160 222"/>`}]},
+  pelf:{panels:[
+    {x:[0,200], t:'前面', lr:'f', d:`<path class="zs" d="M44 0 L156 0 C160 40 172 70 176 104 L172 220 L108 220 L102 150 L98 150 L92 220 L28 220 L24 104 C28 70 40 40 44 0 Z"/>
+      <path class="zl" d="M52 78 Q72 104 96 140 M148 78 Q128 104 104 140"/><circle class="zb" cx="44" cy="66" r="4"/><circle class="zb" cx="156" cy="66" r="4"/>`}]},
+};
+// spots: [key, 大白话, 专业名（给 AI 和治疗师）, x, y]; ex: extra choices that are not a spot on the drawing
+const ZOOM = {
+  head:{d:'head', views:[[0,10,0,130,125],[1,160,0,130,125]], spots:[['fore','额头','额部',75,34],['temple','太阳穴','颞部',44,58],['jaw','耳朵前面，张嘴、咬东西时痛','颞下颌关节',47,90],['occ','后脑勺下面，连着脖子','枕下区',225,106]]},
+  neck:{d:'head', views:[[0,20,95,110,72],[1,170,95,110,72]], spots:[['front','脖子前面','颈前部',75,138],['mid','脖子后面正中','颈后正中、棘突',225,140],['side','脖子一侧','颈侧、横突旁',245,134]]},
+  nsh:{d:'sho', views:[[1,160,0,160,170]], spots:[['trap','脖子和肩膀之间的那块肌肉','上斜方肌',212,36],['scapup','肩胛骨上角，靠脖子那边','肩胛骨内上角、肩胛提肌止点',186,68]]},
+  shoulder:{d:'sho', views:[[0,0,0,160,200],[1,160,0,160,200]], spots:[['top','肩膀最高处，锁骨外头','肩锁关节',56,57],['front','肩膀前面','肩前部、结节间沟',66,90],['lat','肩膀外侧，胳膊上段外面','三角肌区',32,114],['post','肩膀后面','肩后部',272,92]],
+    ex:[['all','说不清，整个肩膀都痛']]},
+  chest:{d:'torso', views:[[0,0,0,150,165]], spots:[['stern','胸口正中骨头旁边','胸骨旁、肋软骨',66,48],['side','胸口一侧','前胸壁',36,78],['rib','肋骨上','肋骨',104,102]]},
+  upback:{d:'torso', views:[[1,150,0,150,165]], spots:[['scap','肩胛骨上','肩胛骨',198,64],['between','两块肩胛骨之间','肩胛间区、胸椎',225,54],['ribline','沿着肋骨绕一圈','肋间',266,118]]},
+  uarm:{d:'arm', views:[[0,15,-6,120,170],[1,165,-6,120,170]], spots:[['front','上臂前面','上臂前、肱二头肌',75,70],['lat','上臂外侧','上臂外侧、三角肌止点',49,92],['back','上臂后面','上臂后、肱三头肌',225,75]]},
+  elbow:{d:'arm', views:[[0,15,95,120,120],[1,165,95,120,120]], spots:[['lat','肘外侧的骨头突起（大拇指那一侧）','肱骨外上髁',46,146],['front','肘弯里','肘窝',75,160],['med','肘内侧的骨头突起（小拇指那一侧）','肱骨内上髁',104,146],['back','肘尖（后面）','鹰嘴',225,152]]},
+  farm:{d:'arm', views:[[0,15,140,120,170],[1,165,140,120,170]], spots:[['rad','前臂大拇指那一侧','前臂桡侧',51,222],['palm','前臂手心那一面','前臂掌侧、屈肌',78,214],['dors','前臂手背那一面','前臂背侧、伸肌',225,214]]},
+  hand:{d:'arm', views:[[0,15,268,120,136],[1,165,268,120,136]], spots:[['rad','手腕大拇指那一侧','桡骨茎突、第一伸肌间室',53,288],['palm','手腕手心这一面','腕掌侧、腕管',77,304],['uln','手腕小拇指那一侧','腕尺侧、三角纤维软骨复合体',97,288],['thumb','大拇指根','第一腕掌关节',45,330],['fing','手掌或手指','掌指、指间关节',78,372],['dors','手腕手背这一面','腕背',225,300]]},
+  lowback:{d:'backp', views:[[0,0,0,200,140]], spots:[['l','腰的左边','左侧腰部',64,58],['mid','腰正中，脊柱上','腰椎正中',100,55],['r','腰的右边','右侧腰部',136,58]],
+    ex:[['both','两边都痛'],['belt','一圈，像系了腰带']]},
+  sacral:{d:'backp', views:[[0,20,80,160,110]], spots:[['siL','腰带下方左边的小窝','左骶髂关节',84,122],['siR','腰带下方右边的小窝','右骶髂关节',116,122],['coccyx','尾骨（屁股沟上头）','尾骨',100,168]]},
+  buttock:{d:'backp', views:[[0,0,90,200,150]], spots:[['upper','屁股外上方','臀中肌区',150,134],['deep','屁股中间深处','梨状肌、坐骨神经出口',132,178],['sit','坐下时压到的那块骨头','坐骨结节',124,220]]},
+  groin:{d:'pelf', views:[[0,0,40,200,160]], spots:[['groin','大腿根的折痕（腹股沟）','腹股沟、髋关节前方',70,104],['front','大腿根前面','髋前、髂腰肌',60,150]]},
+  hipl:{d:'pelf', views:[[0,0,40,200,160]], spots:[['gt','胯外侧的骨头突起','股骨大转子',27,118]]},
+  thigh:{d:'leg', views:[[0,15,-6,122,142],[1,165,-6,120,142]], spots:[['lat','大腿外侧','大腿外侧、髂胫束',47,70],['front','大腿前面','股四头肌',76,60],['med','大腿内侧','内收肌',102,70],['back','大腿后面','腘绳肌',225,70]]},
+  knee:{d:'leg', views:[[0,15,112,122,112],[1,165,112,120,112]], spots:[['lat','膝盖外侧','膝外侧、髂胫束远端、外侧关节线',51,165],['front','膝盖骨周围','髌骨周围、髌股关节',76,150],['below','膝盖骨正下方','髌腱、髌骨下极',77,184],['med','膝盖内侧的缝','内侧关节线',101,168],['pes','膝盖内侧往下一点','鹅足区',97,200],['back','膝盖后面的窝','腘窝',225,152]],
+    ex:[['all','说不清，整个膝盖都痛']]},
+  leg:{d:'leg', views:[[0,20,196,112,150],[1,170,196,112,150]], spots:[['lat','小腿外侧','小腿外侧、腓骨肌',60,252],['shin','小腿前面靠里的骨头边上','胫骨内侧缘',93,238],['calf','小腿肚（后面）','腓肠肌、比目鱼肌',225,240]]},
+  ankle:{d:'foot', views:[[0,0,0,170,160],[1,170,0,170,160]], spots:[['ach','脚后跟上面那根粗筋','跟腱',40,80],['front','脚踝前面','踝前',100,92],['lat','脚踝外侧骨头的前下方','距腓前韧带',90,121],['med','脚踝内侧骨头周围','内踝、胫后肌腱',262,114]]},
+  foot:{d:'foot', views:[[0,0,0,170,160],[1,170,0,170,160],[2,340,0,100,160]], spots:[['dors','脚背','足背',128,116],['toes','脚趾','足趾',156,138],['bigtoe','大脚趾根','第一跖趾关节',196,138],['heel','脚后跟底下','足跟、足底筋膜起点',390,135],['arch','脚心','足弓、足底筋膜',381,96],['fore','前脚掌','跖骨头',398,46]]},
+};
+const ISIZE = [['pt','一个点，一根手指就能指出来'],['small','一小片，巴掌大小'],['wide','一大片，说不清具体哪里']];
+function zoomSvg(id, side, vi){
+  const Z = ZOOM[id], D = ZD[Z.d], [pi, vx, vy, vw, vh] = Z.views[vi], P = D.panels[pi], flip = side === 'L', on = AI.iq.sel;
+  const k = Math.max(vw / 420, vh / 360), fs = 12 * k,   // k = drawing units per screen pixel at full size
+    [a, b] = P.x, mx = x=>flip ? a + b - x : x;
+  const vx2 = flip ? a + b - vx - vw : vx;     // the crop is mirrored with the panel
+  let s = flip ? `<g transform="translate(${a + b},0) scale(-1,1)">${P.d}</g>` : P.d;
+  const top = vy + fs * 1.3, bot = vy + vh - fs * .5, L = vx2 + 6 * k, R = vx2 + vw - 6 * k;
+  if(P.med){ const medRight = (P.med === 'r') !== flip;
+    s += `<text class="zh" x="${L}" y="${bot}" font-size="${fs}">${medRight ? '← 靠外' : '← 靠里'}</text><text class="zh" x="${R}" y="${bot}" font-size="${fs}" text-anchor="end">${medRight ? '靠里 →' : '靠外 →'}</text>`; }
+  if(P.lr){ const [l, r] = P.lr === 'f' ? ['你的右边', '你的左边'] : ['你的左边', '你的右边'];
+    s += `<text class="zh" x="${L}" y="${top}" font-size="${fs}">${l}</text><text class="zh" x="${R}" y="${top}" font-size="${fs}" text-anchor="end">${r}</text>`; }
+  Z.spots.filter(([,,, x])=>x >= a && x <= b).forEach(([key, t,, x, y])=>{ const sel = on.has(`spot.${id}.${key}`);
+    s += `<g class="iz zp${sel?' on':''}" data-zp="${id}.${key}" tabindex="0" role="button" aria-pressed="${sel}" aria-label="${esc(t)}"><title>${esc(t)}</title><circle class="iz-hit" cx="${mx(x)}" cy="${y}" r="${17 * k}"/><circle class="iz-c" cx="${mx(x)}" cy="${y}" r="${10 * k}"/>${sel ? `<text class="zp-t" x="${mx(x)}" y="${y - 15 * k}" font-size="${fs}" text-anchor="middle">${esc(t.replace(/（.*?）/g, '').split('，')[0])}</text>` : ''}</g>`; });
+  return {svg:s, vb:`${vx2} ${vy} ${vw} ${vh}`};
+}
+const spotView = (Z, x)=>Z.views.findIndex(([pi])=>{ const [a, b] = ZD[Z.d].panels[pi].x; return x >= a && x <= b; });
+function zoomCard(id, ss){
+  const Z = ZOOM[id], D = ZD[Z.d], side = ss.includes('R') ? 'R' : ss.includes('L') ? 'L' : 'M', q = AI.iq;
+  const picked = Z.spots.filter(sp=>ihas(`spot.${id}.${sp[0]}`));
+  if(q.zv[id] === undefined) q.zv[id] = 0;
+  const vi = q.zv[id], z = zoomSvg(id, side, vi);
+  const tabs = Z.views.length > 1 ? `<div class="seg zm-seg">${Z.views.map(([pi], i)=>{ const n = picked.filter(sp=>spotView(Z, sp[3]) === i).length;
+    return `<button type="button" class="seg-b${i===vi?' on':''}" data-zv="${id}.${i}" aria-pressed="${i===vi}">${D.panels[pi].t}${n ? ` · ${n}` : ''}</button>`; }).join('')}</div>` : '';
+  return `<div class="iz-sel" data-card="${id}"><div class="iz-h"><strong>${esc(zoneName(id, ss))}</strong><button type="button" class="lbq-x" data-izrm="${id}">移除</button></div>
+    <small>放大看：在图上点出痛的地方，可以点几处${Z.views.length > 1 ? '，前后都可以看' : ''}${ss.length > 1 ? '（两边差不多，就按右边点）' : ''}</small>
+    ${tabs}<svg class="zoom" viewBox="${z.vb}" role="group" aria-label="${esc(zoneName(id, ss))}放大图">${z.svg}</svg>
+    <p class="zm-picked${picked.length ? ' on' : ''}">${picked.length ? '已点：' + picked.map(sp=>esc(sp[1])).join('、') : '还没点。点图上的虚线圆圈。'}</p>
+    ${Z.ex ? imulti('spot.' + id, Z.ex) : ''}
+    <div class="iq-g sm"><h4>痛的范围</h4>${ione('size.' + id, ISIZE)}</div>
+    <label class="fld"><span>用自己的话说说（可选）</span><input type="text" data-desc="${id}" value="${esc(q.desc[id] || '')}" placeholder="例如：像有根筋扯着；按下去酸；里面一跳一跳的"></label></div>`;
+}
+const UPPER = ['head_neck','shoulder','arm_elbow','forearm_hand'], LOWER = ['lumbar_pelvis','hip_thigh'];
+const IRAD = [
+  {k:'occ', t:'后脑勺', r:['head_neck','shoulder','thorax']},
+  {k:'scap', t:'肩胛骨内侧', r:['head_neck','shoulder','thorax']},
+  {k:'arm', t:'上臂到前臂', r:UPPER},
+  {k:'c6', t:'拇指和食指', r:UPPER},
+  {k:'c7', t:'中指', r:UPPER},
+  {k:'c8', t:'小指和无名指', r:UPPER},
+  {k:'neckup', t:'往上到肩颈', r:['shoulder','arm_elbow','forearm_hand']},
+  {k:'rib', t:'沿肋骨绕到前面', r:['thorax']},
+  {k:'butt', t:'臀部', r:LOWER},
+  {k:'groin', t:'腹股沟', r:LOWER},
+  {k:'thpost', t:'大腿后面', r:LOWER},
+  {k:'thlat', t:'大腿外侧', r:[...LOWER, 'knee_leg']},
+  {k:'thant', t:'大腿前面，到膝', r:LOWER},
+  {k:'l5', t:'小腿外侧到脚背、大脚趾', r:[...LOWER, 'knee_leg']},
+  {k:'s1', t:'小腿后面到脚底、小脚趾', r:[...LOWER, 'knee_leg', 'ankle_foot']},
+  {k:'kneedown', t:'往下到小腿', r:['knee_leg']},
+  {k:'kneeup', t:'往上到大腿', r:['knee_leg']},
+  {k:'legup', t:'往上到小腿', r:['ankle_foot']},
+  {k:'toes', t:'脚趾', r:['ankle_foot']},
+];
+const IQ = {
+  age:{t:'年龄', o:[['u18','18 岁以下'],['18','18–44 岁'],['45','45–64 岁'],['65','65 岁以上']]},
+  onset:{t:'怎么开始的', o:[['inj','受伤后马上开始痛','摔、扭、撞'],['strain','某次用力或动作后开始痛','搬东西、扭身、睡醒后'],['load','运动或干活明显加量后开始痛'],['slow','慢慢出现，说不清从什么时候开始']]},
+  dur:{t:'痛了多久', o:[['d1','不到 1 周'],['d2','1–6 周'],['d3','6 周到 3 个月'],['d4','超过 3 个月']]},
+  course:{t:'最近的变化', o:[['worse','越来越重'],['same','差不多'],['better','在慢慢好转'],['wax','时好时坏，反复发作']]},
+  radk:{t:'会不会窜', o:[['no','不会，就在那几处'],['pain','会，窜着痛'],['numb','会，是麻'],['both','又痛又麻']]},
+  feel:{t:'是什么样的痛（可多选）', o:[['ache','酸胀、隐隐作痛'],['sharp','刺痛','动到某个角度一下很痛'],['deep','深处的钝痛，说不清哪一点'],['stiff','发紧、发僵'],['burn','烧灼感'],['numb','麻、针刺感'],['shock','过电样','沿一条线窜下去']]},
+  time:{t:'一天里什么时候重（可多选）', o:[['am5','早上起床僵，活动几分钟就好'],['am30','早上僵硬超过半小时'],['warm','活动开了反而减轻'],['more','活动越多越痛'],['eve','傍晚、累了以后更重'],['night','夜里会痛醒'],['rest','躺着休息也痛，怎么换姿势都不缓解']]},
+  ease:{t:'怎样会好一点（可多选）', o:[['rest','休息'],['move','活动一下'],['pos','换个姿势'],['heat','热敷'],['none','怎么都不缓解']]},
+  act:{t:'平时（可多选）', o:[['sit','久坐办公'],['labor','体力劳动，常搬重物'],['run','经常跑步'],['jump','跳跃、球类运动'],['gym','健身、力量训练'],['low','很少运动']]},
+  hist:{t:'以前的情况（可多选）', o:[['prior','以前也这样痛过'],['surg','这里做过手术'],['osteo','骨质疏松'],['rheum','类风湿、强直性脊柱炎、痛风等'],['dm','糖尿病'],['preg','怀孕或产后一年内']]},
+};
+// [key, text, level]  now = 立即就医, soon = 尽快就诊
+const IFLAG = [
+  ['trauma','这次是车祸、高处摔下等明显外伤','now'],
+  ['weakprog','麻木或无力越来越重','now'],
+  ['fever','发烧，或全身不舒服、发冷','soon'],
+  ['wt','最近体重不明原因地下降','soon'],
+  ['ca','以前得过肿瘤','soon'],
+  ['nightc','夜里持续痛，怎么换姿势都不缓解','soon'],
+];
+const IREG = {
+  head_neck:{
+    agg:[['bow','低头、看手机久了'],['tilt','仰头'],['turnS','头转向痛的一侧'],['turnO','头转向另一侧'],['desk','久坐电脑前'],['wake','早上睡醒后'],['cough','咳嗽、打喷嚏时']],
+    assoc:[['armnumb','手臂或手指麻'],['grip','手没劲，拿东西容易掉'],['ha','头痛，从后脑开始'],['dizzy','头晕'],['clumsy','手变笨（扣扣子、写字），或走路像踩棉花']],
+    flags:[['vasc','突然剧烈头痛，或伴说话不清、看东西重影、一侧手脚无力','now'],['ntrauma','车祸、摔倒后脖子痛','now'],['mye','双手麻、手变笨，或走路像踩棉花','soon']],
+    test:{s:'头侧屈后仰', t:'轻轻地：头往痛的一侧歪，再稍微往后仰，停 5 秒', how:'只做到有感觉为止，手臂一麻就停。不舒服就跳过。',
+      o:[['arm','手臂或手指的痛、麻加重了'],['neck','只是脖子痛'],['none','没什么感觉'],['skip','没试或不敢试']]}},
+  shoulder:{
+    agg:[['over','抬手过头（晾衣服、拿高处的东西）'],['back','手往后摸背（穿衣、系内衣、摸后口袋）'],['lie','侧躺压到痛的那边'],['lift','提重物'],['throw','投掷、打球、游泳'],['reach','伸手拿远处的东西']],
+    assoc:[['frozen','自己抬不起来，别人帮着抬也抬不上去'],['weak','自己抬不起来，别人帮着能抬上去'],['click','弹响、卡住感'],['unstable','感觉肩膀要脱出来'],['armnumb','手臂或手指麻']],
+    flags:[['card','左肩或左臂痛，伴胸闷、出冷汗、气短','now'],['sdef','摔倒后肩膀变形，或完全动不了','now'],['hot','肩关节红、肿、发热','soon']],
+    test:{s:'侧抬手臂', t:'手臂伸直，从身体侧面慢慢往上抬到头顶', how:'看在哪一段痛。',
+      o:[['arc','抬到一半（肩膀高度附近）最痛，再往上反而好些'],['top','快到头顶时痛'],['all','一抬就痛，抬不高'],['none','不痛'],['skip','没试']]}},
+  arm_elbow:{
+    agg:[['wring','拧毛巾、拧瓶盖'],['liftpal','手心朝下提东西（提水壶、拎包）'],['grip','握手、用力抓握'],['mouse','打字、用鼠标'],['throw','投掷、打球、游泳'],['push','用手撑起身体']],
+    assoc:[['lat','肘外侧骨头突起处一按就痛'],['med','肘内侧骨头突起处一按就痛'],['ulnar','小指和无名指麻'],['rom','肘伸不直，或弯不到底'],['olec','肘后肿起一个包']],
+    flags:[['efx','摔倒后肘部肿、变形或动不了','now'],['ehot','肘部红、肿、发热，伴发烧','soon']],
+    test:{s:'抗阻翘腕', t:'手心朝下握拳，用另一只手压住拳头，再用力往上翘手腕', how:'用中等力气就够了。',
+      o:[['lat','肘外侧痛'],['med','肘内侧痛'],['none','不痛'],['skip','没试']]}},
+  forearm_hand:{
+    agg:[['type','打字、用鼠标'],['wring','拧毛巾、拧瓶盖'],['thumb','抱孩子、大拇指用力（拧、捏）'],['prop','手撑地、推门'],['grip','握手、用力抓握'],['nighth','夜里或早上起床时']],
+    assoc:[['median','拇指、食指、中指麻，夜里会麻醒'],['shake','甩甩手就缓解'],['little','小指麻'],['trigger','手指弹响、卡住'],['lump','腕背鼓起一个包'],['drop','拿东西容易掉']],
+    flags:[['scaph','摔倒手撑地后，拇指根后方的小凹窝一按就痛','soon'],['color','手指发白、发紫、发凉','soon'],['hhot','手或腕红、肿、发热','soon']],
+    test:{s:'双手背相贴', t:'两手手背相贴，手腕弯到底，保持 1 分钟', how:'',
+      o:[['numb','手指麻了（拇指、食指、中指）'],['wpain','手腕痛'],['none','没什么感觉'],['skip','没试']]}},
+  thorax:{
+    agg:[['breath','深呼吸、咳嗽'],['turn','转身'],['slump','久坐、含胸'],['raise','抬手、提东西'],['press','按某一处特别痛']],
+    assoc:[['rash','痛的地方有一条带状的皮疹或水疱'],['ribnumb','沿肋骨一圈麻、烧灼']],
+    flags:[['chest','胸痛伴胸闷、气短、出冷汗','now'],['tear','突然出现撕裂样的胸背痛','now'],['cough','发烧、咳嗽、咳痰','soon']],
+    test:{s:'坐姿转身', t:'坐直，慢慢向左、向右各转身', how:'',
+      o:[['turn','转身时痛'],['breath','深吸气时更痛'],['none','都不痛'],['skip','没试']]}},
+  lumbar_pelvis:{
+    agg:[['flex','弯腰、穿袜子'],['sit','久坐'],['ext','后仰'],['stand','久站、走下坡'],['walk','走一段路腿就酸、麻、沉，坐下或弯腰歇会儿就好'],['roll','翻身、从床上起来'],['cough','咳嗽、打喷嚏时'],['oneleg','单腿站、上下楼梯、上下车']],
+    assoc:[['legnumb','腿麻'],['footweak','脚抬不起来，或踮不起脚'],['buttdeep','坐着时臀部深处痛'],['finger','痛点在腰带下方一侧，一根手指就能指出']],
+    flags:[['cauda','大小便解不出或失禁，会阴、肛门周围麻','now'],['bilat','两条腿都越来越麻、越来越没力气','now'],['fall','老人轻微摔倒后腰背痛','soon'],['steroid','长期用激素','soon']],
+    test:{s:'弯腰和后仰', t:'站着慢慢弯腰摸膝盖，回正后再慢慢往后仰', how:'动作要慢，痛明显就停。',
+      o:[['flex','弯腰更痛'],['ext','后仰更痛'],['both','都痛'],['none','都不痛'],['skip','没试']]}},
+  hip_thigh:{
+    agg:[['sidelie','侧躺压到痛的一侧'],['sock','穿鞋袜、盘腿'],['risen','久坐后站起来'],['stairs','上楼梯、单腿站'],['walkh','走久了'],['squath','深蹲，或把腿抬高（屈髋）']],
+    assoc:[['groinp','痛在腹股沟深处'],['click2','髋里弹响、卡住'],['limp','走路一瘸一拐'],['tro','髋外侧骨头突起处一按就痛']],
+    flags:[['hfx','老人摔倒后髋痛，不能站或走','now'],['child','儿童或青少年髋痛、膝痛，走路一瘸一拐','soon'],['avn','长期用激素或大量饮酒，腹股沟越来越痛','soon']],
+    test:{s:'“4”字试验', t:'仰躺，把痛侧的脚踝放在另一条腿的膝盖上，让膝盖慢慢往下落（像数字“4”）', how:'',
+      o:[['groin','腹股沟痛'],['buttock','臀部或腰带下方痛'],['tight','只是紧'],['none','不痛'],['skip','没试']]}},
+  knee_leg:{
+    agg:[['squat','下蹲'],['down','下楼梯、下坡'],['up','上楼梯'],['rise','久坐后站起来'],['runkm','跑到一定距离就痛'],['jump','跳跃、落地'],['twist','扭转、转身'],['kneel','跪']],
+    assoc:[['swell','膝盖肿'],['lock','卡住，或有时伸不直'],['giveway','打软腿'],['clk','弹响'],['tender','痛点一按就痛']],
+    flags:[['ottawa','受伤后走不了 4 步','now'],['khot','膝盖红、肿、发热，伴发烧','now'],['dvt','小腿肿、发热、按着痛（尤其久坐、手术或长途旅行后）','now'],['pop','受伤时听到“啪”一声，膝盖很快肿起来','soon'],['child2','儿童或青少年膝痛，走路一瘸一拐','soon']],
+    test:{s:'单腿下蹲', t:'扶着东西，单腿慢慢往下蹲一点，对着镜子看膝盖', how:'只蹲到开始有感觉的位置。',
+      o:[['valgus','膝盖往里扣，而且痛'],['kpain','膝盖没往里扣，但痛'],['valgus0','膝盖往里扣，不痛'],['none','稳，不痛'],['skip','没试']]}},
+  ankle_foot:{
+    agg:[['first','早上起床下地头几步最痛'],['standlong','站久、走久'],['run','跑跳'],['tiptoe','踮脚'],['uneven','走不平的路'],['shoes','穿某些鞋时']],
+    assoc:[['swell2','肿'],['ankunst','脚踝不稳，常常崴脚'],['sole','脚底麻、烧灼'],['bigtoe','大脚趾根红肿、剧痛'],['bruise','崴脚后有淤青']],
+    flags:[['ankfx','崴脚后走不了 4 步，或踝骨后缘、足外侧骨头一按就痛','now'],['achr','小腿后面突然像被人踢了一下，之后踮不起脚','now'],['dmfoot','糖尿病，脚上有伤口或红肿','now'],['fhot','脚或踝红、肿、发热','soon']],
+    test:{s:'单脚踮脚 10 次', t:'单脚踮脚尖，连续做 10 次', how:'扶着墙做。',
+      o:[['ok','能做到，不痛'],['tpain','能做，但痛（脚跟、跟腱或足底）'],['cant','做不到'],['skip','没试']]}},
+};
+const IPAGES = [
+  {k:'where', n:'哪里痛', t:'哪里痛？'}, {k:'rad', n:'会不会窜', t:'会窜到别处吗？'}, {k:'flags', n:'危险信号', t:'先看危险信号'},
+  {k:'basic', n:'基本情况', t:'基本情况'}, {k:'feel', n:'什么样的痛', t:'是什么样的痛？'}, {k:'time', n:'什么时候重', t:'什么时候重，怎样会好？'},
+  {k:'agg', n:'哪些动作痛', t:'哪些动作会痛？'}, {k:'assoc', n:'伴随情况', t:'还有这些情况吗？'}, {k:'test', n:'动一动', t:'动一动试试（可跳过）'},
+  {k:'bg', n:'平时和以前', t:'平时和以前'}, {k:'exam', n:'检查结果', t:'做过检查吗？（可跳过）'}, {k:'free', n:'补充', t:'还有想补充的吗？'}, {k:'sum', n:'确认', t:'确认一下'},
+];
+// rough rule match with the reference cases: zone must match, then answers add weight; shown with score ≥ 5
+const REF_W = {
+  acute_neck:{z:['neck','nsh'], w:{'onset.strain':2,'agg.wake':2,'agg.turnS':1,'agg.turnO':1,'dur.d1':1,'dur.d2':1}},
+  cervical_radiculopathy:{z:['neck','nsh','shoulder','uarm'], w:{'rad.c6':3,'rad.c7':2,'rad.c8':2,'rad.arm':2,'assoc.armnumb':2,'test.arm':3,'feel.numb':1,'feel.shock':1}},
+  shoulder:{z:['shoulder','uarm'], w:{'test.arc':3,'agg.over':2,'agg.lie':1,'agg.throw':1,'assoc.weak':1}},
+  frozen_shoulder:{z:['shoulder'], w:{'assoc.frozen':4,'agg.back':1,'time.night':1,'age.45':1,'hist.dm':1,'test.all':1}},
+  lateral_elbow:{z:['elbow','farm'], w:{'size.elbow.pt':1,'spot.elbow.lat':2,'assoc.lat':2,'test.lat':3,'agg.wring':2,'agg.liftpal':2,'agg.grip':1}},
+  wrist:{z:['hand','farm'], w:{'spot.hand.rad':3,'agg.thumb':3,'spot.hand.thumb':1,'hist.preg':1}},
+  carpal_tunnel:{z:['hand','farm'], w:{'assoc.median':3,'test.numb':3,'assoc.shake':2,'rad.c6':1,'feel.numb':1,'assoc.drop':1,'agg.nighth':1,'hist.preg':1,'hist.dm':1}},
+  acute_lbp:{z:['lowback'], w:{'onset.strain':2,'dur.d1':2,'dur.d2':1,'agg.roll':1,'agg.flex':1}},
+  disc_lbp:{z:['lowback'], w:{'agg.flex':2,'agg.sit':2,'test.flex':2,'agg.cough':1,'time.am5':1}},
+  facet_lbp:{z:['lowback'], w:{'agg.ext':2,'agg.stand':2,'test.ext':2,'age.65':1}},
+  lumbar_radiculopathy:{z:['lowback','buttock','sacral'], w:{'rad.l5':3,'rad.s1':3,'assoc.legnumb':2,'assoc.footweak':2,'rad.thpost':1,'agg.cough':1,'feel.shock':1}},
+  lumbar_stenosis:{z:['lowback','buttock'], w:{'agg.walk':4,'age.65':2,'age.45':1,'agg.ext':1,'test.ext':1}},
+  si_joint:{z:['sacral','buttock','lowback'], w:{'size.sacral.pt':1,'assoc.finger':3,'spot.sacral.siR':2,'spot.sacral.siL':2,'agg.oneleg':2,'test.buttock':2,'hist.preg':1}},
+  chronic_lbp:{z:['lowback'], w:{'dur.d4':3,'course.wax':1,'feel.deep':1,'time.eve':1}},
+  deep_gluteal:{z:['buttock'], w:{'assoc.buttdeep':3,'spot.buttock.deep':2,'agg.sit':2,'rad.thpost':1}},
+  knee_oa:{z:['knee'], w:{'age.65':3,'age.45':2,'time.am5':2,'spot.knee.med':1,'agg.down':1,'agg.up':1,'dur.d4':1,'onset.slow':1}},
+  meniscus_tear:{z:['knee'], w:{'assoc.lock':3,'spot.knee.med':2,'agg.twist':2,'agg.squat':1,'assoc.swell':1}},
+  patellar_tendinopathy:{z:['knee'], w:{'size.knee.pt':1,'spot.knee.below':3,'agg.jump':3,'act.jump':1,'time.warm':1}},
+  itbs:{z:['knee','thigh'], w:{'spot.knee.lat':3,'agg.runkm':3,'act.run':1,'agg.down':1,'spot.thigh.lat':1}},
+  patellofemoral_pain:{z:['knee'], w:{'size.knee.wide':1,'spot.knee.front':3,'agg.squat':2,'agg.rise':2,'agg.down':1,'agg.up':1,'test.valgus':1,'age.u18':1,'age.18':1}},
+  ankle_sprain:{z:['ankle','foot'], w:{'onset.inj':3,'spot.ankle.lat':3,'assoc.bruise':2,'assoc.swell2':1,'assoc.ankunst':1}},
+  plantar_heel:{z:['foot','ankle'], w:{'size.foot.pt':1,'agg.first':4,'spot.foot.heel':3,'agg.standlong':1}},
+};
+let ILBL = null;
+function ilabel(key){
+  if(!ILBL){ ILBL = {};
+    Object.entries(IQ).forEach(([q, d])=>d.o.forEach(([k, t])=>ILBL[`${q}.${k}`] = t));
+    Object.entries(ZOOM).forEach(([z, Z])=>[...Z.spots, ...(Z.ex||[])].forEach(([k, t])=>ILBL[`spot.${z}.${k}`] = t));
+    ISIZE.forEach(([k, t])=>ILBL['size.'+k] = t);
+    IDID.forEach(([k, t])=>ILBL['did.'+k] = t);
+    IRAD.forEach(r=>ILBL['rad.'+r.k] = r.t);
+    IFLAG.forEach(([k, t])=>ILBL['flag.'+k] = t);
+    Object.entries(IREG).forEach(([reg, R])=>{ R.agg.forEach(([k, t])=>ILBL['agg.'+k] = t); R.assoc.forEach(([k, t])=>ILBL['assoc.'+k] = t);
+      R.flags.forEach(([k, t])=>ILBL['flag.'+k] = t); R.test.o.forEach(([k, t])=>{ ILBL[`test.${reg}.${k}`] = t; ILBL['test.'+k] = t; }); });
+  }
+  return ILBL[key] || key;
+}
+const iqFlagLv = k=>[...IFLAG, ...Object.values(IREG).flatMap(R=>R.flags)].find(f=>'flag.'+f[0]===k)?.[2];
+const iqNew = ()=>({page:0, max:0, view:'f', zones:[], sel:new Set(), one:{}, desc:{}, zv:{}, rep:'', nrs:{now:-1, worst:-1}, noflag:false, free:'', summary:'', edited:false, sideSet:false});
+const iqRegs = ()=>[...new Set(AI.iq.zones.map(k=>IZB[k.split('.')[0]].r))];
+const ihas = k=>AI.iq.sel.has(k);
+const ipick = p=>[...AI.iq.sel].filter(k=>k.startsWith(p+'.')).map(ilabel);
+const ione1 = q=>AI.iq.one[q] ? ilabel(`${q}.${AI.iq.one[q]}`) : '';
+const iopt = (key, t, sub, on, name)=>`<label class="opt iq-o"><input type="${name?'radio':'checkbox'}" ${name?`name="${name}"`:''} data-ik="${key}" ${on?'checked':''}><span>${esc(t)}${sub?`<small>${esc(sub)}</small>`:''}</span></label>`;
+const imulti = (q, opts, col)=>`<div class="opts iq-opts${col?' iq-col':''}">${opts.map(([k, t, sub])=>iopt(`m:${q}.${k}`, t, sub, ihas(`${q}.${k}`))).join('')}</div>`;
+const ione = (q, opts, col)=>`<div class="opts iq-opts${col?' iq-col':''}">${opts.map(([k, t, sub])=>iopt(`o:${q}:${k}`, t, sub, AI.iq.one[q]===k, 'iq-'+q.replace('.','-'))).join('')}</div>`;
+const igrp = (t, body)=>`<div class="iq-g"><h4>${t}</h4>${body}</div>`;
+const zoneName = (id, sides)=>{ const z = IZB[id]; return !z.pair ? z.n : (sides.length > 1 ? '双侧' : sides[0]==='R' ? '右' : '左') + z.n; };
+function iqByZone(){ const by = {}; AI.iq.zones.forEach(key=>{ const [id, sd] = key.split('.'); (by[id] = by[id] || []).push(sd); }); return by; }
+function iqSide(){
+  const s = new Set(AI.iq.zones.map(z=>z.split('.')[1]).filter(Boolean));
+  if(ihas('spot.lowback.r') || ihas('spot.sacral.siR')) s.add('R');
+  if(ihas('spot.lowback.l') || ihas('spot.sacral.siL')) s.add('L');
+  return s.size === 1 ? (s.has('R') ? 'right' : 'left') : 'unknown';
+}
+function izSvg(v){
+  const on = new Set(AI.iq.zones);
+  let s = v === 'f' ? BODY_SVG : BODY_SVG.replace('>右<', '>@<').replace('>左<', '>右<').replace('>@<', '>左<') + '<path class="iz-spine" d="M100 78 V206"/>';
+  IZONES.forEach(z=>{ const p = z[v]; if(!p) return;
+    (z.pair ? ['R','L'] : ['M']).forEach(sd=>{
+      const x = sd === 'M' ? p[0] : ((sd === 'R') === (v === 'f') ? p[0] : 200 - p[0]), key = z.pair ? `${z.id}.${sd}` : z.id, sel = on.has(key);
+      const nm = (sd === 'R' ? '右' : sd === 'L' ? '左' : '') + z.n;
+      s += `<g class="iz${sel?' on':''}" data-z="${key}" tabindex="0" role="button" aria-pressed="${sel}" aria-label="${nm}"><title>${nm}</title><circle class="iz-hit" cx="${x}" cy="${p[1]}" r="${z.rr+4}"/><circle class="iz-c" cx="${x}" cy="${p[1]}" r="${z.rr}"/></g>`;
+    }); });
+  return s;
+}
+function iqWhere(){
+  const q = AI.iq, v = q.view, by = iqByZone();
+  return `<p class="iq-lead">在人体图上点出痛的地方，可以点好几处，点错了再点一下取消。正面、背面都可以点。</p>
+  <div class="iz-wrap">
+    <div class="iz-map"><div class="seg">${[['f','正面'],['b','背面']].map(([k, n])=>`<button type="button" class="seg-b${v===k?' on':''}" data-izv="${k}" aria-pressed="${v===k}">${n}</button>`).join('')}</div>
+      <svg viewBox="0 0 200 446" class="izmap" role="group" aria-label="人体${v==='f'?'正面':'背面'}：点选痛的位置">${izSvg(v)}</svg>
+      <small class="iq-note">${v==='f'?'正面：图的左边是你的右边':'背面：图的右边是你的右边'}</small>
+      ${Object.keys(by).length ? `<small class="iq-picked">已选：${Object.entries(by).map(([id, ss])=>esc(zoneName(id, ss))).join('、')}</small>` : ''}</div>
+    <div class="iz-side">${Object.keys(by).length ? Object.entries(by).map(([id, ss])=>zoomCard(id, ss)).join('')
+      : '<p class="iq-empty">还没有选。点人体图上的圆圈，这里会出现那个部位的放大图，让你点得更准。</p>'}</div>
+  </div>
+  <button type="button" class="lbq-x" data-iqmode="free">不想一步步选？直接写一段描述</button>`;
+}
+function iqRad(){
+  const regs = iqRegs(), opts = IRAD.filter(r=>r.r.some(x=>regs.includes(x))), k = AI.iq.one.radk;
+  return `<p class="iq-lead">痛或麻会不会沿着一条线，窜到别的地方？这能帮助判断是不是神经受到了刺激。</p>
+  ${ione('radk', IQ.radk.o)}
+  ${k && k !== 'no' && opts.length ? igrp('窜到哪里（可多选）', imulti('rad', opts.map(r=>[r.k, r.t]))) : ''}`;
+}
+function iqFlags(){
+  const list = [...IFLAG, ...iqRegs().flatMap(r=>IREG[r].flags)], now = list.some(([k,, lv])=>lv === 'now' && ihas('flag.'+k));
+  const grp = (lv, t)=>igrp(t, `<div class="opts iq-opts iq-col">${list.filter(f=>f[2] === lv).map(([k, txt])=>iopt(`m:flag.${k}`, txt, '', ihas('flag.'+k))).join('')}</div>`);
+  return `<p class="iq-lead">先排除需要尽快就医的情况。大多数人都没有，没有就点“以上都没有”。</p>
+  <button type="button" class="ghost iq-none${AI.iq.noflag?' on':''}" data-noflag aria-pressed="${AI.iq.noflag}">${AI.iq.noflag?'✓ ':''}以上都没有</button>
+  ${now ? '<div class="flags stop"><strong>选中的情况需要立即就医，请先去急诊或尽快就诊</strong><span>治疗师可以继续完成问诊，用于记录和讲解。</span></div>' : ''}
+  ${grp('now', '有这些，需要立即就医')}${grp('soon', '有这些，需要尽快就诊')}`;
+}
+const iqBasic = ()=>['age','onset','dur','course'].map(k=>igrp(IQ[k].t, ione(k, IQ[k].o))).join('');
+const inrs = (k, t)=>igrp(t, `<div class="nrs" role="radiogroup" aria-label="${t}">${[...Array(11).keys()].map(i=>`<label class="nrs-b" style="--h:${i}"><input type="radio" name="nrs-${k}" data-ik="n:${k}:${i}" ${AI.iq.nrs[k]===i?'checked':''} aria-label="${i} 分"><span>${i}</span></label>`).join('')}</div>
+  <div class="nrs-l"><span>0 不痛</span><span>5 中等</span><span>10 能想象的最痛</span></div>`);
+const iqFeel = ()=>igrp(IQ.feel.t, imulti('feel', IQ.feel.o)) + inrs('now', '平时大概几分') + inrs('worst', '最近一周最痛时几分');
+const iqTime = ()=>igrp(IQ.time.t, imulti('time', IQ.time.o)) + igrp(IQ.ease.t, imulti('ease', IQ.ease.o));
+const iqRegList = (key, title)=>{ const regs = iqRegs(); return regs.map(r=>igrp(regs.length > 1 ? `${REGION_ZH[r]}：${title}` : title, imulti(key, IREG[r][key]))).join(''); };
+const iqAgg = ()=>`<p class="iq-lead">选出会让痛加重的动作或姿势，这是区分病因最有用的信息。</p>${iqRegList('agg', '哪些动作或姿势会更痛（可多选）')}`;
+const iqAssoc = ()=>iqRegList('assoc', '有没有这些情况（可多选）');
+const iqTest = ()=>`<p class="iq-lead">每个动作都要轻、慢，出现明显的痛就停。不方便做就选“没试”或直接下一步。</p>
+  ${iqRegs().map(r=>{ const T = IREG[r].test; return `<div class="iq-test"><h4>${esc(T.t)}</h4>${T.how?`<p>${esc(T.how)}</p>`:''}${ione('test.'+r, T.o)}</div>`; }).join('')}`;
+const iqBg = ()=>igrp(IQ.act.t, imulti('act', IQ.act.o)) + igrp(IQ.hist.t, imulti('hist', IQ.hist.o));
+const IDID = [['xray','X 光'],['ct','CT'],['mri','核磁'],['us','B 超'],['emg','肌电图'],['blood','抽血'],['dxa','骨密度'],['none','都没做过']];
+const iqExam = ()=>{ if(!ATLAS) atlasIndex().then(()=>{ const o = aiBody.querySelector('#iqRepOut'); if(o && AI.stage === 'input') o.innerHTML = reportHtml(AI.iq.rep) + reportLocBtn(AI.iq.rep); }).catch(()=>{});
+  return `<p class="iq-lead">做过检查的话，把报告上的“检查所见”和“诊断意见”抄下来或粘贴进来。下面会先用大白话解释报告里的常见词，AI 分析时还会看这些发现和症状对不对得上。</p>
+  ${igrp('做过哪些检查（可多选）', imulti('did', IDID))}
+  <label class="fld"><span>检查报告（可选）</span><textarea id="iqRep" rows="5" placeholder="例如：L4/5 椎间盘膨出，L5/S1 椎间盘向左后突出，左侧神经根受压。">${esc(AI.iq.rep)}</textarea></label>
+  <div id="iqRepOut">${reportHtml(AI.iq.rep)}${reportLocBtn(AI.iq.rep)}</div>
+  <a class="lbq-x" href="#exam">想了解各种检查能看什么、什么时候值得做？看“检查怎么看”</a>`; };
+const iqFree = ()=>`<p class="iq-lead">用自己的话说就行，比如“像岔气一样”“骨头里响”“阴天更明显”。可以跳过。</p>
+  <label class="fld"><span>补充说明（可选）</span><textarea id="iqFree" rows="4" placeholder="例如：上个月开始跑步，每周 3 次，每次 5 公里">${esc(AI.iq.free)}</textarea></label>`;
+function iqSummary(){
+  const q = AI.iq, S = [];
+  S.push(Object.entries(iqByZone()).map(([id, ss])=>{
+    const d = [ipick('spot.'+id).join('，'), q.one['size.'+id] && ilabel('size.' + q.one['size.'+id]), q.desc[id]?.trim() && `“${q.desc[id].trim()}”`].filter(Boolean);
+    return `${zoneName(id, ss)}${d.length ? `（${d.join('；')}）` : ''}`; }).join('、') + '痛');
+  const t1 = [q.one.dur && `痛了${/^\d/.test(ione1('dur')) ? ' ' : ''}${ione1('dur')}`, q.one.onset && ione1('onset'), q.one.course && `最近${ione1('course')}`].filter(Boolean);
+  if(t1.length) S.push(t1.join('，'));
+  const rk = q.one.radk, rads = ipick('rad').join('、');
+  if(rk === 'no') S.push('不往别处窜');
+  else if(rk) S.push((rk === 'numb' ? '会麻到' : rk === 'both' ? '又痛又麻，窜到' : '会窜着痛到') + (rads || '别处'));
+  const feel = ipick('feel'), n = q.nrs, sc = [n.now >= 0 && `平时 ${n.now} 分`, n.worst >= 0 && `最痛 ${n.worst} 分`].filter(Boolean);
+  if(feel.length || sc.length) S.push([feel.length && `感觉${feel.join('、')}`, sc.length && sc.join('，') + '（0–10 分）'].filter(Boolean).join('；'));
+  const time = ipick('time'); if(time.length) S.push(time.join('；'));
+  const agg = ipick('agg'); if(agg.length) S.push(`更痛的动作或姿势：${agg.join('；')}`);
+  const ease = ipick('ease'); if(ease.length) S.push(ihas('ease.none') ? '怎么都不缓解' : `能缓解的：${ease.join('、')}`);
+  const assoc = ipick('assoc'); if(assoc.length) S.push(`另外：${assoc.join('；')}`);
+  iqRegs().forEach(r=>{ const v = q.one['test.'+r]; if(v && v !== 'skip') S.push(`自测“${IREG[r].test.s}”：${ilabel(`test.${r}.${v}`)}`); });
+  const bg = [q.one.age && ione1('age'), ipick('act').length && `平时${ipick('act').join('、')}`, ...ipick('hist')].filter(Boolean);
+  if(bg.length) S.push(bg.join('；'));
+  const flags = ipick('flag'); S.push(flags.length ? `危险信号：${flags.join('；')}` : q.noflag ? '危险信号：都没有' : '危险信号：没有回答');
+  const did = ipick('did').filter(x=>x !== '都没做过');
+  if(did.length || q.rep.trim()) S.push(`做过的检查：${did.join('、') || '见报告'}${q.rep.trim() ? `；报告：${q.rep.trim().replace(/\s+/g, ' ').replace(/[。；;，,]+$/, '')}` : ''}`);
+  if(q.free.trim()) S.push(`补充：${q.free.trim()}`);
+  return S.join('。').replace(/。。/g, '。') + '。';
+}
+function iqIntake(){
+  const q = AI.iq, regs = iqRegs();
+  const out = {部位:Object.entries(iqByZone()).map(([id, ss])=>({部位:zoneName(id, ss), 区域:IZB[id].r,
+      具体:[...ZOOM[id].spots, ...(ZOOM[id].ex||[])].filter(sp=>ihas(`spot.${id}.${sp[0]}`)).map(sp=>sp[2] && typeof sp[2] === 'string' ? `${sp[1]}（${sp[2]}）` : sp[1]),
+      范围:q.one['size.'+id] ? ilabel('size.' + q.one['size.'+id]) : undefined, 患者原话:q.desc[id]?.trim() || undefined})),
+    放射:q.one.radk ? {情况:ione1('radk'), 到:q.one.radk === 'no' ? [] : ipick('rad')} : '没有回答',
+    危险信号:ipick('flag').length ? ipick('flag') : q.noflag ? '都没有' : '没有回答',
+    年龄:ione1('age'), 起病:ione1('onset'), 病程:ione1('dur'), 变化:ione1('course'),
+    性质:ipick('feel'), 疼痛评分:{平时:q.nrs.now >= 0 ? q.nrs.now : null, 最痛:q.nrs.worst >= 0 ? q.nrs.worst : null},
+    时间规律:ipick('time'), 加重:ipick('agg'), 缓解:ipick('ease'), 伴随:ipick('assoc'),
+    自测:regs.map(r=>({动作:IREG[r].test.t, 结果:q.one['test.'+r] ? ilabel(`test.${r}.${q.one['test.'+r]}`) : '没有做'})),
+    平时:ipick('act'), 既往:ipick('hist'), 做过的检查:ipick('did'), 检查报告:q.rep.trim(),
+    报告里的常见词:readReport(q.rep).map(([, n, lv])=>`${n}（${RLV[lv]}）`), 补充:q.free.trim()};
+  if(out.疼痛评分.平时 === null && out.疼痛评分.最痛 === null) delete out.疼痛评分;
+  out.自测 = out.自测.filter(t=>t.结果 !== '没有做');
+  return Object.fromEntries(Object.entries(out).filter(([, v])=>v !== '' && !(Array.isArray(v) && !v.length)));   // leave unanswered items out
+}
+function iqMatch(){
+  const q = AI.iq, ids = new Set(q.zones.map(k=>k.split('.')[0])), ans = new Set(q.sel);
+  Object.entries(q.one).forEach(([k, v])=>ans.add(k.startsWith('test.') ? 'test.'+v : `${k}.${v}`));
+  if(q.one.radk === 'no') [...ans].filter(k=>k.startsWith('rad.')).forEach(k=>ans.delete(k));
+  return Object.entries(REF_W).map(([id, R])=>{
+    if(!REF_BY[id] || !R.z.some(z=>ids.has(z))) return null;
+    let sc = 2; const why = [];
+    Object.entries(R.w).forEach(([k, w])=>{ if(ans.has(k)){ sc += w; if(w >= 2) why.push(ilabel(k).replace(/（.*?）/g, '').split('，')[0]); } });
+    return {id, sc, why};
+  }).filter(x=>x && x.sc >= 5).sort((a, b)=>b.sc - a.sc).slice(0, 3);
+}
+function iqSum(){
+  const q = AI.iq; if(!q.edited) q.summary = iqSummary();
+  const flags = [...q.sel].filter(k=>k.startsWith('flag.')), now = flags.some(k=>iqFlagLv(k) === 'now'), m = iqMatch();
+  return `${flags.length ? `<div class="flags${now?' stop':''}"><strong>${now?'有需要立即就医的危险信号':'有需要尽快就诊的信号'}</strong><ul>${flags.map(k=>`<li>${esc(ilabel(k))}</li>`).join('')}</ul></div>` : ''}
+  <label class="fld"><span>我们理解的是（不对的地方可以直接改）</span><textarea id="aiSumT" rows="8">${esc(q.summary)}</textarea></label>
+  ${q.edited ? '<button type="button" class="lbq-x" data-iqregen>按回答重新生成这段话</button>' : ''}
+  <label class="fld fld-row"><span>患侧</span><select id="aiSide"><option value="unknown">由 AI 判断</option><option value="right">右侧</option><option value="left">左侧</option></select></label>
+  ${m.length ? `<div class="lbp-res"><h4>按回答初步匹配到的典型病症（规则匹配，仅供参考，点开可直接讲解）</h4>${m.map(x=>lbpCard(x.id, x.why.length ? `<span class="lbr-m">${esc(x.why.slice(0, 2).join('、'))}</span>` : '')).join('')}</div>` : ''}
+  <p class="iq-note left">点“分析症状”，AI 会根据这些回答筛查危险信号、列出可能的病因，并告诉你还需要问清楚什么。</p>`;
+}
+const IPAGE_FN = {where:iqWhere, rad:iqRad, flags:iqFlags, basic:iqBasic, feel:iqFeel, time:iqTime, agg:iqAgg, assoc:iqAssoc, test:iqTest, bg:iqBg, exam:iqExam, free:iqFree, sum:iqSum};
+function renderIntake(){
+  const q = AI.iq, p = IPAGES[q.page];
+  if(p.k === 'sum' && !q.sideSet) AI.side = iqSide();
+  aiBody.innerHTML = `<div class="iq-prog"><div class="iq-steps">${IPAGES.map((x, i)=>`<button type="button" class="iq-st${i===q.page?' on':''}${i<=q.max&&i!==q.page?' done':''}" data-iqgo="${i}" ${i>q.max?'disabled':''} title="${x.n}" aria-label="第 ${i+1} 步：${x.n}"></button>`).join('')}</div>
+    <div class="iq-meta"><span>第 ${q.page+1}/${IPAGES.length} 步 · ${p.n}</span>${q.zones.length ? '<button type="button" class="lbq-x" data-iqreset>清空重来</button>' : ''}</div></div>
+    <h3 class="iq-t">${p.t}</h3>${IPAGE_FN[p.k]()}`;
+  if(p.k === 'sum') aiBody.querySelector('#aiSide').value = AI.side;
+  aiAction.textContent = p.k === 'sum' ? '分析症状' : '下一步';
+  aiAction.disabled = p.k === 'where' && !q.zones.length;
+  aiPrev.hidden = q.page === 0;
+}
+function iqGo(i){
+  const q = AI.iq; q.page = Math.max(0, Math.min(IPAGES.length - 1, i)); q.max = Math.max(q.max, q.page); renderAI();
+  const top = aiBody.closest('.new-main').getBoundingClientRect().top; if(top < 0) window.scrollTo({top:window.scrollY + top - 12});
+}
+function iqToggleZone(key){
+  const q = AI.iq, i = q.zones.indexOf(key);
+  const id = key.split('.')[0];
+  if(i >= 0){ q.zones.splice(i, 1);
+    if(!q.zones.some(k=>k.split('.')[0] === id)){ [...q.sel].filter(k=>k.startsWith(`spot.${id}.`)).forEach(k=>q.sel.delete(k)); delete q.one['size.'+id]; delete q.desc[id]; } }
+  else q.zones.push(key);
+  renderAI(); aiBody.querySelector(`[data-z="${key}"]`)?.focus({preventScroll:true});
+  // on a narrow screen the close-up sits below the body map: bring it into view
+  if(i < 0 && innerWidth < 700) aiBody.querySelector(`[data-card="${id}"]`)?.scrollIntoView({behavior:'smooth', block:'start'});
+}
+aiBody.addEventListener('click', e=>{
+  if(AI.stage !== 'input') return;
+  const t = e.target.closest('[data-zv],[data-zp],[data-z],[data-izv],[data-izrm],[data-iqmode],[data-noflag],[data-iqgo],[data-iqregen],[data-iqreset]'); if(!t) return;
+  const q = AI.iq, d = t.dataset;
+  if(d.zv){ const [id, i] = d.zv.split('.'); q.zv[id] = +i; renderAI(); aiBody.querySelector(`[data-zv="${d.zv}"]`)?.focus({preventScroll:true}); }
+  else if(d.zp){ const k = 'spot.' + d.zp; q.sel.has(k) ? q.sel.delete(k) : q.sel.add(k); renderAI(); aiBody.querySelector(`[data-zp="${d.zp}"]`)?.focus({preventScroll:true}); renderNewRefs(); }
+  else if(d.z) iqToggleZone(d.z);
+  else if(d.izv){ q.view = d.izv; renderAI(); }
+  else if(d.izrm){ q.zones.filter(k=>k.split('.')[0] === d.izrm).forEach(k=>iqToggleZone(k)); }
+  else if(d.iqmode){ AI.mode = d.iqmode; renderAI(); }
+  else if('noflag' in d){ q.noflag = !q.noflag; if(q.noflag) [...q.sel].filter(k=>k.startsWith('flag.')).forEach(k=>q.sel.delete(k)); renderAI(); }
+  else if(d.iqgo) iqGo(+d.iqgo);
+  else if('iqregen' in d){ q.edited = false; renderAI(); }
+  else if('iqreset' in d){ AI.iq = iqNew(); AI.side = 'unknown'; renderAI(); }
+});
+aiBody.addEventListener('keydown', e=>{ const t = e.target.closest?.('[data-z],[data-zp]'); if(t && (e.key === 'Enter' || e.key === ' ')){ e.preventDefault(); t.dispatchEvent(new MouseEvent('click', {bubbles:true})); } });
+aiBody.addEventListener('change', e=>{
+  if(AI.stage !== 'input') return;
+  const q = AI.iq;
+  if(e.target.id === 'aiSide' && AI.mode !== 'free'){ AI.side = e.target.value; q.sideSet = true; return; }
+  const k = e.target.dataset?.ik; if(!k) return;
+  const [kind, a, b] = k.split(':');
+  if(kind === 'm'){ e.target.checked ? q.sel.add(a) : q.sel.delete(a);
+    if(a.startsWith('flag.')){ q.noflag = false; renderAI(); return; } }
+  else if(kind === 'o'){ q.one[a] = b; if(a === 'radk'){ renderAI(); return; } }
+  else if(kind === 'n') q.nrs[a] = +b;
+  renderNewRefs();
+});
+aiBody.addEventListener('input', e=>{
+  if(AI.stage !== 'input') return;
+  if(e.target.id === 'iqFree') AI.iq.free = e.target.value;
+  if(e.target.id === 'iqRep'){ AI.iq.rep = e.target.value; const o = aiBody.querySelector('#iqRepOut'); if(o) o.innerHTML = reportHtml(AI.iq.rep) + reportLocBtn(AI.iq.rep); }
+  if(e.target.dataset?.desc) AI.iq.desc[e.target.dataset.desc] = e.target.value;
+  if(e.target.id === 'aiSumT' && AI.mode !== 'free'){ AI.iq.summary = e.target.value; AI.iq.edited = true; }
+});
+aiPrev.addEventListener('click', ()=>{ if(AI.stage === 'input' && AI.mode !== 'free') iqGo(AI.iq.page - 1); });
+AI.iq = iqNew();
+
 async function runSample(prompt, opts, title, note, stageName){
   const sample = await sampleP;
   AI.stageName = stageName; AI.raw = '';
@@ -4644,6 +5538,24 @@ function aiFail(e, back){
   AI.raw = e?.text || AI.raw || '';
   AI.back = back; AI.stage = e?.code === 'cancelled' ? back : 'error'; renderAI();
 }
+// screening call; text and intake are kept only when it succeeds, so a failed follow-up leaves the last result in place
+async function aiScreen(text, intake, back){
+  try{
+    await atlasIndex();
+    const screen = await runSample(SCREEN_PROMPT(text, AI.side, intake, AI.local), {modelTier:'default', cache:false}, '正在筛查危险信号、分析可能的病因…', '通常需要 10–40 秒', '筛查与候选病因');
+    if(!Array.isArray(screen?.candidates) || !screen.candidates.length) throw {message:'没有得到候选病因'};
+    AI.screen = screen; AI.text = text; AI.intake = intake; AI.askAns = {};
+    AI.pick = 0; AI.stage = 'pick'; renderAI();
+  }catch(e){ aiFail(e, back); }
+}
+// follow-up questions: objects with options become clickable; plain strings (older replies) stay a list
+function askHtml(asks){
+  if(!asks.length) return '';
+  const rich = asks.some(a=>a && typeof a === 'object');
+  return `<div class="ask"><h3>${rich ? '还需要问清楚（选好后可以重新分析）' : '建议追问'}</h3>${asks.map((a, i)=>typeof a === 'string' ? `<p class="ask-q">${esc(a)}</p>`
+    : `<div class="ask-i"><strong>${esc(a.q)}</strong>${a.why?`<small>${esc(a.why)}</small>`:''}<div class="opts">${(a.opts||[]).map((o, j)=>`<label class="opt"><input type="radio" name="ask-${i}" data-ask="${i}" value="${j}" ${AI.askAns[i]===j?'checked':''}><span>${esc(o)}</span></label>`).join('')}</div></div>`).join('')}
+    ${rich ? '<button type="button" class="ghost" id="aiReask" disabled>带上这些回答重新分析</button>' : ''}</div>`;
+}
 function openDraft(c){
   DRAFT = c; COND[c.id] = c; renderConds();
   location.hash = c.id;
@@ -4651,17 +5563,22 @@ function openDraft(c){
 aiAction.addEventListener('click', async ()=>{
   if(AI.stage==='busy'){ AI.ctl?.abort(); return; }
   if(AI.stage==='error'){ AI.stage = AI.back || 'input'; renderAI(); return; }
+  if(AI.stage==='input' && AI.mode !== 'free'){
+    const q = AI.iq;
+    if(IPAGES[q.page].k !== 'sum'){ iqGo(q.page + 1); return; }
+    const text = aiBody.querySelector('#aiSumT').value.trim(); AI.side = aiBody.querySelector('#aiSide').value;
+    if(text.length < 8){ aiBody.querySelector('#aiSumT').focus(); return; }
+    AI.local = iqMatch().map(m=>caseTitle(REF_BY[m.id]));
+    await aiScreen(text, iqIntake(), 'input');
+    return;
+  }
   if(AI.stage==='input'){
     AI.text = aiBody.querySelector('#aiText').value.trim(); AI.side = aiBody.querySelector('#aiSide').value;
     const imp = aiBody.querySelector('#aiImport').value.trim();
     if(imp){ try{ await atlasIndex(); const raw = JSON.parse(imp); openDraft(validateCondition(raw, raw.side || AI.side)); }catch(e){ AI.error = '导入失败：' + (e.message||e); AI.back = 'input'; AI.stage = 'error'; renderAI(); } return; }
     if(AI.text.length < 8){ aiBody.querySelector('#aiText').focus(); return; }
-    try{
-      await atlasIndex();
-      AI.screen = await runSample(SCREEN_PROMPT(AI.text, AI.side), {modelTier:'default', cache:false}, '正在筛查危险信号、分析可能的病因…', '通常需要 10–40 秒', '筛查与候选病因');
-      if(!Array.isArray(AI.screen?.candidates) || !AI.screen.candidates.length) throw {message:'没有得到候选病因'};
-      AI.pick = 0; AI.stage = 'pick'; renderAI();
-    }catch(e){ aiFail(e, 'input'); }
+    AI.local = [];
+    await aiScreen(AI.text, null, 'input');
     return;
   }
   if(AI.stage==='pick'){
@@ -4709,7 +5626,7 @@ async function exampleFor(cand){
   if(r){ try{ return (await loadRef(r.id)) || COND[r.id]; }catch(e){} }
   return COND.wrist;
 }
-const views = {home:document.getElementById('home'), new:document.getElementById('newPage'), app:document.getElementById('app')};
+const views = {home:document.getElementById('home'), new:document.getElementById('newPage'), exam:document.getElementById('examPage'), app:document.getElementById('app')};
 let view = null;
 function show(v){
   const was = view; view = v;
@@ -4723,6 +5640,16 @@ async function route(){
   if(h === 'acu-check'){ show('app'); acuCheck(); return; }
   if(!h || h === 'home'){ show('home'); renderHome(); return; }
   if(h === 'new'){ show('new'); openAI(); return; }
+  if(h === 'exam'){ show('exam'); renderExamPage(); return; }
+  if(h === 'report'){
+    show('app'); setLoading('正在读取报告…', 0, '');
+    try{ await atlasIndex(); }catch(err){ setLoading('结构目录读取失败：' + err.message, 0, '请检查网络后刷新页面'); return; }
+    let t = REPORT_TEXT; if(!t){ try{ t = sessionStorage.getItem('pain-report') || ''; }catch(err){} }
+    const c = buildReportCond(t);
+    if(!c){ location.replace('#exam'); return; }
+    if(decodeURIComponent(location.hash.slice(1)) !== 'report') return;
+    COND.report = c; selectCondition('report'); return;
+  }
   if(COND[h]){ show('app'); selectCondition(h); return; }
   if(REF_BY[h]){
     show('app'); setLoading('正在读取病例…', 0, '');
@@ -4770,7 +5697,8 @@ bodySvg.addEventListener('click', e=>{ const t = e.target.closest('[data-ref]');
 bodySvg.addEventListener('keydown', e=>{ const t = e.target.closest('[data-ref]'); if(t && (e.key==='Enter' || e.key===' ')){ e.preventDefault(); location.hash = t.dataset.ref; } });
 function renderNewRefs(){
   const el = document.getElementById('newRefs'), title = document.getElementById('newRefsTitle'); if(!el) return;
-  const hits = AI.stage === 'pick' ? [...new Set((AI.screen?.candidates||[]).map(c=>matchRef(c.name)).filter(Boolean))] : [];
+  const hits = AI.stage === 'pick' ? [...new Set((AI.screen?.candidates||[]).map(c=>matchRef(c.name)).filter(Boolean))]
+    : AI.stage === 'input' && AI.mode !== 'free' && AI.iq ? iqMatch().map(m=>REF_BY[m.id]) : [];
   title.textContent = hits.length ? '和这些典型病症相近' : '典型病症（可直接打开参考讲解）';
   el.innerHTML = (hits.length ? hits : REFS).map(r=>`<a href="#${r.id}">${esc(caseTitle(r))}</a>`).join('');
 }

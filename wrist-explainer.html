@@ -513,6 +513,23 @@ svg .stg1,svg .stg2,svg .stg3{stroke:var(--accent);stroke-width:1.2} svg .stg1{f
 .iz-h{display:flex;justify-content:space-between;align-items:center}
 .iz-h strong{font-size:15px;font-weight:600;color:var(--pain)}
 .iz-sel > small{font-size:12px;color:var(--muted)}
+.zoom{width:100%;max-width:420px;max-height:360px;height:auto;align-self:center;touch-action:manipulation;background:color-mix(in srgb,var(--chip) 35%,var(--panel));border-radius:10px}
+.zoom .zs{fill:var(--chip);stroke:var(--muted);stroke-width:1.3;stroke-linejoin:round}
+.zoom .zb{fill:color-mix(in srgb,var(--muted) 12%,transparent);stroke:var(--muted);stroke-width:1;stroke-dasharray:3 2}
+.zoom .zl{fill:none;stroke:var(--muted);stroke-width:1;opacity:.7}
+.zoom .zl-d{stroke-dasharray:3 3}
+.zoom .zt{fill:var(--ink);font-weight:600;paint-order:stroke;stroke:var(--panel);stroke-width:3px}
+.zoom .zh{fill:var(--muted);paint-order:stroke;stroke:var(--panel);stroke-width:3px}
+.zoom .iz-c{stroke-width:1.4}
+.zoom .zp-t{fill:var(--pain);font-weight:600;paint-order:stroke;stroke:var(--panel);stroke-width:3px;pointer-events:none}
+.zm-seg{align-self:flex-start}
+.new-main{container-type:inline-size}
+@container (max-width:600px){ .iz-wrap{grid-template-columns:minmax(0,1fr)} .iz-map .izmap{max-width:240px} }
+.zm-picked{margin:0;font-size:13px;color:var(--muted)}
+.zm-picked.on{color:var(--pain);font-weight:500}
+.iq-g.sm h4{font-size:13px;color:var(--muted);font-weight:500}
+.iz-sel .fld input{font-size:14px;padding:8px 10px}
+
 .iq-empty{margin:0;color:var(--muted);font-size:14px;padding:16px;border:1px dashed var(--line);border-radius:12px}
 .iq-none{align-self:flex-start;padding:8px 16px}
 .iq-none.on{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
@@ -4714,48 +4731,123 @@ function renderAI(){
 const IZONES = [
   {id:'head', n:'头', r:'head_neck', f:[100,30], b:[100,30], rr:12},
   {id:'neck', n:'脖子', r:'head_neck', f:[100,61], b:[100,61], rr:7},
-  {id:'nsh', n:'颈肩交界', r:'head_neck', b:[82,73], pair:true, rr:7},
+  {id:'nsh', n:'脖子和肩膀之间', r:'head_neck', b:[82,73], pair:true, rr:7},
   {id:'shoulder', n:'肩', r:'shoulder', f:[68,88], b:[66,90], pair:true, rr:9},
-  {id:'chest', n:'胸前', r:'thorax', f:[100,108], rr:12},
-  {id:'upback', n:'上背', r:'thorax', b:[100,112], rr:12},
-  {id:'uarm', n:'上臂', r:'arm_elbow', f:[61,118], b:[61,118], pair:true, rr:8},
+  {id:'chest', n:'胸口', r:'thorax', f:[100,108], rr:12},
+  {id:'upback', n:'后背上部', r:'thorax', b:[100,112], rr:12},
+  {id:'uarm', n:'大臂', r:'arm_elbow', f:[61,118], b:[61,118], pair:true, rr:8},
   {id:'elbow', n:'肘', r:'arm_elbow', f:[55,149], b:[55,149], pair:true, rr:8},
-  {id:'farm', n:'前臂', r:'forearm_hand', f:[50,182], b:[50,182], pair:true, rr:8},
+  {id:'farm', n:'小臂', r:'forearm_hand', f:[50,182], b:[50,182], pair:true, rr:8},
   {id:'hand', n:'手腕和手', r:'forearm_hand', f:[44,222], b:[44,222], pair:true, rr:10},
   {id:'lowback', n:'腰', r:'lumbar_pelvis', b:[100,170], rr:13},
-  {id:'sacral', n:'骶部', r:'lumbar_pelvis', b:[100,202], rr:8},
-  {id:'buttock', n:'臀部', r:'lumbar_pelvis', b:[83,219], pair:true, rr:10},
-  {id:'groin', n:'腹股沟', r:'hip_thigh', f:[86,220], pair:true, rr:8},
-  {id:'hipl', n:'髋外侧', r:'hip_thigh', f:[67,210], b:[66,205], pair:true, rr:7},
+  {id:'sacral', n:'腰带下方', r:'lumbar_pelvis', b:[100,202], rr:8},
+  {id:'buttock', n:'屁股', r:'lumbar_pelvis', b:[83,219], pair:true, rr:10},
+  {id:'groin', n:'大腿根前面', r:'hip_thigh', f:[86,220], pair:true, rr:8},
+  {id:'hipl', n:'胯外侧', r:'hip_thigh', f:[67,210], b:[66,205], pair:true, rr:7},
   {id:'thigh', n:'大腿', r:'hip_thigh', f:[87,266], b:[87,266], pair:true, rr:10},
-  {id:'knee', n:'膝', r:'knee_leg', f:[85,313], b:[85,313], pair:true, rr:10},
+  {id:'knee', n:'膝盖', r:'knee_leg', f:[85,313], b:[85,313], pair:true, rr:10},
   {id:'leg', n:'小腿', r:'knee_leg', f:[83,358], b:[83,358], pair:true, rr:9},
-  {id:'ankle', n:'踝', r:'ankle_foot', f:[80,400], b:[80,400], pair:true, rr:8},
+  {id:'ankle', n:'脚踝', r:'ankle_foot', f:[80,400], b:[80,400], pair:true, rr:8},
   {id:'foot', n:'脚', r:'ankle_foot', f:[75,423], b:[75,424], pair:true, rr:8},
 ];
 const IZB = Object.fromEntries(IZONES.map(z=>[z.id, z]));
-const IZ_SPOT = {
-  head:[['occ','后脑勺，连着脖子'],['temple','太阳穴'],['fore','额头'],['jaw','下颌关节（张嘴、咬东西痛）']],
-  neck:[['mid','脖子后面正中'],['side','脖子一侧'],['front','脖子前面']],
-  nsh:[['trap','肩膀上面那条肌肉'],['scapup','肩胛骨内上角']],
-  shoulder:[['front','肩前'],['lat','肩外侧，上臂上段外侧'],['top','肩顶，锁骨外端'],['post','肩后'],['all','说不清，整个肩']],
-  chest:[['stern','胸骨旁'],['rib','肋骨上'],['side','一侧胸前']],
-  upback:[['between','两块肩胛骨之间'],['scap','肩胛骨上或周围'],['ribline','沿肋骨一圈']],
-  uarm:[['front','上臂前面'],['lat','上臂外侧'],['back','上臂后面']],
-  elbow:[['lat','肘外侧骨头突起处'],['med','肘内侧骨头突起处'],['back','肘后'],['front','肘窝']],
-  farm:[['dors','手背那一面'],['palm','手心那一面'],['rad','拇指那一侧']],
-  hand:[['rad','腕的拇指一侧（桡骨茎突）'],['dors','腕背'],['palm','腕的手心一侧'],['uln','腕的小指一侧'],['thumb','拇指根部'],['fing','手指或手掌']],
-  lowback:[['mid','正中'],['r','偏右'],['l','偏左'],['both','两边都痛'],['belt','一圈，像系了腰带']],
-  sacral:[['siR','腰带下方右侧'],['siL','腰带下方左侧'],['coccyx','尾骨']],
-  buttock:[['deep','臀部深处'],['upper','臀部外上方'],['sit','坐着压到的那块骨头']],
-  groin:[['groin','腹股沟深处'],['front','大腿根前面']],
-  hipl:[['gt','髋外侧骨头突起处（大转子）']],
-  thigh:[['front','大腿前'],['back','大腿后'],['lat','大腿外侧'],['med','大腿内侧']],
-  knee:[['front','膝前，髌骨周围'],['below','髌骨正下方'],['med','膝内侧关节缝'],['pes','膝内下方'],['lat','膝外侧'],['back','膝后（腘窝）'],['all','说不清，整个膝']],
-  leg:[['shin','胫骨内侧边缘'],['lat','小腿外侧'],['calf','小腿肚']],
-  ankle:[['lat','外踝前下方'],['med','内踝周围'],['ach','踝后，跟腱'],['front','踝前']],
-  foot:[['heel','脚跟底下'],['arch','足弓'],['fore','前脚掌'],['bigtoe','大脚趾根'],['dors','脚背'],['toes','脚趾']],
+// close-ups: each area gets a zoomed drawing to tap the exact spot on, labelled in everyday words.
+// Drawings are of the patient's RIGHT side; panels are mirrored for the left. med = which edge of the panel is
+// toward the body's midline (limbs); lr = front/back view of a trunk drawing (labels 你的左/右 at the top corners).
+const ARM_O = `<path class="zs" d="M50 0 C46 50 47 110 49 150 C46 200 55 260 60 290 C56 310 56 330 58 350 L98 350 C100 330 98 310 92 290 C96 260 104 200 101 150 C103 110 104 50 100 0 Z"/>
+  <path class="zs" d="M61 300 C49 312 41 326 39 342 C38 351 47 353 50 345 C53 334 58 325 63 318"/>
+  ${[[58,44],[67,48],[76,47],[85,42]].map(([x, l])=>`<rect class="zs" x="${x}" y="345" width="8" height="${l}" rx="4"/>`).join('')}`;
+const LEG_O = `<path class="zs" d="M42 0 C40 60 50 120 52 150 C50 168 54 180 56 190 C54 240 60 300 64 340 L88 340 C92 300 98 240 96 190 C98 180 102 168 100 150 C102 120 108 60 108 0 Z"/>`;
+const FOOT_O = `<path class="zs" d="M48 0 L82 0 C82 40 84 80 88 100 C110 108 138 116 158 128 C168 134 166 146 152 147 L44 147 C30 147 26 126 36 112 C42 104 46 90 46 60 Z"/>`;
+const SHO_O = `<path class="zs" d="M160 0 L132 0 C131 18 128 32 120 40 C92 46 62 50 44 62 C30 72 25 92 26 120 L28 200 L72 200 L74 128 C80 150 82 175 84 200 L160 200 Z"/>`;
+const TORSO_O = `<path class="zs" d="M28 8 C50 0 100 0 122 8 L126 158 C110 166 40 166 24 158 Z"/>`;
+const HEAD_O = (x)=>`<path class="zs" d="M${x-15} 108 L${x-15} 165 L${x+15} 165 L${x+15} 108 Z"/><ellipse class="zs" cx="${x-41}" cy="72" rx="6" ry="11"/><ellipse class="zs" cx="${x+41}" cy="72" rx="6" ry="11"/><ellipse class="zs" cx="${x}" cy="68" rx="40" ry="50"/>`;
+const ZD = {
+  arm:{panels:[
+    {x:[0,150], t:'手心这面', med:'r', d:`${ARM_O}<path class="zl" d="M55 150 Q75 157 95 150 M60 291 Q76 297 92 291"/><circle class="zb" cx="48" cy="146" r="4"/><circle class="zb" cx="102" cy="146" r="4"/>`},
+    {x:[150,300], t:'手背这面', med:'l', d:`<g transform="translate(300,0) scale(-1,1)">${ARM_O}</g><circle class="zb" cx="225" cy="150" r="5"/><path class="zl" d="M204 346 L242 346"/>`}]},
+  leg:{panels:[
+    {x:[0,150], t:'前面', med:'r', d:`${LEG_O}<ellipse class="zb" cx="76" cy="150" rx="15" ry="18"/><path class="zl" d="M71 168 L73 192 M81 168 L80 192 M54 174 Q76 178 98 174"/>`},
+    {x:[150,300], t:'后面', med:'l', d:`<g transform="translate(300,0) scale(-1,1)">${LEG_O}</g><path class="zl" d="M206 152 Q225 160 244 152 M212 205 Q225 240 222 280 M238 205 Q232 240 230 280"/>`}]},
+  foot:{panels:[
+    {x:[0,170], t:'从外侧看', d:`${FOOT_O}<circle class="zb" cx="74" cy="104" r="7"/><path class="zl" d="M40 60 C38 80 38 96 40 108"/>`},
+    {x:[170,340], t:'从里侧看', d:`<g transform="translate(340,0) scale(-1,1)">${FOOT_O}</g><circle class="zb" cx="266" cy="100" r="7"/>`},
+    {x:[340,440], t:'脚底', d:`<path class="zs" d="M372 146 C360 120 360 92 366 62 C370 36 378 22 392 20 C410 20 420 36 418 62 C416 92 412 122 404 146 C398 156 378 156 372 146 Z"/>${[[377,13,7],[392,10,5],[404,12,4.5],[414,16,4],[422,23,3.5]].map(([x, y, r])=>`<circle class="zs" cx="${x}" cy="${y}" r="${r}"/>`).join('')}`}]},
+  sho:{panels:[
+    {x:[0,160], t:'前面', med:'r', d:`${SHO_O}<path class="zl" d="M120 46 Q86 50 54 60"/>`},
+    {x:[160,320], t:'后面', med:'l', d:`<g transform="translate(320,0) scale(-1,1)">${SHO_O}</g><path class="zb" d="M180 64 L246 58 L206 150 Z M182 74 L262 62"/>`}]},
+  head:{panels:[
+    {x:[0,150], t:'前面', d:`${HEAD_O(75)}<path class="zl" d="M62 64 Q66 60 70 64 M80 64 Q84 60 88 64 M70 96 Q75 99 80 96"/>`},
+    {x:[150,300], t:'后面', d:`${HEAD_O(225)}<path class="zl" d="M190 106 Q225 116 260 106 M225 118 L225 165"/>`}]},
+  torso:{panels:[
+    {x:[0,150], t:'前面', lr:'f', d:`${TORSO_O}<path class="zl" d="M75 16 L75 92 M40 70 Q60 84 75 88 Q90 84 110 70 M36 108 Q75 128 114 108"/>`},
+    {x:[150,300], t:'后面', lr:'b', d:`<g transform="translate(150,0)">${TORSO_O}</g><path class="zl zl-d" d="M225 6 L225 160"/><path class="zb" d="M190 30 L212 26 L206 92 Z M260 30 L238 26 L244 92 Z"/>`}]},
+  backp:{panels:[
+    {x:[0,200], t:'后面', lr:'b', d:`<path class="zs" d="M40 0 L160 0 C164 40 166 70 170 100 C182 150 180 200 162 236 L38 236 C20 200 18 150 30 100 C34 70 36 40 40 0 Z"/>
+      <path class="zl zl-d" d="M100 0 L100 110"/><path class="zl" d="M30 100 Q100 112 170 100"/><path class="zb" d="M84 112 L116 112 L100 164 Z"/>
+      <path class="zl" d="M100 164 L100 236 M100 200 Q70 238 40 222 M100 200 Q130 238 160 222"/>`}]},
+  pelf:{panels:[
+    {x:[0,200], t:'前面', lr:'f', d:`<path class="zs" d="M44 0 L156 0 C160 40 172 70 176 104 L172 220 L108 220 L102 150 L98 150 L92 220 L28 220 L24 104 C28 70 40 40 44 0 Z"/>
+      <path class="zl" d="M52 78 Q72 104 96 140 M148 78 Q128 104 104 140"/><circle class="zb" cx="44" cy="66" r="4"/><circle class="zb" cx="156" cy="66" r="4"/>`}]},
 };
+// spots: [key, 大白话, 专业名（给 AI 和治疗师）, x, y]; ex: extra choices that are not a spot on the drawing
+const ZOOM = {
+  head:{d:'head', views:[[0,10,0,130,125],[1,160,0,130,125]], spots:[['fore','额头','额部',75,34],['temple','太阳穴','颞部',44,58],['jaw','耳朵前面，张嘴、咬东西时痛','颞下颌关节',47,90],['occ','后脑勺下面，连着脖子','枕下区',225,106]]},
+  neck:{d:'head', views:[[0,20,95,110,72],[1,170,95,110,72]], spots:[['front','脖子前面','颈前部',75,138],['mid','脖子后面正中','颈后正中、棘突',225,140],['side','脖子一侧','颈侧、横突旁',245,134]]},
+  nsh:{d:'sho', views:[[1,160,0,160,170]], spots:[['trap','脖子和肩膀之间的那块肌肉','上斜方肌',212,36],['scapup','肩胛骨上角，靠脖子那边','肩胛骨内上角、肩胛提肌止点',186,68]]},
+  shoulder:{d:'sho', views:[[0,0,0,160,200],[1,160,0,160,200]], spots:[['top','肩膀最高处，锁骨外头','肩锁关节',56,57],['front','肩膀前面','肩前部、结节间沟',66,90],['lat','肩膀外侧，胳膊上段外面','三角肌区',32,114],['post','肩膀后面','肩后部',272,92]],
+    ex:[['all','说不清，整个肩膀都痛']]},
+  chest:{d:'torso', views:[[0,0,0,150,165]], spots:[['stern','胸口正中骨头旁边','胸骨旁、肋软骨',66,48],['side','胸口一侧','前胸壁',36,78],['rib','肋骨上','肋骨',104,102]]},
+  upback:{d:'torso', views:[[1,150,0,150,165]], spots:[['scap','肩胛骨上','肩胛骨',198,64],['between','两块肩胛骨之间','肩胛间区、胸椎',225,54],['ribline','沿着肋骨绕一圈','肋间',266,118]]},
+  uarm:{d:'arm', views:[[0,15,-6,120,170],[1,165,-6,120,170]], spots:[['front','上臂前面','上臂前、肱二头肌',75,70],['lat','上臂外侧','上臂外侧、三角肌止点',49,92],['back','上臂后面','上臂后、肱三头肌',225,75]]},
+  elbow:{d:'arm', views:[[0,15,95,120,120],[1,165,95,120,120]], spots:[['lat','肘外侧的骨头突起（大拇指那一侧）','肱骨外上髁',46,146],['front','肘弯里','肘窝',75,160],['med','肘内侧的骨头突起（小拇指那一侧）','肱骨内上髁',104,146],['back','肘尖（后面）','鹰嘴',225,152]]},
+  farm:{d:'arm', views:[[0,15,140,120,170],[1,165,140,120,170]], spots:[['rad','前臂大拇指那一侧','前臂桡侧',51,222],['palm','前臂手心那一面','前臂掌侧、屈肌',78,214],['dors','前臂手背那一面','前臂背侧、伸肌',225,214]]},
+  hand:{d:'arm', views:[[0,15,268,120,136],[1,165,268,120,136]], spots:[['rad','手腕大拇指那一侧','桡骨茎突、第一伸肌间室',53,288],['palm','手腕手心这一面','腕掌侧、腕管',77,304],['uln','手腕小拇指那一侧','腕尺侧、三角纤维软骨复合体',97,288],['thumb','大拇指根','第一腕掌关节',45,330],['fing','手掌或手指','掌指、指间关节',78,372],['dors','手腕手背这一面','腕背',225,300]]},
+  lowback:{d:'backp', views:[[0,0,0,200,140]], spots:[['l','腰的左边','左侧腰部',64,58],['mid','腰正中，脊柱上','腰椎正中',100,55],['r','腰的右边','右侧腰部',136,58]],
+    ex:[['both','两边都痛'],['belt','一圈，像系了腰带']]},
+  sacral:{d:'backp', views:[[0,20,80,160,110]], spots:[['siL','腰带下方左边的小窝','左骶髂关节',84,122],['siR','腰带下方右边的小窝','右骶髂关节',116,122],['coccyx','尾骨（屁股沟上头）','尾骨',100,168]]},
+  buttock:{d:'backp', views:[[0,0,90,200,150]], spots:[['upper','屁股外上方','臀中肌区',150,134],['deep','屁股中间深处','梨状肌、坐骨神经出口',132,178],['sit','坐下时压到的那块骨头','坐骨结节',124,220]]},
+  groin:{d:'pelf', views:[[0,0,40,200,160]], spots:[['groin','大腿根的折痕（腹股沟）','腹股沟、髋关节前方',70,104],['front','大腿根前面','髋前、髂腰肌',60,150]]},
+  hipl:{d:'pelf', views:[[0,0,40,200,160]], spots:[['gt','胯外侧的骨头突起','股骨大转子',27,118]]},
+  thigh:{d:'leg', views:[[0,15,-6,122,142],[1,165,-6,120,142]], spots:[['lat','大腿外侧','大腿外侧、髂胫束',47,70],['front','大腿前面','股四头肌',76,60],['med','大腿内侧','内收肌',102,70],['back','大腿后面','腘绳肌',225,70]]},
+  knee:{d:'leg', views:[[0,15,112,122,112],[1,165,112,120,112]], spots:[['lat','膝盖外侧','膝外侧、髂胫束远端、外侧关节线',51,165],['front','膝盖骨周围','髌骨周围、髌股关节',76,150],['below','膝盖骨正下方','髌腱、髌骨下极',77,184],['med','膝盖内侧的缝','内侧关节线',101,168],['pes','膝盖内侧往下一点','鹅足区',97,200],['back','膝盖后面的窝','腘窝',225,152]],
+    ex:[['all','说不清，整个膝盖都痛']]},
+  leg:{d:'leg', views:[[0,20,196,112,150],[1,170,196,112,150]], spots:[['lat','小腿外侧','小腿外侧、腓骨肌',60,252],['shin','小腿前面靠里的骨头边上','胫骨内侧缘',93,238],['calf','小腿肚（后面）','腓肠肌、比目鱼肌',225,240]]},
+  ankle:{d:'foot', views:[[0,0,0,170,160],[1,170,0,170,160]], spots:[['ach','脚后跟上面那根粗筋','跟腱',40,80],['front','脚踝前面','踝前',100,92],['lat','脚踝外侧骨头的前下方','距腓前韧带',90,121],['med','脚踝内侧骨头周围','内踝、胫后肌腱',262,114]]},
+  foot:{d:'foot', views:[[0,0,0,170,160],[1,170,0,170,160],[2,340,0,100,160]], spots:[['dors','脚背','足背',128,116],['toes','脚趾','足趾',156,138],['bigtoe','大脚趾根','第一跖趾关节',196,138],['heel','脚后跟底下','足跟、足底筋膜起点',390,135],['arch','脚心','足弓、足底筋膜',381,96],['fore','前脚掌','跖骨头',398,46]]},
+};
+const ISIZE = [['pt','一个点，一根手指就能指出来'],['small','一小片，巴掌大小'],['wide','一大片，说不清具体哪里']];
+function zoomSvg(id, side, vi){
+  const Z = ZOOM[id], D = ZD[Z.d], [pi, vx, vy, vw, vh] = Z.views[vi], P = D.panels[pi], flip = side === 'L', on = AI.iq.sel;
+  const k = Math.max(vw / 420, vh / 360), fs = 12 * k,   // k = drawing units per screen pixel at full size
+    [a, b] = P.x, mx = x=>flip ? a + b - x : x;
+  const vx2 = flip ? a + b - vx - vw : vx;     // the crop is mirrored with the panel
+  let s = flip ? `<g transform="translate(${a + b},0) scale(-1,1)">${P.d}</g>` : P.d;
+  const top = vy + fs * 1.3, bot = vy + vh - fs * .5, L = vx2 + 6 * k, R = vx2 + vw - 6 * k;
+  if(P.med){ const medRight = (P.med === 'r') !== flip;
+    s += `<text class="zh" x="${L}" y="${bot}" font-size="${fs}">${medRight ? '← 靠外' : '← 靠里'}</text><text class="zh" x="${R}" y="${bot}" font-size="${fs}" text-anchor="end">${medRight ? '靠里 →' : '靠外 →'}</text>`; }
+  if(P.lr){ const [l, r] = P.lr === 'f' ? ['你的右边', '你的左边'] : ['你的左边', '你的右边'];
+    s += `<text class="zh" x="${L}" y="${top}" font-size="${fs}">${l}</text><text class="zh" x="${R}" y="${top}" font-size="${fs}" text-anchor="end">${r}</text>`; }
+  Z.spots.filter(([,,, x])=>x >= a && x <= b).forEach(([key, t,, x, y])=>{ const sel = on.has(`spot.${id}.${key}`);
+    s += `<g class="iz zp${sel?' on':''}" data-zp="${id}.${key}" tabindex="0" role="button" aria-pressed="${sel}" aria-label="${esc(t)}"><title>${esc(t)}</title><circle class="iz-hit" cx="${mx(x)}" cy="${y}" r="${17 * k}"/><circle class="iz-c" cx="${mx(x)}" cy="${y}" r="${10 * k}"/>${sel ? `<text class="zp-t" x="${mx(x)}" y="${y - 15 * k}" font-size="${fs}" text-anchor="middle">${esc(t.replace(/（.*?）/g, '').split('，')[0])}</text>` : ''}</g>`; });
+  return {svg:s, vb:`${vx2} ${vy} ${vw} ${vh}`};
+}
+const spotView = (Z, x)=>Z.views.findIndex(([pi])=>{ const [a, b] = ZD[Z.d].panels[pi].x; return x >= a && x <= b; });
+function zoomCard(id, ss){
+  const Z = ZOOM[id], D = ZD[Z.d], side = ss.includes('R') ? 'R' : ss.includes('L') ? 'L' : 'M', q = AI.iq;
+  const picked = Z.spots.filter(sp=>ihas(`spot.${id}.${sp[0]}`));
+  if(q.zv[id] === undefined) q.zv[id] = 0;
+  const vi = q.zv[id], z = zoomSvg(id, side, vi);
+  const tabs = Z.views.length > 1 ? `<div class="seg zm-seg">${Z.views.map(([pi], i)=>{ const n = picked.filter(sp=>spotView(Z, sp[3]) === i).length;
+    return `<button type="button" class="seg-b${i===vi?' on':''}" data-zv="${id}.${i}" aria-pressed="${i===vi}">${D.panels[pi].t}${n ? ` · ${n}` : ''}</button>`; }).join('')}</div>` : '';
+  return `<div class="iz-sel" data-card="${id}"><div class="iz-h"><strong>${esc(zoneName(id, ss))}</strong><button type="button" class="lbq-x" data-izrm="${id}">移除</button></div>
+    <small>放大看：在图上点出痛的地方，可以点几处${Z.views.length > 1 ? '，前后都可以看' : ''}${ss.length > 1 ? '（两边差不多，就按右边点）' : ''}</small>
+    ${tabs}<svg class="zoom" viewBox="${z.vb}" role="group" aria-label="${esc(zoneName(id, ss))}放大图">${z.svg}</svg>
+    <p class="zm-picked${picked.length ? ' on' : ''}">${picked.length ? '已点：' + picked.map(sp=>esc(sp[1])).join('、') : '还没点。点图上的虚线圆圈。'}</p>
+    ${Z.ex ? imulti('spot.' + id, Z.ex) : ''}
+    <div class="iq-g sm"><h4>痛的范围</h4>${ione('size.' + id, ISIZE)}</div>
+    <label class="fld"><span>用自己的话说说（可选）</span><input type="text" data-desc="${id}" value="${esc(q.desc[id] || '')}" placeholder="例如：像有根筋扯着；按下去酸；里面一跳一跳的"></label></div>`;
+}
 const UPPER = ['head_neck','shoulder','arm_elbow','forearm_hand'], LOWER = ['lumbar_pelvis','hip_thigh'];
 const IRAD = [
   {k:'occ', t:'后脑勺', r:['head_neck','shoulder','thorax']},
@@ -4867,7 +4959,7 @@ const REF_W = {
   cervical_radiculopathy:{z:['neck','nsh','shoulder','uarm'], w:{'rad.c6':3,'rad.c7':2,'rad.c8':2,'rad.arm':2,'assoc.armnumb':2,'test.arm':3,'feel.numb':1,'feel.shock':1}},
   shoulder:{z:['shoulder','uarm'], w:{'test.arc':3,'agg.over':2,'agg.lie':1,'agg.throw':1,'assoc.weak':1}},
   frozen_shoulder:{z:['shoulder'], w:{'assoc.frozen':4,'agg.back':1,'time.night':1,'age.45':1,'hist.dm':1,'test.all':1}},
-  lateral_elbow:{z:['elbow','farm'], w:{'spot.elbow.lat':2,'assoc.lat':2,'test.lat':3,'agg.wring':2,'agg.liftpal':2,'agg.grip':1}},
+  lateral_elbow:{z:['elbow','farm'], w:{'size.elbow.pt':1,'spot.elbow.lat':2,'assoc.lat':2,'test.lat':3,'agg.wring':2,'agg.liftpal':2,'agg.grip':1}},
   wrist:{z:['hand','farm'], w:{'spot.hand.rad':3,'agg.thumb':3,'spot.hand.thumb':1,'hist.preg':1}},
   carpal_tunnel:{z:['hand','farm'], w:{'assoc.median':3,'test.numb':3,'assoc.shake':2,'rad.c6':1,'feel.numb':1,'assoc.drop':1,'agg.nighth':1,'hist.preg':1,'hist.dm':1}},
   acute_lbp:{z:['lowback'], w:{'onset.strain':2,'dur.d1':2,'dur.d2':1,'agg.roll':1,'agg.flex':1}},
@@ -4875,22 +4967,23 @@ const REF_W = {
   facet_lbp:{z:['lowback'], w:{'agg.ext':2,'agg.stand':2,'test.ext':2,'age.65':1}},
   lumbar_radiculopathy:{z:['lowback','buttock','sacral'], w:{'rad.l5':3,'rad.s1':3,'assoc.legnumb':2,'assoc.footweak':2,'rad.thpost':1,'agg.cough':1,'feel.shock':1}},
   lumbar_stenosis:{z:['lowback','buttock'], w:{'agg.walk':4,'age.65':2,'age.45':1,'agg.ext':1,'test.ext':1}},
-  si_joint:{z:['sacral','buttock','lowback'], w:{'assoc.finger':3,'spot.sacral.siR':2,'spot.sacral.siL':2,'agg.oneleg':2,'test.buttock':2,'hist.preg':1}},
+  si_joint:{z:['sacral','buttock','lowback'], w:{'size.sacral.pt':1,'assoc.finger':3,'spot.sacral.siR':2,'spot.sacral.siL':2,'agg.oneleg':2,'test.buttock':2,'hist.preg':1}},
   chronic_lbp:{z:['lowback'], w:{'dur.d4':3,'course.wax':1,'feel.deep':1,'time.eve':1}},
   deep_gluteal:{z:['buttock'], w:{'assoc.buttdeep':3,'spot.buttock.deep':2,'agg.sit':2,'rad.thpost':1}},
   knee_oa:{z:['knee'], w:{'age.65':3,'age.45':2,'time.am5':2,'spot.knee.med':1,'agg.down':1,'agg.up':1,'dur.d4':1,'onset.slow':1}},
   meniscus_tear:{z:['knee'], w:{'assoc.lock':3,'spot.knee.med':2,'agg.twist':2,'agg.squat':1,'assoc.swell':1}},
-  patellar_tendinopathy:{z:['knee'], w:{'spot.knee.below':3,'agg.jump':3,'act.jump':1,'time.warm':1}},
+  patellar_tendinopathy:{z:['knee'], w:{'size.knee.pt':1,'spot.knee.below':3,'agg.jump':3,'act.jump':1,'time.warm':1}},
   itbs:{z:['knee','thigh'], w:{'spot.knee.lat':3,'agg.runkm':3,'act.run':1,'agg.down':1,'spot.thigh.lat':1}},
-  patellofemoral_pain:{z:['knee'], w:{'spot.knee.front':3,'agg.squat':2,'agg.rise':2,'agg.down':1,'agg.up':1,'test.valgus':1,'age.u18':1,'age.18':1}},
+  patellofemoral_pain:{z:['knee'], w:{'size.knee.wide':1,'spot.knee.front':3,'agg.squat':2,'agg.rise':2,'agg.down':1,'agg.up':1,'test.valgus':1,'age.u18':1,'age.18':1}},
   ankle_sprain:{z:['ankle','foot'], w:{'onset.inj':3,'spot.ankle.lat':3,'assoc.bruise':2,'assoc.swell2':1,'assoc.ankunst':1}},
-  plantar_heel:{z:['foot','ankle'], w:{'agg.first':4,'spot.foot.heel':3,'agg.standlong':1}},
+  plantar_heel:{z:['foot','ankle'], w:{'size.foot.pt':1,'agg.first':4,'spot.foot.heel':3,'agg.standlong':1}},
 };
 let ILBL = null;
 function ilabel(key){
   if(!ILBL){ ILBL = {};
     Object.entries(IQ).forEach(([q, d])=>d.o.forEach(([k, t])=>ILBL[`${q}.${k}`] = t));
-    Object.entries(IZ_SPOT).forEach(([z, a])=>a.forEach(([k, t])=>ILBL[`spot.${z}.${k}`] = t));
+    Object.entries(ZOOM).forEach(([z, Z])=>[...Z.spots, ...(Z.ex||[])].forEach(([k, t])=>ILBL[`spot.${z}.${k}`] = t));
+    ISIZE.forEach(([k, t])=>ILBL['size.'+k] = t);
     IRAD.forEach(r=>ILBL['rad.'+r.k] = r.t);
     IFLAG.forEach(([k, t])=>ILBL['flag.'+k] = t);
     Object.entries(IREG).forEach(([reg, R])=>{ R.agg.forEach(([k, t])=>ILBL['agg.'+k] = t); R.assoc.forEach(([k, t])=>ILBL['assoc.'+k] = t);
@@ -4899,7 +4992,7 @@ function ilabel(key){
   return ILBL[key] || key;
 }
 const iqFlagLv = k=>[...IFLAG, ...Object.values(IREG).flatMap(R=>R.flags)].find(f=>'flag.'+f[0]===k)?.[2];
-const iqNew = ()=>({page:0, max:0, view:'f', zones:[], sel:new Set(), one:{}, nrs:{now:-1, worst:-1}, noflag:false, free:'', summary:'', edited:false, sideSet:false});
+const iqNew = ()=>({page:0, max:0, view:'f', zones:[], sel:new Set(), one:{}, desc:{}, zv:{}, nrs:{now:-1, worst:-1}, noflag:false, free:'', summary:'', edited:false, sideSet:false});
 const iqRegs = ()=>[...new Set(AI.iq.zones.map(k=>IZB[k.split('.')[0]].r))];
 const ihas = k=>AI.iq.sel.has(k);
 const ipick = p=>[...AI.iq.sel].filter(k=>k.startsWith(p+'.')).map(ilabel);
@@ -4935,9 +5028,8 @@ function iqWhere(){
       <svg viewBox="0 0 200 446" class="izmap" role="group" aria-label="人体${v==='f'?'正面':'背面'}：点选痛的位置">${izSvg(v)}</svg>
       <small class="iq-note">${v==='f'?'正面：图的左边是你的右边':'背面：图的右边是你的右边'}</small>
       ${Object.keys(by).length ? `<small class="iq-picked">已选：${Object.entries(by).map(([id, ss])=>esc(zoneName(id, ss))).join('、')}</small>` : ''}</div>
-    <div class="iz-side">${Object.keys(by).length ? Object.entries(by).map(([id, ss])=>`<div class="iz-sel"><div class="iz-h"><strong>${esc(zoneName(id, ss))}</strong><button type="button" class="lbq-x" data-izrm="${id}">移除</button></div>
-        ${IZ_SPOT[id] ? `<small>具体在哪（可多选，可跳过）</small>${imulti('spot.'+id, IZ_SPOT[id])}` : ''}</div>`).join('')
-      : '<p class="iq-empty">还没有选。点人体图上的圆圈，选好后这里会让你说得更具体。</p>'}</div>
+    <div class="iz-side">${Object.keys(by).length ? Object.entries(by).map(([id, ss])=>zoomCard(id, ss)).join('')
+      : '<p class="iq-empty">还没有选。点人体图上的圆圈，这里会出现那个部位的放大图，让你点得更准。</p>'}</div>
   </div>
   <button type="button" class="lbq-x" data-iqmode="free">不想一步步选？直接写一段描述</button>`;
 }
@@ -4970,7 +5062,9 @@ const iqFree = ()=>`<p class="iq-lead">用自己的话说就行，比如“像�
   <label class="fld"><span>补充说明（可选）</span><textarea id="iqFree" rows="4" placeholder="例如：上个月开始跑步，每周 3 次，每次 5 公里">${esc(AI.iq.free)}</textarea></label>`;
 function iqSummary(){
   const q = AI.iq, S = [];
-  S.push(Object.entries(iqByZone()).map(([id, ss])=>{ const sp = ipick('spot.'+id); return `${zoneName(id, ss)}${sp.length?`（${sp.join('，')}）`:''}`; }).join('、') + '痛');
+  S.push(Object.entries(iqByZone()).map(([id, ss])=>{
+    const d = [ipick('spot.'+id).join('，'), q.one['size.'+id] && ilabel('size.' + q.one['size.'+id]), q.desc[id]?.trim() && `“${q.desc[id].trim()}”`].filter(Boolean);
+    return `${zoneName(id, ss)}${d.length ? `（${d.join('；')}）` : ''}`; }).join('、') + '痛');
   const t1 = [q.one.dur && `痛了${/^\d/.test(ione1('dur')) ? ' ' : ''}${ione1('dur')}`, q.one.onset && ione1('onset'), q.one.course && `最近${ione1('course')}`].filter(Boolean);
   if(t1.length) S.push(t1.join('，'));
   const rk = q.one.radk, rads = ipick('rad').join('、');
@@ -4991,7 +5085,9 @@ function iqSummary(){
 }
 function iqIntake(){
   const q = AI.iq, regs = iqRegs();
-  const out = {部位:Object.entries(iqByZone()).map(([id, ss])=>({部位:zoneName(id, ss), 区域:IZB[id].r, 具体:ipick('spot.'+id)})),
+  const out = {部位:Object.entries(iqByZone()).map(([id, ss])=>({部位:zoneName(id, ss), 区域:IZB[id].r,
+      具体:[...ZOOM[id].spots, ...(ZOOM[id].ex||[])].filter(sp=>ihas(`spot.${id}.${sp[0]}`)).map(sp=>sp[2] && typeof sp[2] === 'string' ? `${sp[1]}（${sp[2]}）` : sp[1]),
+      范围:q.one['size.'+id] ? ilabel('size.' + q.one['size.'+id]) : undefined, 患者原话:q.desc[id]?.trim() || undefined})),
     放射:q.one.radk ? {情况:ione1('radk'), 到:q.one.radk === 'no' ? [] : ipick('rad')} : '没有回答',
     危险信号:ipick('flag').length ? ipick('flag') : q.noflag ? '都没有' : '没有回答',
     年龄:ione1('age'), 起病:ione1('onset'), 病程:ione1('dur'), 变化:ione1('course'),
@@ -5042,16 +5138,21 @@ function iqGo(i){
 }
 function iqToggleZone(key){
   const q = AI.iq, i = q.zones.indexOf(key);
-  if(i >= 0){ q.zones.splice(i, 1); const id = key.split('.')[0];
-    if(!q.zones.some(k=>k.split('.')[0] === id)) [...q.sel].filter(k=>k.startsWith(`spot.${id}.`)).forEach(k=>q.sel.delete(k)); }
+  const id = key.split('.')[0];
+  if(i >= 0){ q.zones.splice(i, 1);
+    if(!q.zones.some(k=>k.split('.')[0] === id)){ [...q.sel].filter(k=>k.startsWith(`spot.${id}.`)).forEach(k=>q.sel.delete(k)); delete q.one['size.'+id]; delete q.desc[id]; } }
   else q.zones.push(key);
   renderAI(); aiBody.querySelector(`[data-z="${key}"]`)?.focus({preventScroll:true});
+  // on a narrow screen the close-up sits below the body map: bring it into view
+  if(i < 0 && innerWidth < 700) aiBody.querySelector(`[data-card="${id}"]`)?.scrollIntoView({behavior:'smooth', block:'start'});
 }
 aiBody.addEventListener('click', e=>{
   if(AI.stage !== 'input') return;
-  const t = e.target.closest('[data-z],[data-izv],[data-izrm],[data-iqmode],[data-noflag],[data-iqgo],[data-iqregen],[data-iqreset]'); if(!t) return;
+  const t = e.target.closest('[data-zv],[data-zp],[data-z],[data-izv],[data-izrm],[data-iqmode],[data-noflag],[data-iqgo],[data-iqregen],[data-iqreset]'); if(!t) return;
   const q = AI.iq, d = t.dataset;
-  if(d.z) iqToggleZone(d.z);
+  if(d.zv){ const [id, i] = d.zv.split('.'); q.zv[id] = +i; renderAI(); aiBody.querySelector(`[data-zv="${d.zv}"]`)?.focus({preventScroll:true}); }
+  else if(d.zp){ const k = 'spot.' + d.zp; q.sel.has(k) ? q.sel.delete(k) : q.sel.add(k); renderAI(); aiBody.querySelector(`[data-zp="${d.zp}"]`)?.focus({preventScroll:true}); renderNewRefs(); }
+  else if(d.z) iqToggleZone(d.z);
   else if(d.izv){ q.view = d.izv; renderAI(); }
   else if(d.izrm){ q.zones.filter(k=>k.split('.')[0] === d.izrm).forEach(k=>iqToggleZone(k)); }
   else if(d.iqmode){ AI.mode = d.iqmode; renderAI(); }
@@ -5060,7 +5161,7 @@ aiBody.addEventListener('click', e=>{
   else if('iqregen' in d){ q.edited = false; renderAI(); }
   else if('iqreset' in d){ AI.iq = iqNew(); AI.side = 'unknown'; renderAI(); }
 });
-aiBody.addEventListener('keydown', e=>{ const t = e.target.closest?.('[data-z]'); if(t && (e.key === 'Enter' || e.key === ' ')){ e.preventDefault(); iqToggleZone(t.dataset.z); } });
+aiBody.addEventListener('keydown', e=>{ const t = e.target.closest?.('[data-z],[data-zp]'); if(t && (e.key === 'Enter' || e.key === ' ')){ e.preventDefault(); t.dispatchEvent(new MouseEvent('click', {bubbles:true})); } });
 aiBody.addEventListener('change', e=>{
   if(AI.stage !== 'input') return;
   const q = AI.iq;
@@ -5076,6 +5177,7 @@ aiBody.addEventListener('change', e=>{
 aiBody.addEventListener('input', e=>{
   if(AI.stage !== 'input') return;
   if(e.target.id === 'iqFree') AI.iq.free = e.target.value;
+  if(e.target.dataset?.desc) AI.iq.desc[e.target.dataset.desc] = e.target.value;
   if(e.target.id === 'aiSumT' && AI.mode !== 'free'){ AI.iq.summary = e.target.value; AI.iq.edited = true; }
 });
 aiPrev.addEventListener('click', ()=>{ if(AI.stage === 'input' && AI.mode !== 'free') iqGo(AI.iq.page - 1); });
